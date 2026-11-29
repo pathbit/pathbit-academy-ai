@@ -77,19 +77,23 @@ Tudo testado e medido em CPU local via Ollama.
 #### Rodar o laboratório de benchmarks
 
 ```bash
-python src/structured_lab.py
+run_dir="$(mktemp -d)"
+python src/structured_lab.py --output-dir "$run_dir" --models qwen2.5:0.5b --repeat 1
 ```
+
+A pasta criada por `mktemp -d` recebe esta rodada. Crie outra pasta a cada execução que queira comparar. Para executar a matriz completa, mantenha apenas `--output-dir "$run_dir"` e use os valores padrão para as demais opções. Sem essa opção, a CLI grava em `data/` do módulo, o mesmo caminho usado pelo notebook.
+
 
 Opções úteis:
 ```bash
 # Rodar 2 repetições para benchmark rápido
-python src/structured_lab.py --repeat 2
+python src/structured_lab.py --output-dir "$run_dir" --repeat 2
 
 # Testar apenas um modelo específico
-python src/structured_lab.py --models qwen2.5:0.5b
+python src/structured_lab.py --output-dir "$run_dir" --models qwen2.5:0.5b
 
 # Endpoint customizado do Ollama
-python src/structured_lab.py --base-url http://localhost:11434
+python src/structured_lab.py --output-dir "$run_dir" --base-url http://localhost:11434
 ```
 
 Defina `OLLAMA_BASE_URL` antes de iniciar o Jupyter para usar o mesmo
@@ -105,14 +109,14 @@ python src/main.py
 
 ### Artefatos gerados
 
-O laboratório grava na pasta `data/` do módulo. Para comparar com o histórico sem sobrescrevê-lo, rode em uma cópia de trabalho. Os arquivos são:
+A pasta de saída contém os arquivos abaixo. A pasta `data/` do módulo guarda a rodada de referência.
 
-- `data/structured_resultados.csv` - linha a linha de cada chamada medida (parse, validação de schema, assertividade semântica, latência e tokens)
-- `data/structured_resumo.csv` - consolidação por nível de contrato (Livre, JSON, Schema)
-- `data/structured_resumo_modelo.csv` - consolidação individual por modelo e modo
-- `data/system_one_comparativo.json` - métricas do roteador por embeddings; nome histórico preservado
-- `data/structured_relatorio.md` - relatório técnico pronto para leitura
-- `data/structured_comparativo.png` - gráfico comparativo de conformidade e latência
+- `structured_resultados.csv` - linha a linha de cada chamada medida (parse, validação de schema, assertividade semântica, latência e tokens)
+- `structured_resumo.csv` - consolidação por nível de contrato (Livre, JSON, Schema)
+- `structured_resumo_modelo.csv` - consolidação individual por modelo e modo
+- `system_one_comparativo.json` - métricas do roteador por embeddings; nome histórico preservado
+- `structured_relatorio.md` - relatório técnico pronto para leitura
+- `structured_comparativo.png` - gráfico comparativo de conformidade e latência
 
 ---
 

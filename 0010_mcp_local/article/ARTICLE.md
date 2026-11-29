@@ -106,10 +106,11 @@ O log da execução tem consulta, repetição, modelo, escolha, escolha esperada
 
 ## 6. Reproduza as duas camadas
 
-Use o cliente curto para provar a descoberta e a execução local. Depois, com o Ollama e os modelos esperados disponíveis, execute o [laboratório completo](../README.md) em uma cópia de trabalho se quiser preservar os resultados históricos:
+Use o cliente curto para provar a descoberta e a execução local. Depois, com o Ollama e os modelos esperados disponíveis, execute o [laboratório completo](../README.md) com uma pasta de saída temporária para preservar os resultados históricos.
 
 ```bash
-python src/mcp_lab.py --repeat 2
+run_dir="$(mktemp -d)"
+python src/mcp_lab.py --output-dir "$run_dir" --repeat 2
 ```
 
 - No teste curto, envie `prioridade: "alta"` e compare o conteúdo com a recusa de `urgente`. O número simulado se repete em chamadas válidas e nenhum chamado real é persistido.

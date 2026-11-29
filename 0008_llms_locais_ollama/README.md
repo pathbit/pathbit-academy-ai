@@ -81,20 +81,24 @@ pip install -r requirements.txt
 #### Rodar o laboratório de benchmarks
 
 ```bash
-python src/ollama_lab.py
+run_dir="$(mktemp -d)"
+python src/ollama_lab.py --output-dir "$run_dir" --models qwen2.5:0.5b --repeat 1 --attempts 3
 ```
+
+A pasta criada por `mktemp -d` recebe esta rodada. Crie outra pasta a cada execução que queira comparar. Para executar a matriz completa, mantenha apenas `--output-dir "$run_dir"` e use os valores padrão para as demais opções. Sem essa opção, a CLI grava em `data/` do módulo, o mesmo caminho usado pelo notebook.
+
 
 Opções úteis:
 
 ```bash
 # Menos repetições para uma primeira prova rápida
-python src/ollama_lab.py --repeat 1 --attempts 3
+python src/ollama_lab.py --output-dir "$run_dir" --repeat 1 --attempts 3
 
 # Benchmark de um modelo específico
-python src/ollama_lab.py --models qwen2.5:0.5b
+python src/ollama_lab.py --output-dir "$run_dir" --models qwen2.5:0.5b
 
 # Endpoint do Ollama em outra porta ou host
-python src/ollama_lab.py --base-url http://localhost:11434
+python src/ollama_lab.py --output-dir "$run_dir" --base-url http://localhost:11434
 ```
 
 Defina `OLLAMA_BASE_URL` antes de iniciar o Jupyter para usar o mesmo
@@ -126,16 +130,16 @@ jupyter notebook notebooks/llms_locais_ollama.ipynb
 
 ### Artefatos gerados
 
-O laboratório grava na pasta `data/` do módulo. Para preservar a rodada versionada, rode em uma cópia de trabalho. Os arquivos são:
+A pasta de saída contém os arquivos abaixo. A pasta `data/` do módulo guarda a rodada de referência.
 
-- `data/benchmark_resultados.csv` - linha a linha de cada chamada medida
-- `data/benchmark_resumo.csv` - consolidação por modelo, ordenada por vazão
-- `data/structured_output.csv` - taxa de objetos lidos com os campos exigidos e ferramentas corretas por modelo
-- `data/embedding_routes.csv` - retrieval top-1 de cada consulta de teste
-- `data/embedding_summary.csv` - latência e dimensão dos embeddings locais
-- `data/benchmark_relatorio.md` - relatório pronto para leitura
-- `data/benchmark_comparativo.png` - gráfico comparativo de latência e vazão
-- `data/modelos_disponiveis.json` - snapshot do servidor no momento da execução
+- `benchmark_resultados.csv` - linha a linha de cada chamada medida
+- `benchmark_resumo.csv` - consolidação por modelo, ordenada por vazão
+- `structured_output.csv` - taxa de objetos lidos com os campos exigidos e ferramentas corretas por modelo
+- `embedding_routes.csv` - retrieval top-1 de cada consulta de teste
+- `embedding_summary.csv` - latência e dimensão dos embeddings locais
+- `benchmark_relatorio.md` - relatório pronto para leitura
+- `benchmark_comparativo.png` - gráfico comparativo de latência e vazão
+- `modelos_disponiveis.json` - snapshot do servidor no momento da execução
 
 ---
 

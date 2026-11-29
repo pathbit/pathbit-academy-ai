@@ -141,19 +141,20 @@ Se dois modelos receberam a mesma pergunta e um respondeu usando 75 tokens enqua
 
 ---
 
-## Refaça o benchmark em uma cópia do módulo
+## Rode o benchmark em uma pasta de resultados separada
 
-A partir de uma cópia de trabalho, mantenha o container em execução. Prepare a dependência de embeddings mesmo para a rodada de um único modelo de chat. O script roda as etapas de chat, saída JSON e busca por similaridade.
+Na pasta do módulo, mantenha o container em execução. Prepare a dependência de embeddings mesmo para a rodada de um único modelo de chat. O script roda as etapas de chat, saída JSON e busca por similaridade.
 
 ```bash
 docker exec pathbit-ollama ollama pull nomic-embed-text
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python src/ollama_lab.py --models qwen2.5:0.5b --repeat 1 --attempts 3 --skip-plots
+run_dir="$(mktemp -d)"
+python src/ollama_lab.py --output-dir "$run_dir" --models qwen2.5:0.5b --repeat 1 --attempts 3 --skip-plots
 ```
 
-O laboratório escreve seus resultados dentro de `data/`. Se quiser conservar lado a lado os arquivos versionados e a rodada nova, execute o comando em outra cópia do módulo. Para comparar os três modelos do CSV histórico, adicione `qwen2.5:1.5b` e `llama3.2:1b` ao servidor e rode a linha sem limitar `--models`. A versão atual do laboratório deixa o número de threads com o runtime, de acordo com os recursos disponíveis no ambiente. O [README](../README.md) lista todos os comandos. O [notebook](../notebooks/llms_locais_ollama.ipynb) usa o mesmo laboratório, e você pode abri-lo com `python src/main.py`.
+O comando grava o resultado em `"$run_dir"` e preserva os dados de referência em `data/`. Abra o CSV da pasta temporária para analisar sua rodada. Para comparar os três modelos do CSV histórico, adicione `qwen2.5:1.5b` e `llama3.2:1b` ao servidor e rode a linha sem limitar `--models`. A versão atual do laboratório deixa o número de threads com o runtime, de acordo com os recursos disponíveis no ambiente. O [README](../README.md) lista todos os comandos. O [notebook](../notebooks/llms_locais_ollama.ipynb) usa o mesmo laboratório, e você pode abri-lo com `python src/main.py`.
 
 No benchmark de chat, `warmup_model()` faz uma chamada curta por modelo antes dos casos medidos. Esse passo pode incluir geração e não fornece, por si só, a duração pura de carga. As linhas de `benchmark_resultados.csv` são chamadas depois desse preparo. O runner usado na rodada histórica preenchia TTFT com o total quando não encontrava texto visível. Na implementação atual, o campo fica vazio e é excluído da média de TTFT. A chamada ainda entra na contagem e no tempo total.
 

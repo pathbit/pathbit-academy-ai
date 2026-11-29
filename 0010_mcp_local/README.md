@@ -75,19 +75,23 @@ Para inspecionar o servidor antes de instalar Ollama, prepare o ambiente Python 
 #### Rodar o laboratório automatizado MCP
 
 ```bash
-python src/mcp_lab.py
+run_dir="$(mktemp -d)"
+python src/mcp_lab.py --output-dir "$run_dir" --models qwen2.5:0.5b --repeat 1
 ```
+
+A pasta criada por `mktemp -d` recebe esta rodada. Crie outra pasta a cada execução que queira comparar. Para executar a matriz completa, mantenha apenas `--output-dir "$run_dir"` e use os valores padrão para as demais opções. Sem essa opção, a CLI grava em `data/` do módulo, o mesmo caminho usado pelo notebook.
+
 
 Opções úteis:
 ```bash
 # Rodar 2 repetições
-python src/mcp_lab.py --repeat 2
+python src/mcp_lab.py --output-dir "$run_dir" --repeat 2
 
 # Testar apenas um modelo específico
-python src/mcp_lab.py --models qwen2.5:0.5b
+python src/mcp_lab.py --output-dir "$run_dir" --models qwen2.5:0.5b
 
 # Endpoint customizado do Ollama
-python src/mcp_lab.py --base-url http://localhost:11434
+python src/mcp_lab.py --output-dir "$run_dir" --base-url http://localhost:11434
 ```
 
 Defina `OLLAMA_BASE_URL` antes de iniciar o Jupyter para usar o mesmo
@@ -105,12 +109,12 @@ python src/main.py
 
 Ao executar o laboratório, você terá:
 
-- `data/catalogo_tools.json` - catálogo de ferramentas descobertas dinamicamente em runtime via `session.list_tools()`
-- `data/mcp_latencia_protocolo.json` - medição isolada de 50 chamadas de transporte stdio (p50 de 0,99 ms)
-- `data/mcp_resultados.csv` - escolha, gabarito, indicadores de validação e tempos por consulta
-- `data/mcp_resumo.csv` - consolidação de conformidade, acerto de ferramenta e latência por modelo
-- `data/mcp_relatorio.md` - relatório técnico executivo consolidado
-- `data/mcp_comparativo.png` - gráfico de latência de planejamento e das chamadas de ferramenta
+- `catalogo_tools.json` - catálogo de ferramentas descobertas dinamicamente em runtime via `session.list_tools()`
+- `mcp_latencia_protocolo.json` - medição isolada de 50 chamadas de transporte stdio (p50 de 0,99 ms)
+- `mcp_resultados.csv` - escolha, gabarito, indicadores de validação e tempos por consulta
+- `mcp_resumo.csv` - consolidação de conformidade, acerto de ferramenta e latência por modelo
+- `mcp_relatorio.md` - relatório técnico executivo consolidado
+- `mcp_comparativo.png` - gráfico de latência de planejamento e das chamadas de ferramenta
 
 ---
 
