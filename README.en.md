@@ -72,6 +72,19 @@ The last line should be `OK`. In PowerShell, use `py -3` in the first command an
 
 Each numbered directory is a lab. The `README.md`, `README.en.md`, and `README.es.md` files describe requirements and how to run it. The `article/` folder contains the article and publication formats. Sample code lives in `src/`. Labs can also include `data/`, `notebooks/`, `assets/`, and a `requirements.txt`.
 
+## Coding agent setup
+
+Use Node.js 24 or later with npm to recreate the agent setup after cloning the repository. [Download Node.js](https://nodejs.org/en/download).
+
+```console
+node .pbai4devs/scripts/sincronizar-agentes/SCRIPT.mjs
+node .pbai4devs/scripts/sincronizar-agentes/SCRIPT.mjs --check
+```
+
+The selection is stored in `.pbai4devs/project.json`. The second command checks whether the local agent files are up to date.
+
+---
+
 ## Contributing and Branch Protection
 
 1. [Create a fork on GitHub](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo) and clone it. Enable the local hook with `git config --local core.hooksPath .githooks`.

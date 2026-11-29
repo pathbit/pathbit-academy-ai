@@ -426,6 +426,19 @@ XXXX_titulo_do_artigo/
 
 ---
 
+## Configuração dos agentes de código
+
+Para recriar a configuração de agentes depois de clonar o repositório, use Node.js 24 ou superior com npm. [Baixar Node.js](https://nodejs.org/en/download).
+
+```console
+node .pbai4devs/scripts/sincronizar-agentes/SCRIPT.mjs
+node .pbai4devs/scripts/sincronizar-agentes/SCRIPT.mjs --check
+```
+
+A seleção fica em `.pbai4devs/project.json`. O segundo comando verifica se os arquivos locais dos agentes estão atualizados.
+
+---
+
 ## Contributing and Branch Protection
 
 1. Crie um fork e clone-o.
