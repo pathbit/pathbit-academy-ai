@@ -2,9 +2,11 @@
 
 ## 0007_agentes_tool_calling
 
-**Ano:** 2026  
-**ID do Artigo:** 0007  
-**Autor:** Eliel Sousa  
+[Português (Brasil)](README.md) · [English](README.en.md) · [Español](README.es.md)
+
+**Ano:** 2026\
+**ID do Artigo:** 0007\
+**Autor:** Eliel Sousa\
 **Categoria:** Inteligência Artificial / Agentes e Tool Calling
 
 ---
@@ -42,15 +44,21 @@ Tudo roda sem chave de API.
 
 ---
 
-### Início rápido
+### Como Executar
 
-Abra [o log dos cinco cenários de referência](article/ARTICLE.md#4-abra-o-log-antes-de-interpretar-a-taxa-de-acerto) e compare a origem das decisões sem carregar modelos. O código do chamado devolve um resultado local simulado.
+#### Pré-requisitos
 
-#### Pré-requisitos da execução com modelos
+<a id="pré-requisitos-da-execução-com-modelos"></a>
 
 - Python 3.14+ (compatível com 3.10+) executando em ambiente virtual isolado (.venv)
 - Sem cobrança de API por token após baixar modelos; hardware e energia têm custo
 - Conexão de internet apenas para baixar os modelos abertos do Hugging Face na primeira execução
+
+[Baixar Python](https://www.python.org/downloads/).
+
+#### Início rápido
+
+Abra [o log dos cinco cenários de referência](article/ARTICLE.md#4-abra-o-log-antes-de-interpretar-a-taxa-de-acerto) e compare a origem das decisões sem carregar modelos. O código do chamado devolve um resultado local simulado.
 
 #### Preparar o ambiente
 
@@ -114,11 +122,12 @@ Arquivos de suporte usados pelo runner:
 
 ### Links úteis
 
+- Repositório: [pathbit-academy-ai](https://github.com/pathbit/pathbit-academy-ai)
 - [Artigo completo](article/ARTICLE.md)
 - [Artigo para LinkedIn](article/ARTICLE_LINKEDIN.md)
 - [Post para LinkedIn](article/POST_LINKEDIN.md)
 - [Destaques em PDF](highlight/highlights_0007.pdf)
-- Repositório: [pathbit-academy-ai](https://github.com/pathbit/pathbit-academy-ai)
+- [Notebook](notebooks/agentes_tool_calling.ipynb)
 
 ---
 

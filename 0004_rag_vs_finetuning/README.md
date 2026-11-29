@@ -2,14 +2,18 @@
 
 ## 0004_rag_vs_finetuning
 
-**Ano:** 2025
-**ID do Artigo:** 0004
-**Autor:** Eliel Sousa
+[Português (Brasil)](README.md) · [English](README.en.md) · [Español](README.es.md)
+
+**Ano:** 2025\
+**ID do Artigo:** 0004\
+**Autor:** Eliel Sousa\
 **Categoria:** Inteligência Artificial / RAG vs Fine-Tuning
 
 ---
 
-### 📌 Resumo
+### Resumo
+
+<a id="-resumo"></a>
 
 Este artigo explora as diferenças entre **RAG (Retrieval Augmented Generation)** e **Fine-Tuning**, ajudando você a escolher a abordagem certa para seu projeto de IA.
 
@@ -21,7 +25,23 @@ Inclui fine-tuning REAL com LoRA (demonstrativo), exemplos executáveis em Pytho
 
 ---
 
-### 📂 Estrutura do Artigo
+### Tecnologias e Modelos Utilizados
+
+<a id="-tecnologias-utilizadas"></a>
+
+- **LLM:** Groq (`openai/gpt-oss-120b`) ou baseline Qwen local explicitamente selecionada
+- **RAG Framework:** LangChain
+- **Vector Database:** ChromaDB
+- **Embeddings:** Sentence-Transformers (all-MiniLM-L6-v2)
+- **Fine-Tuning:** Hugging Face Transformers + PEFT (LoRA)
+- **Modelo para FT:** GPT-2 (demonstrativo)
+- **Análise:** Pandas
+
+---
+
+### Estrutura do Artigo
+
+<a id="-estrutura-do-artigo"></a>
 
 - **`article/ARTICLE.md`** - Conteúdo do artigo completo.
 - **`assets/`** - Especificações das imagens e diagramas.
@@ -30,7 +50,19 @@ Inclui fine-tuning REAL com LoRA (demonstrativo), exemplos executáveis em Pytho
 
 ---
 
-### Modo local explícito sem chave cloud
+### Como Executar
+
+#### Pré-requisitos
+
+<a id="-pré-requisitos"></a>
+
+- Python 3.14+ (compatível com 3.10+) executando em ambiente virtual isolado (.venv)
+- Conta gratuita no [Groq Cloud](https://console.groq.com/keys) com API Key
+- Acesso ao Hugging Face (pesos e datasets públicos baixados automaticamente)
+
+[Baixar Python](https://www.python.org/downloads/).
+
+#### Modo local explícito sem chave cloud
 
 Com o [Ollama do módulo 0008](../0008_llms_locais_ollama/README.md) em execução
 e `qwen2.5:0.5b` baixado, `LAB_PROVIDER=ollama python src/main.py` usa
@@ -38,13 +70,7 @@ Qwen nas etapas de geração e RAG. O treinamento LoRA usa o modelo do Hugging
 Face indicado no notebook. Para usar Groq nas etapas de comparação, configure
 `GROQ_API_KEY`.
 
-## 🚀 Como Executar os Exemplos
-
-#### 📋 Pré-requisitos
-
-- Python 3.14+ (compatível com 3.10+) executando em ambiente virtual isolado (.venv)
-- Conta gratuita no [Groq Cloud](https://console.groq.com/keys) com API Key
-- Acesso ao Hugging Face (pesos e datasets públicos baixados automaticamente)
+<a id="-como-executar-os-exemplos"></a>
 
 #### 📦 Versões dos Pacotes
 
@@ -122,227 +148,7 @@ Para problemas específicos, consulte a documentação na pasta `docs/`:
 - [Erro ChromaDB Telemetria](../docs/SOLUCAO_ERRO_CHROMADB_TELEMETRIA.md)
 - [Atualizações de versões](../docs/ATUALIZACOES_VERSOES.md)
 
----
-
-### 🎯 O que você vai aprender
-
-#### No Artigo Completo
-- ✅ Conceitos de RAG e Fine-Tuning
-- ✅ Quando usar cada abordagem
-- ✅ Comparação técnica detalhada
-- ✅ Análise de custos real ($100 a $100k)
-- ✅ Matriz de decisão objetiva (12 critérios)
-- ✅ 3 casos de sucesso documentados
-- ✅ 4 casos de fracasso ($1M+ perdidos)
-- ✅ Arquitetura híbrida (RAG + Fine-Tuning)
-- ✅ Métricas de avaliação
-- ✅ FAQ técnico (7 perguntas)
-
-#### No Notebook Interativo
-- ✅ Implementação de Modelo Base (baseline)
-- ✅ Implementação completa de RAG
-- ✅ **Fine-tuning REAL com LoRA** (GPT-2 + PyTorch)
-- ✅ Comparação lado a lado das 3 abordagens
-- ✅ Análise de custos por volume
-- ✅ Calculadora de break-even
-- ✅ Matriz de decisão aplicada
-- ✅ Lições práticas de erros e acertos
-- ✅ Exercícios hands-on
-
----
-
-### 💰 Estimativa de Custos (Produção)
-
-#### Setup Inicial
-- **Modelo Base:** $0 (usa APIs)
-- **RAG:** $100-500 (vector store + setup)
-- **Fine-Tuning:** $5.000-15.000 (treino com GPU)
-- **Híbrido:** $10.000-20.000 (ambos)
-
-#### Custo Mensal (10k queries)
-- **Modelo Base:** ~$100
-- **RAG:** ~$300
-- **Fine-Tuning:** ~$200 (+ $500 manutenção)
-- **Híbrido:** ~$500
-
-**Limite:** estes valores são hipóteses didáticas, não benchmark de custo. Na calculadora do notebook, 10 mil consultas/mês durante 12 meses resultam em US$ 12 (base), US$ 1.136 (RAG) e US$ 16.024 (fine-tuning), incluindo setups/manutenção assumidos. O break-even RAG/FT é cerca de 12,42 milhões de consultas/mês sob essas mesmas hipóteses.
-
----
-
-### 🎓 Tecnologias Utilizadas
-
-- **LLM:** Groq (`openai/gpt-oss-120b`) ou baseline Qwen local explicitamente selecionada
-- **RAG Framework:** LangChain
-- **Vector Database:** ChromaDB
-- **Embeddings:** Sentence-Transformers (all-MiniLM-L6-v2)
-- **Fine-Tuning:** Hugging Face Transformers + PEFT (LoRA)
-- **Modelo para FT:** GPT-2 (demonstrativo)
-- **Análise:** Pandas
-
----
-
-### 📊 Casos de Uso Abordados
-
-#### Use RAG quando
-- ✅ Informações mudam frequentemente (legislação, preços)
-- ✅ Precisa citar fontes (transparência, compliance)
-- ✅ Orçamento limitado (< $5.000)
-- ✅ Volume < 500k queries/mês
-- ✅ Implementação rápida (1-2 semanas)
-
-**Exemplo:** Assistente de investimentos (nosso caso no notebook)
-
-#### Use Fine-Tuning quando
-- ✅ Tom/estilo muito específico (marca, compliance)
-- ✅ Domínio ultra-técnico (médico, jurídico)
-- ✅ Volume muito alto (> 1M queries/mês)
-- ✅ Latência crítica (< 100ms)
-- ✅ Informações relativamente estáveis
-
-**Exemplo:** Assistente médico especializado
-
-#### Use Híbrido quando
-- ✅ Precisa especialização + informações atualizadas
-- ✅ Budget não é limitante (> $10k)
-- ✅ Caso mission-critical
-- ✅ Usuários pagam premium
-
-**Exemplo:** Assistente jurídico especializado
-
----
-
-### 🔍 Estrutura de Arquivos
-
-```bash
-0004_rag_vs_finetuning/
-├── README.md                           # Este arquivo
-├── requirements.txt                    # Dependências Python
-├── article/
-│   └── ARTICLE.md                      # Conteúdo do artigo completo
-├── assets/
-│   └── DESCRICAO_IMAGENS.md           # Especificações das imagens
-├── notebooks/
-│   └── rag_vs_finetuning.ipynb        # Notebook comparativo
-├── src/
-│   └── main.py                         # Script demonstrativo
-└── STATUS_FINAL.md                     # Relatório de conclusão
-```
-
----
-
-### ❓ FAQ (Perguntas Frequentes)
-
-#### **Por que começar com RAG e não Fine-Tuning?**
-
-RAG é mais rápido (1-2 semanas vs 1-3 meses), mais barato ($100-500 vs $5k-50k) e mais fácil de manter. 80% dos casos são resolvidos com RAG. Só escale para fine-tuning se RAG não atender 80% das necessidades.
-
-#### **Posso usar modelos locais ao invés de APIs?**
-
-Sim! Substitua Groq por:
-
-- **Ollama** (mais fácil): Roda modelos localmente
-- **LM Studio**: Interface gráfica amigável
-- **vLLM**: Alta performance em produção
-
-**Requisitos:** GPU potente (RTX 4090, A100, H100) para performance aceitável. CPU funciona mas é muito lento.
-
-#### **O notebook funciona em qual versão do Python?**
-
-Python 3.14.
-
-#### **Quanto custa rodar em produção?**
-
-**RAG:** $100-350/mês para 10k consultas
-**Fine-Tuning:** $500-2.000/mês para 10k consultas
-**Híbrido:** $300-2.500/mês para 10k consultas
-
-**Observação:** Valores assumem uso de APIs (Groq, OpenAI). Com modelos locais, custo é apenas infraestrutura (GPU + eletricidade).
-
-#### **Preciso saber Machine Learning para usar RAG?**
-
-**Não!** RAG é mais "engenharia de busca" do que ML. Se você sabe:
-
-- Python básico
-- Como usar APIs REST
-- Conceitos de banco de dados
-
-Você consegue implementar RAG. Fine-Tuning **sim**, precisa conhecimento ML intermediário.
-
-#### **Posso combinar RAG com Prompt Engineering?**
-
-**Sim, e deveria!** A hierarquia recomendada é:
-
-1. **Prompt Engineering** (grátis, rápido)
-2. **RAG** (barato, mantém contexto atualizado)
-3. **Fine-Tuning** (caro, muda comportamento)
-4. **Híbrido** (muito caro, máxima qualidade)
-
-Comece sempre pelo topo, só desça se necessário.
-
-#### **Qual vector database devo usar?**
-
-Depende do seu caso:
-
-- **Desenvolvimento/Prototipagem:** ChromaDB (gratuito, fácil)
-- **Produção pequena (< 100k docs):** Chroma ou FAISS
-- **Produção média (100k-1M docs):** Qdrant ou Weaviate
-- **Produção grande (> 1M docs):** Pinecone ou Weaviate Cloud
-
-#### **Fine-tuning funciona com poucos dados?**
-
-Tecnicamente sim, mas resultados são ruins. Mínimos recomendados:
-
-- **500 exemplos:** Mínimo absoluto (resultados fracos)
-- **1.000-5.000 exemplos:** Aceitável para casos simples
-- **10.000+ exemplos:** Ideal para boa qualidade
-- **50.000+ exemplos:** Excelente para casos complexos
-
-**Dica:** quantidade não substitui representatividade. Reserve teste separado e meça a curva de aprendizado; não há um mínimo universal de mil exemplos.
-
-#### **Posso fazer fine-tuning grátis?**
-
-Sim, mas precisa de GPU. Opções:
-
-- **Google Colab (gratuito):** GPU T4, limitado a 12h
-- **Kaggle (gratuito):** GPU T4/P100, 30h/semana
-- **Paperspace Gradient (gratuito):** GPU limitada
-
-Para produção, precisará de GPU própria ou serviços pagos.
-
-#### **RAG funciona para imagens e áudio?**
-
-Sim! RAG multimodal funciona com:
-
-- **Imagens:** Usando CLIP embeddings
-- **Áudio:** Transcrição + embeddings ou audio embeddings
-- **Vídeo:** Frames + transcrição + embeddings
-- **Documentos:** PDFs, Word, etc
-
-Mas requer modelos especializados (não coberto neste artigo).
-
-#### **O fine-tuning do notebook é real ou simulado?**
-
-É **REAL mas DEMONSTRATIVO**:
-
-✅ **REAL:**
-
-- Código de produção (LoRA + PyTorch)
-- Treinamento real (backpropagation)
-- Modelo realmente aprende
-- Pesos são atualizados
-
-⚠️ **DEMONSTRATIVO:**
-
-- Poucos exemplos (3 vs 1.000+ produção)
-- Modelo pequeno (GPT-2 124M vs 7B-70B)
-- Poucas epochs (3 vs 10-50)
-- CPU/T4 (vs A100 produção)
-
-**Objetivo:** Mostrar processo real em escala educacional.
-
----
-
-## 🚀 Como Executar
+<a id="-como-executar"></a>
 
 #### Opção 1 - Google Colab (Recomendado)
 
@@ -389,22 +195,258 @@ python src/main.py
 
 ---
 
+### O que você vai aprender
+
+<a id="-o-que-você-vai-aprender"></a>
+
+#### No Artigo Completo
+
+- ✅ Conceitos de RAG e Fine-Tuning
+- ✅ Quando usar cada abordagem
+- ✅ Comparação técnica detalhada
+- ✅ Análise de custos real ($100 a $100k)
+- ✅ Matriz de decisão objetiva (12 critérios)
+- ✅ 3 casos de sucesso documentados
+- ✅ 4 casos de fracasso ($1M+ perdidos)
+- ✅ Arquitetura híbrida (RAG + Fine-Tuning)
+- ✅ Métricas de avaliação
+- ✅ FAQ técnico (7 perguntas)
+
+#### No Notebook Interativo
+
+- ✅ Implementação de Modelo Base (baseline)
+- ✅ Implementação completa de RAG
+- ✅ **Fine-tuning REAL com LoRA** (GPT-2 + PyTorch)
+- ✅ Comparação lado a lado das 3 abordagens
+- ✅ Análise de custos por volume
+- ✅ Calculadora de break-even
+- ✅ Matriz de decisão aplicada
+- ✅ Lições práticas de erros e acertos
+- ✅ Exercícios hands-on
+
+---
+
+### 💰 Estimativa de Custos (Produção)
+
+---
+
+#### Setup Inicial
+
+- **Modelo Base:** $0 (usa APIs)
+- **RAG:** $100-500 (vector store + setup)
+- **Fine-Tuning:** $5.000-15.000 (treino com GPU)
+- **Híbrido:** $10.000-20.000 (ambos)
+
+---
+
+#### Custo Mensal (10k queries)
+
+- **Modelo Base:** ~$100
+- **RAG:** ~$300
+- **Fine-Tuning:** ~$200 (+ $500 manutenção)
+- **Híbrido:** ~$500
+
+**Limite:** estes valores são hipóteses didáticas, não benchmark de custo. Na calculadora do notebook, 10 mil consultas/mês durante 12 meses resultam em US$ 12 (base), US$ 1.136 (RAG) e US$ 16.024 (fine-tuning), incluindo setups/manutenção assumidos. O break-even RAG/FT é cerca de 12,42 milhões de consultas/mês sob essas mesmas hipóteses.
+
+---
+
+### 📊 Casos de Uso Abordados
+
+---
+
+#### Use RAG quando
+
+- ✅ Informações mudam frequentemente (legislação, preços)
+- ✅ Precisa citar fontes (transparência, compliance)
+- ✅ Orçamento limitado (< $5.000)
+- ✅ Volume < 500k queries/mês
+- ✅ Implementação rápida (1-2 semanas)
+
+**Exemplo:** Assistente de investimentos (nosso caso no notebook)
+
+---
+
+#### Use Fine-Tuning quando
+
+- ✅ Tom/estilo muito específico (marca, compliance)
+- ✅ Domínio ultra-técnico (médico, jurídico)
+- ✅ Volume muito alto (> 1M queries/mês)
+- ✅ Latência crítica (< 100ms)
+- ✅ Informações relativamente estáveis
+
+**Exemplo:** Assistente médico especializado
+
+---
+
+#### Use Híbrido quando
+
+- ✅ Precisa especialização + informações atualizadas
+- ✅ Budget não é limitante (> $10k)
+- ✅ Caso mission-critical
+- ✅ Usuários pagam premium
+
+**Exemplo:** Assistente jurídico especializado
+
+---
+
+### 🔍 Estrutura de Arquivos
+
+```bash
+0004_rag_vs_finetuning/
+├── README.md                           # Este arquivo
+├── requirements.txt                    # Dependências Python
+├── article/
+│   └── ARTICLE.md                      # Conteúdo do artigo completo
+├── assets/
+│   └── DESCRICAO_IMAGENS.md           # Especificações das imagens
+├── notebooks/
+│   └── rag_vs_finetuning.ipynb        # Notebook comparativo
+├── src/
+│   └── main.py                         # Script demonstrativo
+└── STATUS_FINAL.md                     # Relatório de conclusão
+```
+
+---
+
+### ❓ FAQ (Perguntas Frequentes)
+
+---
+
+#### **Por que começar com RAG e não Fine-Tuning?**
+
+RAG é mais rápido (1-2 semanas vs 1-3 meses), mais barato ($100-500 vs $5k-50k) e mais fácil de manter. 80% dos casos são resolvidos com RAG. Só escale para fine-tuning se RAG não atender 80% das necessidades.
+
+---
+
+#### **Posso usar modelos locais ao invés de APIs?**
+
+Sim! Substitua Groq por:
+
+- **Ollama** (mais fácil): Roda modelos localmente
+- **LM Studio**: Interface gráfica amigável
+- **vLLM**: Alta performance em produção
+
+**Requisitos:** GPU potente (RTX 4090, A100, H100) para performance aceitável. CPU funciona mas é muito lento.
+
+---
+
+#### **O notebook funciona em qual versão do Python?**
+
+Python 3.14.
+
+---
+
+#### **Quanto custa rodar em produção?**
+
+**RAG:** $100-350/mês para 10k consultas
+**Fine-Tuning:** $500-2.000/mês para 10k consultas
+**Híbrido:** $300-2.500/mês para 10k consultas
+
+**Observação:** Valores assumem uso de APIs (Groq, OpenAI). Com modelos locais, custo é apenas infraestrutura (GPU + eletricidade).
+
+---
+
+#### **Preciso saber Machine Learning para usar RAG?**
+
+**Não!** RAG é mais "engenharia de busca" do que ML. Se você sabe:
+
+- Python básico
+- Como usar APIs REST
+- Conceitos de banco de dados
+
+Você consegue implementar RAG. Fine-Tuning **sim**, precisa conhecimento ML intermediário.
+
+---
+
+#### **Posso combinar RAG com Prompt Engineering?**
+
+**Sim, e deveria!** A hierarquia recomendada é:
+
+1. **Prompt Engineering** (grátis, rápido)
+2. **RAG** (barato, mantém contexto atualizado)
+3. **Fine-Tuning** (caro, muda comportamento)
+4. **Híbrido** (muito caro, máxima qualidade)
+
+Comece sempre pelo topo, só desça se necessário.
+
+---
+
+#### **Qual vector database devo usar?**
+
+Depende do seu caso:
+
+- **Desenvolvimento/Prototipagem:** ChromaDB (gratuito, fácil)
+- **Produção pequena (< 100k docs):** Chroma ou FAISS
+- **Produção média (100k-1M docs):** Qdrant ou Weaviate
+- **Produção grande (> 1M docs):** Pinecone ou Weaviate Cloud
+
+---
+
+#### **Fine-tuning funciona com poucos dados?**
+
+Tecnicamente sim, mas resultados são ruins. Mínimos recomendados:
+
+- **500 exemplos:** Mínimo absoluto (resultados fracos)
+- **1.000-5.000 exemplos:** Aceitável para casos simples
+- **10.000+ exemplos:** Ideal para boa qualidade
+- **50.000+ exemplos:** Excelente para casos complexos
+
+**Dica:** quantidade não substitui representatividade. Reserve teste separado e meça a curva de aprendizado; não há um mínimo universal de mil exemplos.
+
+---
+
+#### **Posso fazer fine-tuning grátis?**
+
+Sim, mas precisa de GPU. Opções:
+
+- **Google Colab (gratuito):** GPU T4, limitado a 12h
+- **Kaggle (gratuito):** GPU T4/P100, 30h/semana
+- **Paperspace Gradient (gratuito):** GPU limitada
+
+Para produção, precisará de GPU própria ou serviços pagos.
+
+---
+
+#### **RAG funciona para imagens e áudio?**
+
+Sim! RAG multimodal funciona com:
+
+- **Imagens:** Usando CLIP embeddings
+- **Áudio:** Transcrição + embeddings ou audio embeddings
+- **Vídeo:** Frames + transcrição + embeddings
+- **Documentos:** PDFs, Word, etc
+
+Mas requer modelos especializados (não coberto neste artigo).
+
+---
+
+#### **O fine-tuning do notebook é real ou simulado?**
+
+É **REAL mas DEMONSTRATIVO**:
+
+✅ **REAL:**
+
+- Código de produção (LoRA + PyTorch)
+- Treinamento real (backpropagation)
+- Modelo realmente aprende
+- Pesos são atualizados
+
+⚠️ **DEMONSTRATIVO:**
+
+- Poucos exemplos (3 vs 1.000+ produção)
+- Modelo pequeno (GPT-2 124M vs 7B-70B)
+- Poucas epochs (3 vs 10-50)
+- CPU/T4 (vs A100 produção)
+
+**Objetivo:** Mostrar processo real em escala educacional.
+
+---
+
 ### 📚 Artigos Relacionados
 
 - [Artigo 0001: LLM vs LRM](../0001_llm_x_lrm/article/ARTICLE.md)
 - [Artigo 0002: Embeddings e Vetorização](../0002_embeddings_vetorizacao/article/ARTICLE.md)
 - [Artigo 0003: RAG e Vector Database](../0003_rag_vector_database/article/ARTICLE.md)
-
----
-
-### 🔗 Links Úteis
-
-- **Artigo Completo:** [ARTICLE.md](./article/ARTICLE.md)
-- **Notebook no Colab:** [Abrir Colab](https://colab.research.google.com/github/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/notebooks/rag_vs_finetuning.ipynb)
-- **Repositório GitHub:** [pathbit-academy-ai](https://github.com/pathbit/pathbit-academy-ai)
-- **Groq Console:** [console.groq.com](https://console.groq.com/)
-- **LangChain Docs:** [python.langchain.com](https://python.langchain.com/)
-- **Hugging Face PEFT:** [PEFT Documentation](https://huggingface.co/docs/peft/)
 
 ---
 
@@ -441,8 +483,29 @@ Contribuições são bem-vindas! Para contribuir:
 
 **Desenvolvido com ❤️ pela [Pathbit](https://www.pathbit.com.br/)**
 
-## Limites das estimativas financeiras
+---
+
+### Limites das estimativas financeiras
 
 Todas as faixas de dólares, exemplos e tempos acima são cenários ilustrativos,
 não medições em `data/` nem preços atuais de um fornecedor. Consulte preços,
 tokens, hardware e volume do seu projeto. Few-shot prompting não é fine-tuning.
+
+---
+
+### Links úteis
+
+<a id="-links-úteis"></a>
+- **Artigo Completo:** [ARTICLE.md](./article/ARTICLE.md)
+- **Notebook no Colab:** [Abrir Colab](https://colab.research.google.com/github/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/notebooks/rag_vs_finetuning.ipynb)
+- **Repositório GitHub:** [pathbit-academy-ai](https://github.com/pathbit/pathbit-academy-ai)
+- **Groq Console:** [console.groq.com](https://console.groq.com/)
+- **LangChain Docs:** [python.langchain.com](https://python.langchain.com/)
+- **Hugging Face PEFT:** [PEFT Documentation](https://huggingface.co/docs/peft/)
+- [Versão para LinkedIn](article/ARTICLE_LINKEDIN.md)
+- [Post para LinkedIn](article/POST_LINKEDIN.md)
+- [Notebook](notebooks/rag_vs_finetuning.ipynb)
+
+---
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

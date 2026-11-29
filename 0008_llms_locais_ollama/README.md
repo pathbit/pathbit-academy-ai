@@ -2,9 +2,11 @@
 
 ## 0008_llms_locais_ollama
 
-**Ano:** 2026  
-**ID do Artigo:** 0008  
-**Autor:** Eliel Sousa  
+[Português (Brasil)](README.md) · [English](README.en.md) · [Español](README.es.md)
+
+**Ano:** 2026\
+**ID do Artigo:** 0008\
+**Autor:** Eliel Sousa\
 **Categoria:** Inteligência Artificial / LLMs Locais com Ollama
 
 ---
@@ -54,6 +56,8 @@ O artigo distingue o benchmark histórico em CPU da execução de conferência d
 - Python 3.14+ (compatível com 3.10+) executando em ambiente virtual isolado (.venv)
 - Sem cobrança de API por token após baixar modelos; hardware e energia têm custo
 - Conexão de internet apenas para baixar a imagem e os modelos abertos na primeira execução
+
+[Baixar Python](https://www.python.org/downloads/). [Baixar Docker com Compose](https://docs.docker.com/compose/install/).
 
 #### Subir o Ollama e puxar os modelos
 
@@ -143,18 +147,18 @@ A pasta de saída contém os arquivos abaixo. A pasta `data/` do módulo guarda 
 
 ---
 
-### Versões para LinkedIn
-
-- [Artigo para LinkedIn](article/ARTICLE_LINKEDIN.md)
-- [Post para o feed](article/POST_LINKEDIN.md)
-
----
-
 ### Links úteis
 
+<a id="versões-para-linkedin"></a>
 - Artigo completo: [ARTICLE.md](./article/ARTICLE.md)
 - Repositório: [pathbit-academy-ai](https://github.com/pathbit/pathbit-academy-ai)
 - Artigo anterior: [0007 - Agentes e Tool Calling](https://github.com/pathbit/pathbit-academy-ai/blob/master/0007_agentes_tool_calling/article/ARTICLE.md)
 - Próximo artigo: [0009 - Saída Estruturada](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/article/ARTICLE.md)
 - Conclusão da trilogia: [0010 - MCP Local](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/article/ARTICLE.md)
+- [Artigo para LinkedIn](article/ARTICLE_LINKEDIN.md)
+- [Post para o feed](article/POST_LINKEDIN.md)
+- [Notebook](notebooks/llms_locais_ollama.ipynb)
 
+---
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

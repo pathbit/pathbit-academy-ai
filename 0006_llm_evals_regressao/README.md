@@ -2,9 +2,11 @@
 
 ## 0006_llm_evals_regressao
 
-**Ano:** 2026  
-**ID do Artigo:** 0006  
-**Autor:** Eliel Sousa  
+[Português (Brasil)](README.md) · [English](README.en.md) · [Español](README.es.md)
+
+**Ano:** 2026\
+**ID do Artigo:** 0006\
+**Autor:** Eliel Sousa\
 **Categoria:** Inteligência Artificial / Avaliação de LLM
 
 ---
@@ -41,15 +43,21 @@ Tudo usando modelos gratuitos do Hugging Face.
 
 ---
 
-### Início rápido
+### Como Executar
 
-Compare os [resultados versionados sem baixar modelos](article/ARTICLE.md#3-reconstrua-a-decisão-a-partir-dos-dados). O recorte histórico contém três casos de criticidade alta. A seção explica como a regra atual reaplica a decisão aos CSVs.
+#### Pré-requisitos
 
-#### Pré-requisitos da execução com modelos
+<a id="pré-requisitos-da-execução-com-modelos"></a>
 
 - Python 3.14+ (compatível com 3.10+) executando em ambiente virtual isolado (.venv)
 - Sem cobrança de API por token após baixar modelos; hardware e energia têm custo
 - Conexão de internet apenas para baixar os modelos abertos do Hugging Face na primeira execução
+
+[Baixar Python](https://www.python.org/downloads/).
+
+#### Início rápido
+
+Compare os [resultados versionados sem baixar modelos](article/ARTICLE.md#3-reconstrua-a-decisão-a-partir-dos-dados). O recorte histórico contém três casos de criticidade alta. A seção explica como a regra atual reaplica a decisão aos CSVs.
 
 #### Preparar o ambiente
 
@@ -114,11 +122,12 @@ Depois da execução, você terá:
 
 ### Links úteis
 
+- Repositório: [pathbit-academy-ai](https://github.com/pathbit/pathbit-academy-ai)
 - [Artigo completo](article/ARTICLE.md)
 - [Artigo para LinkedIn](article/ARTICLE_LINKEDIN.md)
 - [Post para LinkedIn](article/POST_LINKEDIN.md)
 - [Destaques em PDF](highlight/highlights_0006.pdf)
-- Repositório: [pathbit-academy-ai](https://github.com/pathbit/pathbit-academy-ai)
+- [Notebook](notebooks/llm_evals_regressao.ipynb)
 
 ---
 

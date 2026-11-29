@@ -94,7 +94,8 @@ python3 -c "import json,os; print(json.load(open(os.path.expanduser('~/.claude/s
 
 ## Convenções do repositório
 
-- **Idioma:** artigos, documentação, comentários de código e mensagens de commit em **português**. Identificadores de código e termos técnicos permanecem na forma original.
+- **Idioma:** escreva a documentação e os artigos em **português do Brasil** por padrão. Mantenha versões equivalentes em inglês e espanhol. Escreva código, identificadores e comentários de código em **inglês**. Use português do Brasil nas mensagens de commit.
 - **Mensagens de commit:** *Conventional Commits* (`feat`, `fix`, `docs`, `chore`, `test`, `refactor`), com corpo explicando **por que** a mudança existe, não apenas o que mudou.
 - **Segredos:** nunca commite credencial real. Só arquivos `.example` são versionados; a cópia ativa fica no `.gitignore`. O validador recusa um token real dentro de um template.
 - **Artigos:** o bloco `json` de configuração publicado em um `ARTICLE.md` deve ser **idêntico** ao arquivo `.example` correspondente — `make valida-consistencia` verifica isso.
+- **README dos módulos:** siga o [modelo do artigo 0005](0005_prompt_engineering_avancado/README.md). Use o nome do repositório, o identificador do módulo, ano, autor e categoria. Organize resumo, tecnologias, estrutura e execução, com pré-requisitos e download oficial dentro de Como Executar. Depois apresente o que o leitor vai aprender, os artefatos quando houver e os links. Use a mesma estrutura em português do Brasil, inglês e espanhol.

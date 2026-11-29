@@ -2,9 +2,11 @@
 
 ## 0010_mcp_local
 
-**Ano:** 2026  
-**ID do Artigo:** 0010  
-**Autor:** Eliel Sousa  
+[Português (Brasil)](README.md) · [English](README.en.md) · [Español](README.es.md)
+
+**Ano:** 2026\
+**ID do Artigo:** 0010\
+**Autor:** Eliel Sousa\
 **Categoria:** Inteligência Artificial / Model Context Protocol (MCP) e Agentes Locais
 
 ---
@@ -44,11 +46,11 @@ Abra uma sessão **Model Context Protocol (MCP)** via `stdio` e, em seguida, dei
 
 ---
 
-### Início rápido
+### Como Executar
 
-Para inspecionar o servidor antes de instalar Ollama, prepare o ambiente Python e execute [a sessão MCP sem modelo](article/ARTICLE.md#3-faça-a-primeira-chamada-sem-ollama) do artigo.
+#### Pré-requisitos
 
-#### Pré-requisitos do laboratório com modelo
+<a id="pré-requisitos-do-laboratório-com-modelo"></a>
 
 1. **Ollama em Execução:**
    ```bash
@@ -71,6 +73,12 @@ Para inspecionar o servidor antes de instalar Ollama, prepare o ambiente Python 
    pip install --upgrade pip
    pip install -r requirements.txt
    ```
+
+[Baixar Python](https://www.python.org/downloads/).
+
+#### Início rápido
+
+Para inspecionar o servidor antes de instalar Ollama, prepare o ambiente Python e execute [a sessão MCP sem modelo](article/ARTICLE.md#3-faça-a-primeira-chamada-sem-ollama) do artigo.
 
 #### Rodar o laboratório automatizado MCP
 
@@ -105,6 +113,12 @@ python src/main.py
 
 ---
 
+### O que você vai aprender
+
+1. Separar descoberta, validação dos argumentos, planejamento e execução da ferramenta.
+
+---
+
 ### Artefatos gerados
 
 Ao executar o laboratório, você terá:
@@ -118,26 +132,26 @@ Ao executar o laboratório, você terá:
 
 ---
 
-### Versão para LinkedIn
+### Licença e Créditos
 
-- `article/ARTICLE_LINKEDIN.md` - artigo para LinkedIn Pulse com análise aprofundada.
-- `article/POST_LINKEDIN.md` - post conciso pronto para publicar no feed do LinkedIn.
+Código e artigos sob a [licença MIT](../LICENSE).
 
 ---
 
 ### Links úteis
 
+<a id="versão-para-linkedin"></a>
+- `article/ARTICLE_LINKEDIN.md` - artigo para LinkedIn Pulse com análise aprofundada.
+- `article/POST_LINKEDIN.md` - post conciso pronto para publicar no feed do LinkedIn.
 - Artigo completo: [ARTICLE.md](./article/ARTICLE.md)
 - Repositório: [pathbit-academy-ai](https://github.com/pathbit/pathbit-academy-ai)
 - Artigo anterior 1: [0008 - LLMs Locais com Ollama](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/article/ARTICLE.md)
 - Artigo anterior 2: [0009 - Saída Estruturada](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/article/ARTICLE.md)
 - Próximo laboratório: [0011 - Aprovação humana e idempotência](../0011_aprovacao_idempotencia/article/ARTICLE.md)
+- [Versão para LinkedIn](article/ARTICLE_LINKEDIN.md)
+- [Post para LinkedIn](article/POST_LINKEDIN.md)
+- [Notebook](notebooks/mcp_local.ipynb)
 
 ---
 
-### Licença e Créditos
-
-Código e artigos sob a [licença MIT](../LICENSE).
-
 Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)
-

@@ -2,21 +2,33 @@
 
 ## 0001_llm_x_lrm
 
-**Ano:** 2025
-**ID do Artigo:** 0001
-**Autor:** Eliel Sousa
+[Português (Brasil)](README.md) · [English](README.en.md) · [Español](README.es.md)
+
+**Ano:** 2025\
+**ID do Artigo:** 0001\
+**Autor:** Eliel Sousa\
 **Categoria:** Inteligência Artificial / Modelos de Linguagem
 
 ---
 
-### 📌 Resumo
+### Resumo
+
+<a id="-resumo"></a>
 
 Este artigo explora as diferenças entre **LLM (Large Language Models)** e **LRM (Large Reasoning Models)**, cobrindo conceitos, casos de uso, vantagens e limitações.
 Inclui exemplos práticos, código em Python e comparações de desempenho.
 
 ---
 
-### 📂 Estrutura do Artigo
+### Tecnologias e Modelos Utilizados
+
+- `Ollama`, `Groq`, `qwen2.5:0.5b`, `qwen2.5:1.5b`, `Jupyter`
+
+---
+
+### Estrutura do Artigo
+
+<a id="-estrutura-do-artigo"></a>
 
 - **`article/ARTICLE.md`** - Conteúdo do artigo.
 - **`assets/`** - Imagens, diagramas e outras mídias.
@@ -27,7 +39,18 @@ Inclui exemplos práticos, código em Python e comparações de desempenho.
 
 ---
 
-### Modo local explícito sem chave cloud
+### Como Executar
+
+#### Pré-requisitos
+
+<a id="-pré-requisitos"></a>
+
+- Python 3.14+ (compatível com 3.10+) executando em ambiente virtual isolado (.venv)
+- Conta gratuita no [Groq Cloud](https://console.groq.com/keys) com API Key gerada
+
+[Baixar Python](https://www.python.org/downloads/).
+
+#### Modo local explícito sem chave cloud
 
 Com o [Ollama do módulo 0008](../0008_llms_locais_ollama/README.md) em execução
 e os modelos `qwen2.5:0.5b` e `qwen2.5:1.5b` baixados,
@@ -35,12 +58,7 @@ e os modelos `qwen2.5:0.5b` e `qwen2.5:1.5b` baixados,
 Qwen para validar o fluxo. As medições de Groq e de LRM dependem da execução
 cloud com `GROQ_API_KEY`.
 
-## 🚀 Como Executar os Exemplos
-
-#### 📋 Pré-requisitos
-
-- Python 3.14+ (compatível com 3.10+) executando em ambiente virtual isolado (.venv)
-- Conta gratuita no [Groq Cloud](https://console.groq.com/keys) com API Key gerada
+<a id="-como-executar-os-exemplos"></a>
 
 #### 📦 Versões dos Pacotes
 
@@ -124,3 +142,23 @@ Para problemas específicos, consulte a documentação na pasta `docs/`:
 └── src/
     └── main.py                        # Script principal
 ```
+
+---
+
+### O que você vai aprender
+
+1. Relacionar o tipo de tarefa à escolha do modelo e interpretar corretamente latência e saída.
+
+---
+
+### Links úteis
+
+- [Artigo completo](article/ARTICLE.md)
+- [Versão para LinkedIn](article/ARTICLE_LINKEDIN.md)
+- [Post para LinkedIn](article/POST_LINKEDIN.md)
+- [Notebook](notebooks/comparacao_llm_lrm.ipynb)
+- [Repositório](https://github.com/pathbit/pathbit-academy-ai)
+
+---
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

@@ -2,9 +2,11 @@
 
 ## 0005_prompt_engineering_avancado
 
-**Ano:** 2026  
-**ID do Artigo:** 0005  
-**Autor:** Eliel Sousa  
+[Português (Brasil)](README.md) · [English](README.en.md) · [Español](README.es.md)
+
+**Ano:** 2026\
+**ID do Artigo:** 0005\
+**Autor:** Eliel Sousa\
 **Categoria:** Inteligência Artificial / Prompt Engineering
 
 ---
@@ -55,6 +57,8 @@ Modelos gratuitos alternativos que você pode testar:
 - Sem cobrança de API por token após baixar modelos; hardware e energia têm custo
 - Conexão de internet apenas para baixar os modelos abertos do Hugging Face na primeira execução
 
+[Baixar Python](https://www.python.org/downloads/).
+
 #### Preparar o ambiente
 
 ```bash
@@ -94,6 +98,10 @@ python src/prompt_benchmark.py --models "Qwen/Qwen2.5-0.5B-Instruct,google/flan-
 jupyter notebook notebooks/prompt_engineering_avancado.ipynb
 ```
 
+#### Como conferir o resultado
+
+Para cada modelo executado, confira as estratégias `base`, `estruturado`, `few_shot` e `checklist` no CSV de resultados. O relatório de deltas compara cada estratégia com `base`. Os números variam conforme a execução dos modelos.
+
 ---
 
 ### O que você vai aprender
@@ -121,3 +129,10 @@ Após executar o laboratório, o projeto gera:
 
 - Artigo completo: [ARTICLE.md](./article/ARTICLE.md)
 - Repositório: [pathbit-academy-ai](https://github.com/pathbit/pathbit-academy-ai)
+- [Versão para LinkedIn](article/ARTICLE_LINKEDIN.md)
+- [Post para LinkedIn](article/POST_LINKEDIN.md)
+- [Notebook](notebooks/prompt_engineering_avancado.ipynb)
+
+---
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

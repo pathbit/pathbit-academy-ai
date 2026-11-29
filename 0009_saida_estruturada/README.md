@@ -2,9 +2,11 @@
 
 ## 0009_saida_estruturada
 
-**Ano:** 2026  
-**ID do Artigo:** 0009  
-**Autor:** Eliel Sousa  
+[Português (Brasil)](README.md) · [English](README.en.md) · [Español](README.es.md)
+
+**Ano:** 2026\
+**ID do Artigo:** 0009\
+**Autor:** Eliel Sousa\
 **Categoria:** Inteligência Artificial / Saída Estruturada e Grammar-Guided Sampling
 
 ---
@@ -20,7 +22,6 @@ Este módulo prova como validar sintaxe e contrato das respostas sem confundir i
 - **Análise de Latência e Retry:** soma o tempo de até duas tentativas por caso e distingue falhas de formato das de negócio.
 
 Tudo testado e medido em CPU local via Ollama.
-
 
 ---
 
@@ -74,6 +75,8 @@ Tudo testado e medido em CPU local via Ollama.
    pip install -r requirements.txt
    ```
 
+[Baixar Python](https://www.python.org/downloads/).
+
 #### Rodar o laboratório de benchmarks
 
 ```bash
@@ -107,6 +110,12 @@ python src/main.py
 
 ---
 
+### O que você vai aprender
+
+1. Distinguir JSON válido, conformidade com o esquema e acerto das regras de negócio.
+
+---
+
 ### Artefatos gerados
 
 A pasta de saída contém os arquivos abaixo. A pasta `data/` do módulo guarda a rodada de referência.
@@ -120,24 +129,24 @@ A pasta de saída contém os arquivos abaixo. A pasta `data/` do módulo guarda 
 
 ---
 
-### Versão para LinkedIn
-
-- [Artigo para LinkedIn](article/ARTICLE_LINKEDIN.md)
-- [Post para o feed](article/POST_LINKEDIN.md)
-
----
-
-### Links úteis
-
-- Artigo completo: [ARTICLE.md](./article/ARTICLE.md)
-- Repositório: [pathbit-academy-ai](https://github.com/pathbit/pathbit-academy-ai)
-- Artigo anterior: [0008 - LLMs Locais com Ollama](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/article/ARTICLE.md)
-- Próximo artigo: [0010 - MCP Local](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/article/ARTICLE.md)
-
----
-
 ### Licença e Créditos
 
 Desenvolvido com dedicação pela equipe de engenharia da **[Pathbit](https://www.pathbit.com.br/)**.
 Código e artigos distribuídos sob a licença MIT.
 
+---
+
+### Links úteis
+
+<a id="versão-para-linkedin"></a>
+- Artigo completo: [ARTICLE.md](./article/ARTICLE.md)
+- Repositório: [pathbit-academy-ai](https://github.com/pathbit/pathbit-academy-ai)
+- Artigo anterior: [0008 - LLMs Locais com Ollama](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/article/ARTICLE.md)
+- Próximo artigo: [0010 - MCP Local](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/article/ARTICLE.md)
+- [Artigo para LinkedIn](article/ARTICLE_LINKEDIN.md)
+- [Post para o feed](article/POST_LINKEDIN.md)
+- [Notebook](notebooks/saida_estruturada.ipynb)
+
+---
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

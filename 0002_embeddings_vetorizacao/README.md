@@ -2,14 +2,18 @@
 
 ## 0002_embeddings_vetorizacao
 
-**Ano:** 2025
-**ID do Artigo:** 0002
-**Autor:** Eliel Sousa
+[Português (Brasil)](README.md) · [English](README.en.md) · [Español](README.es.md)
+
+**Ano:** 2025\
+**ID do Artigo:** 0002\
+**Autor:** Eliel Sousa\
 **Categoria:** Inteligência Artificial / Embeddings e Vetorização
 
 ---
 
-### 📌 Resumo
+### Resumo
+
+<a id="-resumo"></a>
 
 Este artigo explora **Embeddings e Vetorização**, fundamentais para que a IA entenda e processe texto de forma eficiente.
 Cobrimos conceitos teóricos, implementações práticas, diferentes tipos de embeddings e casos de uso reais.
@@ -19,7 +23,15 @@ Inclui exemplos práticos, código em Python e comparações de performance entr
 
 ---
 
-### 📂 Estrutura do Artigo
+### Tecnologias e Modelos Utilizados
+
+- `sentence-transformers`, `scikit-learn`, `Pandas`, `Matplotlib`, `Jupyter`
+
+---
+
+### Estrutura do Artigo
+
+<a id="-estrutura-do-artigo"></a>
 
 - **`article/ARTICLE.md`** - Conteúdo do artigo.
 - **`assets/`** - Imagens, diagramas e outras mídias.
@@ -30,14 +42,31 @@ Inclui exemplos práticos, código em Python e comparações de performance entr
 
 ---
 
-### 🚀 Como Executar os Exemplos
+### Como Executar
 
-### 📋 Pré-requisitos
+#### Pré-requisitos
+
+<a id="-pré-requisitos"></a>
 
 - Python 3.14+ (compatível com 3.10+) executando em ambiente virtual isolado (.venv)
 - Acesso ao Hugging Face na primeira execução para baixar o modelo público de embeddings
 
-### 📦 Versões dos Pacotes
+[Baixar Python](https://www.python.org/downloads/).
+
+#### Início rápido
+
+<a id="-quick-start"></a>
+
+Se você quer começar imediatamente:
+
+1. **Clone o repositório** e navegue até a pasta do artigo
+2. **Instale as dependências** com `pip install -r requirements.txt`
+3. **Execute o notebook** com `python src/main.py`
+4. **Explore os exemplos** e adapte para seu projeto
+
+<a id="-como-executar-os-exemplos"></a>
+
+#### 📦 Versões dos Pacotes
 
 - **sentence-transformers:** 3.1.1 (versão histórica; consulte o ambiente instalado)
 - **numpy:** 1.26.4 (versão histórica; consulte o ambiente instalado)
@@ -46,7 +75,7 @@ Inclui exemplos práticos, código em Python e comparações de performance entr
 - **jupyter:** 1.1.1 (versão histórica; consulte o ambiente instalado)
 - **ipython:** 9.5.0 (versão histórica; consulte o ambiente instalado)
 
-### 🚀 Execução Local
+#### 🚀 Execução Local
 
 ```bash
 # Clonar o repositório
@@ -65,35 +94,35 @@ pip install -r requirements.txt
 python src/main.py
 ```
 
-### 📓 Executar o Jupyter Notebook
+#### 📓 Executar o Jupyter Notebook
 
-### Opção 1 - Usando o script main.py (Recomendado)
+#### Opção 1 - Usando o script main.py (Recomendado)
 
 ```bash
 # Com o ambiente virtual ativado
 python src/main.py
 ```
 
-### Opção 2 - Executar diretamente
+#### Opção 2 - Executar diretamente
 
 ```bash
 # Com o ambiente virtual ativado
 jupyter notebook notebooks/embeddings_vetorizacao.ipynb
 ```
 
-### ⚠️ Importante para execução local
+#### ⚠️ Importante para execução local
 
 - O notebook foi adaptado para funcionar tanto no Colab quanto localmente
 - O notebook usa um modelo público do Hugging Face e roda sem chave de API.
 
-### 🔧 Soluções para erros comuns
+#### 🔧 Soluções para erros comuns
 
 Para problemas específicos, consulte a documentação na pasta `docs/`:
 
 - [Solução para erro do Google Colab](../docs/SOLUCAO_ERRO_COLAB.md)
 - [Atualizações de versões](../docs/ATUALIZACOES_VERSOES.md)
 
-### 🔍 Estrutura de Arquivos
+#### 🔍 Estrutura de Arquivos
 
 ```bash
 0002_embeddings_vetorizacao/
@@ -111,14 +140,9 @@ Para problemas específicos, consulte a documentação na pasta `docs/`:
 
 ---
 
-### 📚 Artigos Relacionados
+### O que você vai aprender
 
-- **[Artigo 0001: LLM vs LRM](../0001_llm_x_lrm/README.md)** - Entenda as diferenças entre Large Language Models e Large Reasoning Models
-- **[Próximo Artigo: 0003 - RAG (Retrieval Augmented Generation)](../0003_rag_vector_database/README.md)** - Como combinar embeddings com LLMs para respostas mais precisas
-
----
-
-### 🎯 O que você vai aprender
+<a id="-o-que-você-vai-aprender"></a>
 
 1. **Conceitos Fundamentais** - O que são embeddings e por que são essenciais
 2. **Tipos de Embeddings** - Diferentes modelos e suas aplicações
@@ -129,14 +153,10 @@ Para problemas específicos, consulte a documentação na pasta `docs/`:
 
 ---
 
-### 🚀 Quick Start
+### 📚 Artigos Relacionados
 
-Se você quer começar imediatamente:
-
-1. **Clone o repositório** e navegue até a pasta do artigo
-2. **Instale as dependências** com `pip install -r requirements.txt`
-3. **Execute o notebook** com `python src/main.py`
-4. **Explore os exemplos** e adapte para seu projeto
+- **[Artigo 0001: LLM vs LRM](../0001_llm_x_lrm/README.md)** - Entenda as diferenças entre Large Language Models e Large Reasoning Models
+- **[Próximo Artigo: 0003 - RAG (Retrieval Augmented Generation)](../0003_rag_vector_database/README.md)** - Como combinar embeddings com LLMs para respostas mais precisas
 
 ---
 
@@ -145,3 +165,17 @@ Se você quer começar imediatamente:
 > Embeddings são a ponte entre linguagem humana e matemática computacional. Dominar este conceito é fundamental para qualquer projeto de IA que trabalhe com texto. Não pule esta etapa - ela é a base para RAG, sistemas de busca semântica e muito mais.
 
 **Eliel Sousa** - _Pathbit Academy AI_
+
+---
+
+### Links úteis
+
+- [Artigo completo](article/ARTICLE.md)
+- [Versão para LinkedIn](article/ARTICLE_LINKEDIN.md)
+- [Post para LinkedIn](article/POST_LINKEDIN.md)
+- [Notebook](notebooks/embeddings_vetorizacao.ipynb)
+- [Repositório](https://github.com/pathbit/pathbit-academy-ai)
+
+---
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)
