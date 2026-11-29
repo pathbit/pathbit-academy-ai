@@ -38,13 +38,16 @@ The rule sends `negation` to `billing`. The expected queue is `technical`. The `
 
 Laya downloads its multilingual checkpoint on the first run. Set `TYPESAFE_API_KEY` in the environment for Jev. For Kev, start the model card server on loopback port 8008. The Kev command uses an English sample. Start with fictional tickets.
 
+Use [uv](https://docs.astral.sh/uv/getting-started/installation/) and Bash or Zsh to prepare the Laya environment.
+
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install 'laya==0.5.6'
-.venv/bin/python 0021_decisoes_tipadas/src/route_tickets.py --backend laya --case negation
-python3 0021_decisoes_tipadas/src/route_tickets.py --backend jev --case negation
+uv venv --python "$(command -v python3)" .venv
+uv pip install --python .venv/bin/python 'laya==0.5.6'
+export LAYA_REVISION=ad9acb9735027bc4eabc1dfb2a15d58bfec0c772
+.venv/bin/python 0021_decisoes_tipadas/src/route_tickets.py --backend laya --case negation --require-inference
+python3 0021_decisoes_tipadas/src/route_tickets.py --backend jev --case negation --require-inference
 python3 0021_decisoes_tipadas/src/route_tickets.py --backend kev --language en \
-  --dataset 0021_decisoes_tipadas/data/tickets.en.json --case negation
+  --dataset 0021_decisoes_tipadas/data/tickets.en.json --case negation --require-inference
 ```
 
 [Laya](https://github.com/NandhaKishorM/laya) · [Jev](https://docs.typesafe.ai/primitives/choice) · [Kev-0.8B](https://github.com/jaredpalmer/kev/blob/main/docs/model-cards/kev-0.8b.md)

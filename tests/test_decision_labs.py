@@ -1,5 +1,6 @@
 """Regression coverage for the fictional ticket decision labs."""
 
+from contextlib import redirect_stdout
 import importlib.util
 import io
 import json
@@ -84,6 +85,15 @@ class DecisionLabTests(unittest.TestCase):
         self.assertEqual(report["language"], "en")
         self.assertEqual(report["results"][0]["route"], "review")
         self.assertIsNone(report["results"][0]["candidate"])
+
+    def test_require_inference_reports_partial_failures(self):
+        partial_run = {"results": [{"candidate": "technical"}, {"candidate": None, "route": "review"}]}
+        for flags, status in (([], 0), (["--require-inference"], 1)):
+            with self.subTest(flags=flags), patch.object(
+                sys, "argv", ["route_tickets.py", "--backend", "laya", *flags]
+            ), patch.object(routing, "run", return_value=partial_run), redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(routing.main(), status)
+                self.assertEqual(json.loads(output.getvalue()), partial_run)
 
     def test_missing_jev_credentials_returns_usage_error(self):
         with patch.dict(os.environ, {"TYPESAFE_API_KEY": ""}):

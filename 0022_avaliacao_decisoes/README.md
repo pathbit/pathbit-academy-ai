@@ -39,6 +39,8 @@ Na amostra sintética, 0,70 automatiza seis casos e comete três erros. Em 0,85,
 Para avaliar seu modelo, execute o [0021](../0021_decisoes_tipadas/README.md) com `--dataset 0022_avaliacao_decisoes/data/holdout.json`. Salve a saída em uma pasta temporária. Passe o arquivo ao avaliador com `--report CAMINHO`.
 
 
+O [Show-Me-The-Code](article/ARTICLE.md#show-me-the-code) mostra o procedimento com duas rodadas reais de Laya em português e duas de Kev em inglês. A ordem das opções é invertida para medir a estabilidade.
+
 ### O que você vai aprender
 
 Compare erro e cobertura ao trocar o limiar, separe erros críticos e repita a avaliação com a ordem das opções invertida.

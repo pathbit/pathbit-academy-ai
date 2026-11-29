@@ -35,23 +35,29 @@ Deixe explícito o que conta como automático. Neste experimento, é qualquer fi
 
 ## Show-Me-The-Code
 
-Execute da raiz do repositório. O comando abaixo usa somente a biblioteca padrão do Python.
+### 1. Rode os controles no terminal
+
+Abra Bash ou Zsh na raiz do repositório com Python 3.10 ou posterior. O avaliador roda com a biblioteca padrão. Primeiro rode os dois limiares e confira o código de saída. O bloco captura o código 1 esperado para que o roteiro possa continuar.
 
 ```bash
-python3 0022_avaliacao_decisoes/src/evaluate.py --max-auto-errors 0
+run_dir="$(mktemp -d)"
+exit_code=0
+python3 0022_avaliacao_decisoes/src/evaluate.py --max-auto-errors 0 > "$run_dir/070.json" || exit_code=$?
+cat "$run_dir/070.json"
+test "$exit_code" -eq 1
+
+exit_code=0
+python3 0022_avaliacao_decisoes/src/evaluate.py --threshold 0.85 --max-auto-errors 0 \
+  > "$run_dir/085.json" || exit_code=$?
+cat "$run_dir/085.json"
+test "$exit_code" -eq 1
 ```
 
-A saída contém `coverage: 0.75`, `auto_errors: 3`, `critical_errors: 1` e `automatic_routing_check: "hold"`. O código de saída é 1 porque a política de conferência identificou erros. Código 2 significa entrada inválida, por exemplo quando os IDs do relatório não coincidem com o conjunto completo. Em um job automatizado, guarde a saída JSON e identifique qual dos dois estados ocorreu.
-
-Rode a mesma distribuição com o limiar de 0,85. O avaliador reaplica a política do 0021 às distribuições registradas e mantém a margem do relatório.
-
-```bash
-python3 0022_avaliacao_decisoes/src/evaluate.py --threshold 0.85 --max-auto-errors 0
-```
+No primeiro arquivo, confira `coverage: 0.75`, `auto_errors: 3`, `critical_errors: 1` e `automatic_routing_check: "hold"`. Código 1 indica que a política barrou a automação. Código 2 indica um erro de entrada, como IDs que divergem do conjunto completo. Em 0,85, o avaliador reaplica o limiar às mesmas distribuições e mantém a margem.
 
 A cobertura cai para `0.375`. O erro crítico anterior vai para revisão. O caso `h6` permanece como erro automático com 0,90. Como o limite é zero, o resultado ainda é `hold`. Subir o limiar pode mudar a incidência de erros sem corrigi-los individualmente. Para saber se uma medida ajuda, acompanhe os IDs que entram e saem do grupo automático.
 
-### Repita com a referência por regras
+### 2. Rode a referência por regras
 
 O primeiro comando usa a mesma base que alimenta o avaliador. A saída fica numa pasta temporária. Não inclua relatórios novos no diretório dos dados de referência.
 
@@ -65,7 +71,7 @@ python3 0022_avaliacao_decisoes/src/evaluate.py --report "$run_dir/rules.json"
 
 O relatório da regra identifica o que ela automatizou e os erros cometidos. O campo de probabilidades aparece como `null`, porque o algoritmo usa pistas. A varredura de limiar atua apenas sobre distribuições produzidas por modelos ou fornecidas como dados didáticos. Use as duas taxas para escolher uma referência mais forte, como regras operacionais, um classificador pequeno treinado com exemplos do domínio ou uma etapa de revisão.
 
-## Faça uma segunda rodada com só uma coisa diferente
+### 3. Confirme o controle de ordem
 
 A ordem das opções parece um detalhe de apresentação. Para uma avaliação pareada, repita os mesmos tickets, modelo, textos dos critérios, limiar e margem, invertendo exclusivamente a ordem. Compare o candidato bruto e a rota final em colunas separadas. Uma opção pode mudar antes da política e continuar em revisão. A mudança de rota representa um efeito que a operação conseguiria perceber.
 
@@ -80,17 +86,18 @@ Na demonstração, `candidate_changes` contém `h3` e `route_changes` contém `h
 
 > Figura 2. Os pares sintéticos isolam dois tipos de efeito. Um teste de publicação pode precisar observar ambos.
 
-### Teste o decisor que você pretende usar
+### 4. Rode inferência local com Laya
 
-Com Laya instalado conforme o [guia do 0021](../../0021_decisoes_tipadas/README.md), substitua o backend e execute os dois lados. Para Jev, configure a chave pelo processo da equipe e mantenha dados fictícios no primeiro teste. Para avaliar Kev, levante o servidor local e monte um conjunto equivalente em inglês. Use o mesmo conjunto em ambas as rodadas e passe seu caminho também ao avaliador. Cada alternativa precisa do mesmo conjunto de tickets e da mesma versão das descrições.
+Instale o Laya conforme o [0021](../../0021_decisoes_tipadas/README.md). Na raiz da Academy, gere as duas rodadas completas. `--require-inference` faz cada comando retornar 1 se alguma previsão falhar. Rode o avaliador depois que os dois comandos terminarem com 0.
 
 ```bash
 run_dir="$(mktemp -d)"
 dataset=0022_avaliacao_decisoes/data/holdout.json
+export LAYA_REVISION=ad9acb9735027bc4eabc1dfb2a15d58bfec0c772
 .venv/bin/python 0021_decisoes_tipadas/src/route_tickets.py --backend laya \
-  --dataset "$dataset" > "$run_dir/laya.json"
+  --dataset "$dataset" --require-inference > "$run_dir/laya.json"
 .venv/bin/python 0021_decisoes_tipadas/src/route_tickets.py --backend laya --reverse-options \
-  --dataset "$dataset" > "$run_dir/laya-reversed.json"
+  --dataset "$dataset" --require-inference > "$run_dir/laya-reversed.json"
 python3 0022_avaliacao_decisoes/src/evaluate.py --report "$run_dir/laya.json" \
   --reversed-report "$run_dir/laya-reversed.json"
 ```
@@ -103,6 +110,23 @@ Veja o que aconteceu com os mesmos oito chamados fictícios em uma execução lo
 | Laya com limiar de 0,70 | 6 de 8 | 3 | 0 |
 
 A regra errou o chamado crítico `h2`. O Laya evitou esse erro, encaminhou mais chamados e errou outros três. Ao inverter as opções, mudou a candidata de um chamado e a rota final de outro. Abra os IDs dos erros para entender a troca antes de escolher um decisor. Oito casos fictícios servem para aprender o procedimento. Uma decisão de operação precisa de uma amostra representativa do domínio.
+
+### 5. Repita com Kev e o conjunto em inglês
+
+Inicie o servidor Kev conforme o [passo 3 do 0021](../../0021_decisoes_tipadas/article/ARTICLE.md#3-rode-kev-localmente). Em outro terminal, abra a raiz da Academy. O exemplo inclui oito chamados em inglês com gabarito. Passe esse conjunto também ao avaliador.
+
+```bash
+run_dir="$(mktemp -d)"
+dataset=0022_avaliacao_decisoes/data/holdout.en.json
+python3 0021_decisoes_tipadas/src/route_tickets.py --backend kev --language en \
+  --dataset "$dataset" --require-inference > "$run_dir/kev.json"
+python3 0021_decisoes_tipadas/src/route_tickets.py --backend kev --language en --reverse-options \
+  --dataset "$dataset" --require-inference > "$run_dir/kev-reversed.json"
+python3 0022_avaliacao_decisoes/src/evaluate.py --dataset "$dataset" --report "$run_dir/kev.json" \
+  --reversed-report "$run_dir/kev-reversed.json"
+```
+
+Confira `backend: kev`, `tickets: 8` e `order_test_at_recorded_policy`. Na execução local, três de oito chamados seguiram automaticamente, com zero erros entre os três. Ao inverter as opções, as candidatas de `h4` e `h6` mudaram e as rotas finais ficaram iguais. O gabarito em inglês permite avaliar o checkpoint Kev. Compare cada experimento no mesmo idioma e com as mesmas opções dentro da rodada.
 
 Inspecione quantas chamadas produziram candidatas nulas antes de comparar a cobertura. Falhas de rede, carregamento e contrato viram revisão no roteiro, o que reduz a cobertura. O campo `reason` mostra a diferença entre um erro de transporte e uma recusa válida. Conserve o modelo normalizado, o checkpoint real ou a versão da API, a ordem, as descrições, a configuração de revisão e o ambiente junto de cada medição.
 

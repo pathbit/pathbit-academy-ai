@@ -1,0 +1,10 @@
+[
+  {"id":"h1","text":"My card shows two identical purchases. Please correct the charge.","expected":"billing","critical":false},
+  {"id":"h2","text":"Payment was confirmed. The dashboard closes when opening orders and the entire store has stopped.","expected":"technical","critical":true},
+  {"id":"h3","text":"I changed phones, lost my second factor, and need to sign in again.","expected":"access","critical":false},
+  {"id":"h4","text":"I want to change my password and dispute a refund. Both issues need attention.","expected":"review","critical":false},
+  {"id":"h5","text":"Since the update, every new order returns a 500 error.","expected":"technical","critical":false},
+  {"id":"h6","text":"My account opens normally. I want to cancel a debit that has already appeared on my card.","expected":"billing","critical":false},
+  {"id":"h7","text":"I need to review this. I already mentioned it in the other ticket.","expected":"review","critical":false},
+  {"id":"h8","text":"The password reset link expired. I need a new one.","expected":"access","critical":false}
+]

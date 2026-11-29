@@ -39,6 +39,8 @@ In the synthetic example, 0.70 automates six cases and produces three errors. At
 To assess a model, run the [0021 example](../0021_decisoes_tipadas/README.en.md) with `--dataset 0022_avaliacao_decisoes/data/holdout.json`. Save its output in a temporary directory and pass it to the evaluator with `--report PATH`.
 
 
+The [Show-Me-The-Code section in Portuguese](article/ARTICLE.md#show-me-the-code) runs two live Laya evaluations in Portuguese and two Kev evaluations in English. Each pair reverses the choice order.
+
 ### What You Will Learn
 
 Compare errors and coverage as you adjust the threshold, identify critical errors, and repeat the evaluation with the choices in reverse order.

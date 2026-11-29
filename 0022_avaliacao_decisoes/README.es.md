@@ -39,6 +39,8 @@ En la muestra sintética, 0,70 automatiza seis casos y comete tres errores. Con 
 Para evaluar un modelo, ejecuta el [0021](../0021_decisoes_tipadas/README.es.md) con `--dataset 0022_avaliacao_decisoes/data/holdout.json`. Guarda la salida en un directorio temporal y pásala al evaluador con `--report RUTA`.
 
 
+La [sección Show-Me-The-Code en portugués](article/ARTICLE.md#show-me-the-code) ejecuta dos evaluaciones reales con Laya en portugués y dos con Kev en inglés. Cada par invierte el orden de las opciones.
+
 ### Qué Vas a Aprender
 
 Compara los errores y la cobertura al ajustar el umbral, identifica errores críticos y repite la evaluación con el orden de las opciones invertido.

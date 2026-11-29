@@ -35,9 +35,11 @@ Uma passagem de inferência continua tendo custo. O tamanho da entrada, o númer
 
 O modo `rules` normaliza acentos, compara palavras inteiras e reúne as filas que apareceram nas pistas. Uma fila identificada segue adiante. Zero filas ou várias filas vão para revisão. O resultado registra `candidate`, `route` e `reason`. A regra devolve `probabilities: null` porque ela apenas encontra pistas.
 
-### Show-Me-The-Code
+## Show-Me-The-Code
 
-Da raiz do repositório, rode com Python 3.10 ou posterior.
+### 1. Confira a referência local
+
+Abra um terminal na raiz da Academy IA. Use Python 3.10 ou posterior para a referência. Os comandos dos próximos passos usam Bash ou Zsh. No PowerShell, use `py -3` e troque `.venv/bin/python` por `.venv\Scripts\python.exe`.
 
 ```bash
 python3 0021_decisoes_tipadas/src/route_tickets.py --case negation
@@ -52,52 +54,59 @@ O primeiro caso imprime `candidate: billing` e `route: billing`. Em [`tickets.js
 
 Rode os seis casos sem `--case` para observar os demais. A regra resolve diretamente cobrança duplicada, indisponibilidade e recuperação de senha. O caso sem detalhe também segue para revisão. Essa referência ajuda a justificar uma troca de tecnologia. Qualifique o ganho nos casos em que a regra costuma errar e confira se a troca preserva os casos que já funcionam.
 
-## Troque o decisor e mantenha a pergunta
+### 2. Use um modelo de decisão local
 
 O arquivo [`route_tickets.py`](../src/route_tickets.py) constrói um único contrato `queue` com pergunta e quatro critérios. Cada adaptador recebe o mesmo texto e o mesmo conjunto de respostas possíveis. O laboratório envia apenas `text` ao provedor. `id`, gabarito e marca de criticidade ficam na avaliação local.
 
-### Laya na própria máquina
+#### Laya na própria máquina
 
 O Laya oferece runtime e checkpoints abertos. Para os textos deste exemplo, a implementação chama `Router.predict(..., model="multilingual")` explicitamente. Isso deixa a escolha de checkpoint fora da heurística de detecção de idioma. A primeira chamada pode carregar ou baixar os pesos. Depois, o objeto `Router` pode reaproveitar o modelo entre as requisições. Confira a versão do pacote e a revisão do modelo antes de comparar rodadas.
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install 'laya==0.5.6'
-.venv/bin/python 0021_decisoes_tipadas/src/route_tickets.py --backend laya --case negation
-```
-
-Olhe primeiro `candidate`, depois `route`. Se o modelo selecionar `technical` e a política devolver `review`, o caso ilustra uma previsão que o software decidiu encaminhar para análise. Verifique `reason`. O script respeita a abstenção exposta pelo modelo quando ela está presente. [Quickstart do Laya](https://github.com/NandhaKishorM/laya#quickstart).
-
-### Jev pela API da TypeSafe
-
-O adaptador usa a API oficial `POST /v1/systemone` do domínio da TypeSafe. O ID padrão `jev-1.14.0` documenta a versão escolhida para este exemplo. Configure `TYPESAFE_API_KEY` no ambiente e teste primeiro um chamado fictício.
+Instale [uv](https://docs.astral.sh/uv/getting-started/installation/) para preparar o ambiente do Laya. Execute na raiz da Academy.
 
 ```bash
-python3 0021_decisoes_tipadas/src/route_tickets.py --backend jev --case negation
+uv venv --python "$(command -v python3)" .venv
+uv pip install --python .venv/bin/python 'laya==0.5.6'
+export LAYA_REVISION=ad9acb9735027bc4eabc1dfb2a15d58bfec0c772
+.venv/bin/python 0021_decisoes_tipadas/src/route_tickets.py --backend laya --case negation --require-inference
 ```
 
-A resposta de escolha tem o campo `choice` e uma distribuição `probabilities`. A documentação também define `confidence` a partir da distribuição. Este exercício calcula sua regra a partir da maior probabilidade e da distância para a segunda, o que facilita a leitura do relatório dos diferentes adaptadores. Esse critério precisa ser calibrado com dados locais para se tornar uma política operacional. Consulte o console do fornecedor para uso e cobrança antes de ampliar o teste. Escolha os campos do chamado que a organização autoriza enviar. [Choice na documentação TypeSafe](https://docs.typesafe.ai/primitives/choice), [versões e preços do Jev](https://docs.typesafe.ai/models).
+Confira `backend: laya`, uma `candidate` válida e a `route` aplicada. Se a candidata for `technical` e a rota for `review`, leia `reason` para entender a abstenção. Uma candidata nula indica que o modelo falhou. Com `--require-inference`, o comando também retorna código 1 nesse caso. [Quickstart do Laya](https://github.com/NandhaKishorM/laya#quickstart).
 
-### Kev, Liquid d1 e a escolha de um terceiro candidato
+### 3. Rode Kev localmente
 
-O cartão do **Kev-0.8B** descreve um modelo local, com pesos de adaptação sobre Qwen3.5 e uma cabeça de escolha. O servidor fornece uma API compatível com System One. Com [uv](https://docs.astral.sh/uv/getting-started/installation/) e um ambiente compatível com o cartão, suba o servidor em um terminal. No Apple Silicon, o servidor seleciona MLX. Ele baixa os pesos na primeira execução.
+O cartão do **Kev-0.8B** descreve um modelo local, com pesos de adaptação sobre Qwen3.5 e uma cabeça de escolha. O servidor fornece uma API compatível com System One. Abra um segundo terminal fora da pasta da Academy. Com [uv](https://docs.astral.sh/uv/getting-started/installation/) e um ambiente compatível com o cartão, suba o servidor em um terminal. No Apple Silicon, o servidor seleciona MLX. Ele baixa os pesos na primeira execução.
 
 ```bash
 git clone https://github.com/jaredpalmer/kev.git
 cd kev
-uv sync --extra serve
-uv run --extra serve python -m kev.serve --run jaredpalmer/kev-0.8b \
+git checkout --detach 556167b5b151152cb4101629e25d883e9ead5094
+uv sync --extra serve --frozen
+uv run --extra serve --frozen python -m kev.serve \
+  --run jaredpalmer/kev-0.8b@bf75a6a8848ea6960ff2ed108d9ed44c2941174f \
   --host 127.0.0.1 --port 8008
 ```
 
-Em outro terminal, execute o cliente a partir da raiz da Academy.
+Espere o servidor registrar `Uvicorn running on http://127.0.0.1:8008`. Volte ao terminal na raiz da Academy e execute o cliente.
 
 ```bash
 python3 0021_decisoes_tipadas/src/route_tickets.py --backend kev --language en \
-  --dataset 0021_decisoes_tipadas/data/tickets.en.json --case negation
+  --dataset 0021_decisoes_tipadas/data/tickets.en.json --case negation --require-inference
 ```
 
 O cartão do checkpoint indica inglês. O comando usa um chamado com o mesmo gabarito da frase em português e envia a pergunta e as descrições das filas em inglês. Em uma execução com os pesos reais no Apple Silicon, `technical` foi a candidata com 0,5906 e a política registrou `review` por ficar abaixo de 0,70. Compare `candidate`, `reason` e `route` na sua rodada. A API compatível reduz o trabalho de adaptação do cliente. Você ainda precisa validar nomes de campos, limites e comportamento. [Cartão do Kev-0.8B](https://github.com/jaredpalmer/kev/blob/main/docs/model-cards/kev-0.8b.md).
+
+### 4. Jev pela API da TypeSafe
+
+O adaptador usa a API oficial `POST /v1/systemone` do domínio da TypeSafe. O ID padrão `jev-1.14.0` documenta a versão escolhida para este exemplo. Configure `TYPESAFE_API_KEY` no ambiente e teste primeiro um chamado fictício.
+
+```bash
+python3 0021_decisoes_tipadas/src/route_tickets.py --backend jev --case negation --require-inference
+```
+
+A resposta de escolha tem o campo `choice` e uma distribuição `probabilities`. A documentação também define `confidence` a partir da distribuição. Este exercício calcula sua regra a partir da maior probabilidade e da distância para a segunda, o que facilita a leitura do relatório dos diferentes adaptadores. Esse critério precisa ser calibrado com dados locais para se tornar uma política operacional. Consulte o console do fornecedor para uso e cobrança antes de ampliar o teste. Escolha os campos do chamado que a organização autoriza enviar. [Choice na documentação TypeSafe](https://docs.typesafe.ai/primitives/choice), [versões e preços do Jev](https://docs.typesafe.ai/models).
+
+## Avalie outros modelos para outros tipos de entrada
 
 A família **Liquid d1**, por exemplo o `d1-omni-600M`, oferece um candidato quando o estado inclui imagem ou áudio além de texto. A licença, o suporte de idioma por modalidade e o modo de execução fazem parte da escolha. O cartão do modelo documenta as interfaces e as condições de uso. O adaptador deste exercício cobre texto. Compare d1 separadamente quando o anexo trouxer a informação necessária para decidir. [Cartão do Liquid d1-omni-600M](https://huggingface.co/LiquidAI/d1-omni-600M).
 
@@ -109,7 +118,7 @@ Em uma conferência com Laya 0.5.6 e o checkpoint multilíngue, o caso `negation
 
 O programa aceita somente as quatro opções declaradas. Para um modelo, a distribuição deve conter exatamente essas opções, números de zero a um e total próximo de um. A seguir, a regra do exemplo exige probabilidade de pelo menos `0,70` e distância de pelo menos `0,15` para a segunda opção. Regras aplicadas no mesmo ponto protegem o restante do fluxo de campos faltando e versões incompatíveis.
 
-Quando a chamada falhar ou a distribuição não passar na validação, a rota é `review` com o tipo de falha e sem uma candidata válida. Se todos os casos falharem, o comando devolve código de saída 1. Uma abstenção válida mantém o relatório disponível e pode ser tratada pela fila humana. O consumidor lê esse estado diretamente no JSON e decide o próximo passo.
+Quando a chamada falhar ou a distribuição não passar na validação, a rota é `review` com o tipo de falha e sem uma candidata válida. Por padrão, o comando devolve código 1 se todos os casos falharem. Com `--require-inference`, basta uma previsão inválida para retornar 1. Uma abstenção válida mantém o relatório disponível e pode ser tratada pela fila humana. O consumidor lê esse estado diretamente no JSON e decide o próximo passo.
 
 No suporte real, associe a rota a uma tabela explícita de filas. Se um pedido exige reembolso, o classificador pode mandar para faturamento, mas a autorização do reembolso ainda verifica conta, saldo, políticas e pessoa autorizada. O [módulo de aprovação e idempotência](../../0011_aprovacao_idempotencia/article/ARTICLE.md) tem um exemplo que separa proposta e execução. A triagem deste artigo termina antes do efeito de escrita.
 

@@ -38,13 +38,16 @@ La regla envía `negation` a `billing`. El resultado esperado es `technical`. El
 
 Laya descarga su checkpoint multilingüe al ejecutarse por primera vez. Para Jev, configura `TYPESAFE_API_KEY` en el entorno. Para Kev, inicia el servidor de la ficha del modelo en el puerto 8008 de loopback. El comando de Kev usa una muestra en inglés. Empieza con solicitudes ficticias.
 
+Usa [uv](https://docs.astral.sh/uv/getting-started/installation/) y Bash o Zsh para preparar el entorno de Laya.
+
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install 'laya==0.5.6'
-.venv/bin/python 0021_decisoes_tipadas/src/route_tickets.py --backend laya --case negation
-python3 0021_decisoes_tipadas/src/route_tickets.py --backend jev --case negation
+uv venv --python "$(command -v python3)" .venv
+uv pip install --python .venv/bin/python 'laya==0.5.6'
+export LAYA_REVISION=ad9acb9735027bc4eabc1dfb2a15d58bfec0c772
+.venv/bin/python 0021_decisoes_tipadas/src/route_tickets.py --backend laya --case negation --require-inference
+python3 0021_decisoes_tipadas/src/route_tickets.py --backend jev --case negation --require-inference
 python3 0021_decisoes_tipadas/src/route_tickets.py --backend kev --language en \
-  --dataset 0021_decisoes_tipadas/data/tickets.en.json --case negation
+  --dataset 0021_decisoes_tipadas/data/tickets.en.json --case negation --require-inference
 ```
 
 [Laya](https://github.com/NandhaKishorM/laya) · [Jev](https://docs.typesafe.ai/primitives/choice) · [Kev-0.8B](https://github.com/jaredpalmer/kev/blob/main/docs/model-cards/kev-0.8b.md)

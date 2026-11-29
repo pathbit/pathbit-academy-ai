@@ -155,11 +155,14 @@ def main():
     parser.add_argument("--threshold", type=float, default=0.70)
     parser.add_argument("--margin", type=float, default=0.15)
     parser.add_argument("--reverse-options", action="store_true")
+    parser.add_argument("--require-inference", action="store_true", help="Exit 1 if any model call fails")
     args = parser.parse_args()
     if not (0 <= args.threshold <= 1 and 0 <= args.margin <= 1):
         parser.error("Threshold and margin must be between zero and one")
     if args.language == "en" and (args.backend == "rules" or args.dataset == DATASET):
         parser.error("English criteria require a model backend and an English --dataset")
+    if args.require_inference and args.backend == "rules":
+        parser.error("--require-inference needs a model backend")
     if args.model and args.backend not in ("jev", "kev"):
         parser.error("--model is supported only with jev or kev")
     try:
@@ -167,9 +170,8 @@ def main():
     except (ImportError, ValueError, OSError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(report, indent=2, ensure_ascii=False))
-    if all(row["candidate"] is None for row in report["results"]):
-        return 1
-    return 0
+    failures = [row["candidate"] is None for row in report["results"]]
+    return int(any(failures) if args.require_inference else all(failures))
 
 
 if __name__ == "__main__":
