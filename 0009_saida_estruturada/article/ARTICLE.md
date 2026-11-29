@@ -106,11 +106,12 @@ docker exec pathbit-ollama ollama pull qwen2.5:0.5b
 docker exec pathbit-ollama ollama pull nomic-embed-text
 curl -fsS http://127.0.0.1:11434/api/tags
 
-python src/structured_lab.py --base-url http://127.0.0.1:11434 \
+run_dir="$(mktemp -d)"
+python src/structured_lab.py --output-dir "$run_dir" --base-url http://127.0.0.1:11434 \
   --models qwen2.5:0.5b --repeat 1 --skip-plots
 ```
 
-Rode a última linha em `0009_saida_estruturada`. O script escreve os CSVs e o relatório em `data/` dentro da pasta do módulo. Para guardar o histórico do Git junto com o seu experimento, rode o laboratório em uma cópia de trabalho separada. O [notebook](../notebooks/saida_estruturada.ipynb) usa os mesmos dados e permite conferir como o resultado chega ao gráfico.
+Rode a última linha em `0009_saida_estruturada`. Com `--output-dir`, o script escreve os CSVs e o relatório em `"$run_dir"`. Compare essa rodada com o histórico versionado em `data/`. O [notebook](../notebooks/saida_estruturada.ipynb) usa os mesmos dados e permite conferir como o resultado chega ao gráfico.
 
 Na comparação há três tarefas. A segunda via da fatura pede a escolha de uma ferramenta. A devolução do televisor pede produto e prazo, exigindo que o modelo conserve “10 dias”. O caso do erro 500 pede rota e urgência. Para cada combinação de tarefa, modelo e modo, a primeira chamada usa temperatura 0. Se falhar o parse ou o esquema, o código faz uma segunda chamada com temperatura 0,7. Um resultado estruturalmente válido com decisão errada termina aquela linha sem pedir outra geração.
 

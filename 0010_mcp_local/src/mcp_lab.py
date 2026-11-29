@@ -31,6 +31,7 @@ import matplotlib.pyplot as plt
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data"
 DEFAULT_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 DEFAULT_CHAT_MODELS = "qwen2.5:0.5b,qwen2.5:1.5b,llama3.2:1b"
 PROTOCOL_CALLS = 50
@@ -120,10 +121,15 @@ async def plano_do_modelo(base_url: str, model: str, prompt: str) -> tuple[dict 
     )
 
 
-async def run_lab(base_url: str, models: list[str], repeat: int, skip_plots: bool = False):
-    base_dir = Path(__file__).parent.parent
-    data_dir = base_dir / "data"
-    data_dir.mkdir(parents=True, exist_ok=True)
+async def run_lab(
+    base_url: str,
+    models: list[str],
+    repeat: int,
+    skip_plots: bool = False,
+    *,
+    output_dir: Path = DEFAULT_OUTPUT_DIR,
+):
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     version = http_get_json(f"{base_url}/api/version").get("version", "?")
     tags = http_get_json(f"{base_url}/api/tags")
@@ -149,7 +155,7 @@ async def run_lab(base_url: str, models: list[str], repeat: int, skip_plots: boo
                 }
                 for tool in tools.tools
             ]
-            (data_dir / "catalogo_tools.json").write_text(
+            (output_dir / "catalogo_tools.json").write_text(
                 json.dumps(catalogo, ensure_ascii=False, indent=2), encoding="utf-8"
             )
             print(f"MCP: servidor 'pathbit-suporte' com {len(catalogo)} tools descobertas")
@@ -166,7 +172,7 @@ async def run_lab(base_url: str, models: list[str], repeat: int, skip_plots: boo
                 "p95_ms": round(sorted(latencias_ms)[int(0.95 * len(latencias_ms)) - 1], 2),
                 "media_ms": round(statistics.fmean(latencias_ms), 2),
             }
-            (data_dir / "mcp_latencia_protocolo.json").write_text(
+            (output_dir / "mcp_latencia_protocolo.json").write_text(
                 json.dumps(protocolo, ensure_ascii=False, indent=2), encoding="utf-8"
             )
             print(f"MCP: call_tool x{PROTOCOL_CALLS} -> p50 {protocolo['p50_ms']} ms / p95 {protocolo['p95_ms']} ms")
@@ -226,7 +232,7 @@ async def run_lab(base_url: str, models: list[str], repeat: int, skip_plots: boo
                         print(f"[{done:3d}/{total}] {model} {q['id']:13s} -> {tool_escolhida}", flush=True)
 
     results = pd.DataFrame(rows)
-    results.to_csv(data_dir / "mcp_resultados.csv", index=False, encoding="utf-8")
+    results.to_csv(output_dir / "mcp_resultados.csv", index=False, encoding="utf-8")
 
     resumo = (
         results.groupby("modelo", as_index=False)
@@ -241,10 +247,10 @@ async def run_lab(base_url: str, models: list[str], repeat: int, skip_plots: boo
         .round(1)
         .sort_values("tool_certa_pct", ascending=False)
     )
-    resumo.to_csv(data_dir / "mcp_resumo.csv", index=False, encoding="utf-8")
+    resumo.to_csv(output_dir / "mcp_resumo.csv", index=False, encoding="utf-8")
 
     if not skip_plots:
-        plot_lab(results, resumo, protocolo, data_dir / "mcp_comparativo.png")
+        plot_lab(results, resumo, protocolo, output_dir / "mcp_comparativo.png")
 
     relatorio = [
         "# Relatorio do laboratorio MCP local",
@@ -264,7 +270,7 @@ async def run_lab(base_url: str, models: list[str], repeat: int, skip_plots: boo
         "- A decisao correta depende do modelo, nao do protocolo - o MCP garante o contrato.",
         "",
     ]
-    (data_dir / "mcp_relatorio.md").write_text("\n".join(relatorio), encoding="utf-8")
+    (output_dir / "mcp_relatorio.md").write_text("\n".join(relatorio), encoding="utf-8")
     return results, resumo
 
 
@@ -305,14 +311,16 @@ def main() -> None:
     parser.add_argument("--models", default=DEFAULT_CHAT_MODELS)
     parser.add_argument("--repeat", type=int, default=2)
     parser.add_argument("--skip-plots", action="store_true")
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Diretório para CSVs e relatórios")
     args = parser.parse_args()
+    output_dir = args.output_dir.expanduser().resolve()
 
     models = [m.strip() for m in args.models.split(",") if m.strip()]
-    results, resumo = asyncio.run(run_lab(args.base_url, models, args.repeat, args.skip_plots))
+    results, resumo = asyncio.run(run_lab(args.base_url, models, args.repeat, args.skip_plots, output_dir=output_dir))
 
     print("\nResumo por modelo:")
     print(resumo.to_string(index=False))
-    print(f"\nArtefatos em: {(Path(__file__).parent.parent / 'data').resolve()}")
+    print(f"\nArtefatos em: {output_dir}")
 
 
 if __name__ == "__main__":

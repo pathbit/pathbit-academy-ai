@@ -23,6 +23,7 @@ import matplotlib
 
 import matplotlib.pyplot as plt
 
+DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data"
 DEFAULT_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 DEFAULT_CHAT_MODELS = "qwen2.5:0.5b,qwen2.5:1.5b,llama3.2:1b"
 DEFAULT_EMBEDDING_MODEL = "nomic-embed-text"
@@ -438,12 +439,12 @@ def run_lab(
     repeat: int = 2,
     attempts: int = 5,
     skip_plots: bool = False,
+    *,
+    output_dir: Path = DEFAULT_OUTPUT_DIR,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Executa o laboratorio completo e persiste os artefatos em data/."""
+    """Executa o laboratorio completo e persiste os artefatos no diretório de saída."""
     models = chat_models if chat_models else DEFAULT_CHAT_MODELS.split(",")
-    base_dir = Path(__file__).parent.parent
-    data_dir = base_dir / "data"
-    data_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     print("1/5 Verificando servidor Ollama...")
     server = check_server(base_url)
@@ -453,31 +454,31 @@ def run_lab(
         raise RuntimeError(
             f"Modelos ausentes no Ollama: {missing}. Execute 'ollama pull <modelo>' dentro do container."
         )
-    (data_dir / "modelos_disponiveis.json").write_text(
+    (output_dir / "modelos_disponiveis.json").write_text(
         json.dumps(server, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(f"   Ollama {server['version']} com {len(server['models'])} modelos locais")
 
     print(f"2/5 Benchmark de chat ({len(models)} modelos x {len(BENCHMARK_PROMPTS)} prompts x {repeat} repeticoes)...")
     results, summary = run_chat_benchmark(base_url, models, repeat)
-    results.to_csv(data_dir / "benchmark_resultados.csv", index=False, encoding="utf-8")
-    summary.to_csv(data_dir / "benchmark_resumo.csv", index=False, encoding="utf-8")
+    results.to_csv(output_dir / "benchmark_resultados.csv", index=False, encoding="utf-8")
+    summary.to_csv(output_dir / "benchmark_resumo.csv", index=False, encoding="utf-8")
 
     print("3/5 Benchmark de saida estruturada (JSON)...")
     structured = run_structured_benchmark(base_url, models, attempts)
-    structured.to_csv(data_dir / "structured_output.csv", index=False, encoding="utf-8")
+    structured.to_csv(output_dir / "structured_output.csv", index=False, encoding="utf-8")
 
     print("4/5 Laboratorio de embeddings e retrieval...")
     routes, embedding_summary = run_embedding_lab(base_url, embedding_model)
-    routes.to_csv(data_dir / "embedding_routes.csv", index=False, encoding="utf-8")
-    embedding_summary.to_csv(data_dir / "embedding_summary.csv", index=False, encoding="utf-8")
+    routes.to_csv(output_dir / "embedding_routes.csv", index=False, encoding="utf-8")
+    embedding_summary.to_csv(output_dir / "embedding_summary.csv", index=False, encoding="utf-8")
 
     print("5/5 Persistindo relatorio e grafico...")
-    (data_dir / "benchmark_relatorio.md").write_text(
+    (output_dir / "benchmark_relatorio.md").write_text(
         build_relatorio(server, summary, structured, embedding_summary, results, base_url), encoding="utf-8"
     )
     if not skip_plots:
-        plot_benchmark(results, data_dir / "benchmark_comparativo.png")
+        plot_benchmark(results, output_dir / "benchmark_comparativo.png")
 
     return results, summary, structured, embedding_summary
 
@@ -491,7 +492,9 @@ def main() -> None:
     parser.add_argument("--repeat", type=int, default=2, help="Repeticoes por prompt no benchmark de chat")
     parser.add_argument("--attempts", type=int, default=5, help="Tentativas por modelo no teste de JSON")
     parser.add_argument("--skip-plots", action="store_true", help="Nao gera o grafico comparativo")
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Diretório para CSVs e relatórios")
     args = parser.parse_args()
+    output_dir = args.output_dir.expanduser().resolve()
 
     models = [model.strip() for model in args.models.split(",") if model.strip()]
     results, summary, structured, embedding_summary = run_lab(
@@ -501,6 +504,7 @@ def main() -> None:
         repeat=args.repeat,
         attempts=args.attempts,
         skip_plots=args.skip_plots,
+        output_dir=output_dir,
     )
 
     print("\nResumo por modelo:")
@@ -509,7 +513,7 @@ def main() -> None:
     print(structured.to_string(index=False))
     print("\nEmbeddings locais:")
     print(embedding_summary.to_string(index=False))
-    print(f"\nArtefatos em: {(Path(__file__).parent.parent / 'data').resolve()}")
+    print(f"\nArtefatos em: {output_dir}")
 
 
 if __name__ == "__main__":

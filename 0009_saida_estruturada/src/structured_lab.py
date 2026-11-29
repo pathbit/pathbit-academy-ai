@@ -25,6 +25,7 @@ import pandas as pd
 import matplotlib
 import matplotlib.pyplot as plt
 
+DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data"
 DEFAULT_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 DEFAULT_CHAT_MODELS = "qwen2.5:0.5b,qwen2.5:1.5b,llama3.2:1b"
 
@@ -276,11 +277,16 @@ def benchmark_system_one(base_url: str, repeat: int = 5) -> dict:
     }
 
 
-def run_lab(base_url: str, models: list[str], repeat: int, skip_plots: bool = False):
+def run_lab(
+    base_url: str,
+    models: list[str],
+    repeat: int,
+    skip_plots: bool = False,
+    *,
+    output_dir: Path = DEFAULT_OUTPUT_DIR,
+):
     """Executa a matriz models x tarefas x modos x repeticoes e persiste artefatos."""
-    base_dir = Path(__file__).parent.parent
-    data_dir = base_dir / "data"
-    data_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     server = check_server(base_url)
     missing = [m for m in models if m not in server["models"]]
@@ -301,7 +307,7 @@ def run_lab(base_url: str, models: list[str], repeat: int, skip_plots: bool = Fa
 
     results = pd.DataFrame(rows)
     results["falha"] = ~(results["parse_ok"] & results["schema_ok"])
-    results.to_csv(data_dir / "structured_resultados.csv", index=False, encoding="utf-8")
+    results.to_csv(output_dir / "structured_resultados.csv", index=False, encoding="utf-8")
 
     resumo = (
         results.groupby("modo", as_index=False)
@@ -316,7 +322,7 @@ def run_lab(base_url: str, models: list[str], repeat: int, skip_plots: bool = Fa
         )
         .round(1)
     )
-    resumo.to_csv(data_dir / "structured_resumo.csv", index=False, encoding="utf-8")
+    resumo.to_csv(output_dir / "structured_resumo.csv", index=False, encoding="utf-8")
 
     por_modelo = (
         results.groupby(["modelo", "modo"], as_index=False)
@@ -328,17 +334,17 @@ def run_lab(base_url: str, models: list[str], repeat: int, skip_plots: bool = Fa
         )
         .round(1)
     )
-    por_modelo.to_csv(data_dir / "structured_resumo_modelo.csv", index=False, encoding="utf-8")
+    por_modelo.to_csv(output_dir / "structured_resumo_modelo.csv", index=False, encoding="utf-8")
 
     # Mede o roteador por similaridade de embeddings
     sys1_metrics = benchmark_system_one(base_url, repeat=max(2, repeat))
-    with open(data_dir / "system_one_comparativo.json", "w", encoding="utf-8") as f:
+    with open(output_dir / "system_one_comparativo.json", "w", encoding="utf-8") as f:
         json.dump(sys1_metrics, f, indent=2)
 
     if not skip_plots:
-        plot_resumo(resumo, por_modelo, data_dir / "structured_comparativo.png")
+        plot_resumo(resumo, por_modelo, output_dir / "structured_comparativo.png")
 
-    (data_dir / "structured_relatorio.md").write_text(
+    (output_dir / "structured_relatorio.md").write_text(
         montar_relatorio(server, resumo, por_modelo, sys1_metrics), encoding="utf-8"
     )
     return results, resumo, por_modelo, sys1_metrics
@@ -433,10 +439,12 @@ def main() -> None:
     parser.add_argument("--models", default=DEFAULT_CHAT_MODELS)
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument("--skip-plots", action="store_true")
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Diretório para CSVs e relatórios")
     args = parser.parse_args()
+    output_dir = args.output_dir.expanduser().resolve()
 
     models = [m.strip() for m in args.models.split(",") if m.strip()]
-    results, resumo, por_modelo, sys1 = run_lab(args.base_url, models, args.repeat, args.skip_plots)
+    results, resumo, por_modelo, sys1 = run_lab(args.base_url, models, args.repeat, args.skip_plots, output_dir=output_dir)
 
     print("\nResumo por nivel de contrato:")
     print(resumo.to_string(index=False))
@@ -444,7 +452,7 @@ def main() -> None:
     print(por_modelo.to_string(index=False))
     print("\nRoteamento por similaridade de embeddings:")
     print(f"  Latencia media: {sys1['latencia_media_ms']} ms | p50: {sys1['latencia_p50_ms']} ms | Acuracia: {sys1['acuracia_pct']}%")
-    print(f"\nArtefatos em: {(Path(__file__).parent.parent / 'data').resolve()}")
+    print(f"\nArtefatos em: {output_dir}")
 
 
 if __name__ == "__main__":
