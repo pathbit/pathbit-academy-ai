@@ -8,8 +8,8 @@ O exercício também mostra a execução bloqueada antes da aprovação e o conf
 
 📎 Laboratório, notebook e fluxo passo a passo
 
-https://github.com/pathbit/pathbit-academy-ai/tree/master/0011_aprovacao_idempotencia
+<https://github.com/pathbit/pathbit-academy-ai/tree/master/0011_aprovacao_idempotencia>
 
-![Dois processos, uma linha em SQLite](../assets/04.png)
+![Dois processos, uma linha em SQLite](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0011_aprovacao_idempotencia/assets/04.png)
 
 #AgentesIA #ToolCalling #SQLite #PathbitAcademy

@@ -1,6 +1,6 @@
 # ¿Qué debe cambiar cuando actualizas tu asistente?
 
-[Português (Brasil)](POST_LINKEDIN.md) · [English](POST_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/POST_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/POST_LINKEDIN.en.md)
 
 La política cambió ayer. El formato de salida debe seguir siendo consistente. ¿Qué parte de la aplicación conviene cambiar?
 

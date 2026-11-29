@@ -1,6 +1,6 @@
 # ¿Mejoró el resultado de tu prompt o solo subió la media?
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/ARTICLE_LINKEDIN.en.md)
 
 Un asistente de tickets redacta un resumen claro y asigna la prioridad equivocada. Una puntuación compuesta puede subir si el resumen mejora. Para decidir el despliegue hacen falta las comprobaciones individuales además de la media.
 
@@ -8,7 +8,7 @@ El laboratorio de Pathbit Academy cruza Qwen2.5 y FLAN-T5 con cuatro estrategias
 
 Usa el mismo conjunto de datos y las mismas opciones de generación con cada prompt, y lee el CSV por caso antes del informe agregado. Mantén una validación estricta en cualquier salida que tu sistema deba procesar. Usa más casos etiquetados para decidir si la mejora se mantiene con tus consultas.
 
-[Artículo completo](ARTICLE.es.md) · [Inicio rápido](../README.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/ARTICLE.es.md) · [Inicio rápido](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/README.es.md)
 
 ## Requisitos obligatorios
 

@@ -1,12 +1,12 @@
 # Un reintento puede recuperar el ticket existente
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0011_aprovacao_idempotencia/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0011_aprovacao_idempotencia/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0011_aprovacao_idempotencia/article/ARTICLE_LINKEDIN.es.md)
 
 Si el cliente agota el tiempo de espera después de que se confirme un ticket, puede reintentar con la clave original. En el laboratorio, el ejecutor comprueba la aprobación guardada y escribe el ticket dentro de una transacción SQLite.
 
 Una restricción de unicidad conserva un ticket por propuesta. Las rutas pendiente y rechazada dejan la base sin ticket. El inicio rápido muestra cómo comprobar los tres resultados.
 
-[Inicio rápido](../README.es.md) · [Artículo completo](ARTICLE.es.md)
+[Inicio rápido](https://github.com/pathbit/pathbit-academy-ai/blob/master/0011_aprovacao_idempotencia/README.es.md) · [Artículo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0011_aprovacao_idempotencia/article/ARTICLE.es.md)
 
 ## Requisitos obligatorios
 

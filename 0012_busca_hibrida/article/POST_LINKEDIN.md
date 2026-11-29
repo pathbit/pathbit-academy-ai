@@ -6,8 +6,8 @@ No laboratório da Academy IA você roda os dois cortes, vê as contribuições 
 
 📎 Laboratório offline, dataset, notebook e análise
 
-https://github.com/pathbit/pathbit-academy-ai/tree/master/0012_busca_hibrida
+<https://github.com/pathbit/pathbit-academy-ai/tree/master/0012_busca_hibrida>
 
-![O corte expõe perda de cobertura](../assets/03.png)
+![O corte expõe perda de cobertura](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0012_busca_hibrida/assets/03.png)
 
 #RAG #BuscaHíbrida #RecuperaçãoDeInformação #PathbitAcademy

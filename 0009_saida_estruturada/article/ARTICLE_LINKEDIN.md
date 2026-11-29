@@ -12,7 +12,7 @@ A segunda pergunta é de contrato. Digamos que toda decisão precise de uma `rot
 
 A terceira pergunta é do atendimento. O enum pode aceitar `buscar_politica`, `criar_ticket` e `resposta_direta`. Quando o problema é um erro 500 e a regra manda registrar incidente, o valor precisa ser `criar_ticket`. Essa condição vem da política do exercício, que pode mudar de uma equipe para outra. Um validador de esquema geral não tem como deduzi-la a partir da mensagem.
 
-![Resultados esperados dos quatro casos no validador](../assets/07_validacao_terminal.png)
+![Resultados esperados dos quatro casos no validador](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0009_saida_estruturada/assets/07_validacao_terminal.png)
 
 > A figura separa as três verificações do exercício. O JSON da terceira linha tem todos os campos e o enum certo, mas propõe a rota errada. A quarta linha passa pelas três etapas.
 
@@ -30,7 +30,7 @@ Pense na regra `urgencia` antes de colocar uma palavra bonita no prompt. O esque
 
 No CSV histórico, produzido com Ollama 0.35.1, cada modo reúne 18 casos depois de aplicar a política de tentativas. O modo JSON apresentou leitura em 16 deles. Nenhum desses 16 satisfez todo o esquema da tarefa. Com o esquema enviado à API, os 18 objetos passaram na estrutura. Só oito acertaram o gabarito de negócio.
 
-![Gráfico da execução histórica com parse, conformidade e correção de negócio](../assets/03.png)
+![Gráfico da execução histórica com parse, conformidade e correção de negócio](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0009_saida_estruturada/assets/03.png)
 
 > Os resultados descrevem três modelos compactos e os cenários publicados. A diferença entre as barras de esquema e de negócio concentra o aprendizado.
 

@@ -1,6 +1,6 @@
 # A RAG answer starts with the passage your system retrieves
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/ARTICLE_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/ARTICLE_LINKEDIN.es.md)
 
 A support assistant gets a question about a new refund deadline. The source was updated last week, but the index retrieves an older passage. The generator now has the wrong evidence in front of it. Fixing the prompt leaves that upstream problem in place.
 
@@ -8,7 +8,7 @@ Our Chroma lab follows the document from text extraction to chunking, indexing a
 
 Check retrieval and answer quality separately. Return a ranking for questions with an expected source and include a question where the collection lacks evidence. Inspect the retrieved passages before looking at the final response. Then check whether each cited source was supplied and actually supports the claim. Enforce access rules before any passage enters the generation request.
 
-[Full article](ARTICLE.en.md) · [Quick start](../README.en.md)
+[Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/ARTICLE.en.md) · [Quick start](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/README.en.md)
 
 ## Required software
 

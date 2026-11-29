@@ -58,7 +58,6 @@ Experimente ler a citação sozinha e perguntar qual orientação ela sustentari
 
 Uma forma prática de desenhar a próxima camada é classificar afirmações como apoiadas, contraditas ou insuficientemente sustentadas segundo as fontes entregues. Combine essa leitura com a cobertura. Se uma resposta tiver três afirmações factuais e só citar uma, uma citação excelente não resolve as duas pontas soltas. Projetos de pesquisa como ALCE tratam a avaliação de citações como problema distinto da fluência, com atenção à correção e à completude da evidência. O laboratório mantém o teste literal reproduzível. Um avaliador semântico requer nova implementação, um gabarito revisável e avaliação própria. [Pesquisa ALCE sobre geração com citações](https://aclanthology.org/2023.emnlp-main.398/).
 
-
 ### Faça a abstenção aparecer com uma resposta de duas frases
 
 Copie `data/evidence.json` para fora da pasta versionada. No vetor `cases.valid`, mantenha a afirmação que orienta a pessoa a pedir o estorno pelo painel. Acrescente uma segunda afirmação com `"text": "O valor volta em cinco minutos."` e `"citations": []`. Rode `python3 src/main.py --input <cópia> --case valid`. O resultado aponta `claim: 2`, devolve `missing_citation` e deixa `claims` vazio. Dessa vez o problema é cobertura, porque a segunda alegação nem indicou uma referência.

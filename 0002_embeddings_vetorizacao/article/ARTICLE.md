@@ -202,7 +202,7 @@ No [Artigo 0003 (RAG e Vector Database)](https://github.com/pathbit/pathbit-acad
 
 ---
 
-Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0002_embeddings_vetorizacao.
+Repositório oficial no GitHub no endereço <https://github.com/pathbit/pathbit-academy-ai> no módulo 0002_embeddings_vetorizacao.
 
 #InteligenciaArtificial #Embeddings #BuscaSemantica #Vetorizacao #Python #SentenceBERT #EngenhariaDeSoftware #PathbitAcademy
 

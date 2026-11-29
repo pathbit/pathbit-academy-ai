@@ -10,7 +10,7 @@ No laboratório da Academy IA, a seleção ordena por escore, percorre os candid
 
 Rodando com orçamento de 245 bytes e cota de um, entram `refund-summary` e `refund-window`, em 214 bytes. Com os mesmos 245 bytes e cota de dois, o histórico entra no lugar da instrução de prazo. O contexto fica três bytes menor e perde uma das fontes.
 
-![Quatro execuções variando cota por fonte e tamanho do payload](../assets/03.png)
+![Quatro execuções variando cota por fonte e tamanho do payload](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0013_orcamento_contexto/assets/03.png)
 
 A cota foi útil neste conjunto porque duas passagens de `returns` competiam com a passagem de `billing`. Imagine agora duas instruções necessárias vindas da mesma política. Nesse cenário, a cota de um poderia jogar fora uma evidência indispensável. A unidade de agrupamento, a pergunta e o conteúdo disponível precisam aparecer na avaliação.
 

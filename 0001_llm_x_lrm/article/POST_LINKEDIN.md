@@ -1,4 +1,4 @@
-[English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/POST_LINKEDIN.es.md)
 
 LLM ou LRM? Que ganho justifica gastar mais tempo de inferência na sua aplicação?
 
@@ -14,9 +14,10 @@ No laboratório prático do módulo, colocamos ambos os modelos frente a frente 
 
 O laboratório completo com notebook interativo, scripts executáveis e apresentação em PDF está disponível no repositório de código aberto.
 
-Repositório no GitHub: https://github.com/pathbit/pathbit-academy-ai
+Repositório no GitHub: <https://github.com/pathbit/pathbit-academy-ai>
+
 Módulo: 0001_llm_x_lrm
 
-![Arquitetura de decisão entre modelos de linguagem e modelos de raciocínio](../assets/05_arquitetura_llm_vs_lrm.png)
+![Arquitetura de decisão entre modelos de linguagem e modelos de raciocínio](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0001_llm_x_lrm/assets/05_arquitetura_llm_vs_lrm.png)
 
 #InteligenciaArtificial #LLM #LRM #OpenAIo1 #DeepSeekR1 #Groq #EngenhariaDeSoftware #PathbitAcademy

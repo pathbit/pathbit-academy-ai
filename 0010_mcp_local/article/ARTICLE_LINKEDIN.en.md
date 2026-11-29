@@ -1,12 +1,12 @@
 # Measure MCP transport and model planning separately
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/article/ARTICLE_LINKEDIN.es.md)
 
 This lab starts the MCP tool server as a child process and exchanges protocol messages over stdio. It discovers the tool schemas and validates the selected arguments before calling one.
 
 The reference logs report an isolated 0.99 ms median across 50 stdio calls and separate model-planning times. Stdio avoids a listening port for the tool server. Isolation, permissions, and approvals belong to the host.
 
-[Quick start](../README.en.md) · [Full article](ARTICLE.en.md)
+[Quick start](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/README.en.md) · [Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/article/ARTICLE.en.md)
 
 ## Required software
 

@@ -6,8 +6,8 @@ O artigo abre as três métricas que compõem a nota, reconstrói a regra de esc
 
 📎 Artigo, código e notebook
 
-https://github.com/pathbit/pathbit-academy-ai/tree/master/0006_llm_evals_regressao
+<https://github.com/pathbit/pathbit-academy-ai/tree/master/0006_llm_evals_regressao>
 
-![Média sobe. A fatura piora.](../assets/06.png)
+![Média sobe. A fatura piora.](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0006_llm_evals_regressao/assets/06.png)
 
 #LLMEvals #PromptEngineering #AvaliaçãoDeIA #PathbitAcademy

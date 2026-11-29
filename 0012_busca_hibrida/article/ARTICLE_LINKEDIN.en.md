@@ -1,6 +1,6 @@
 # Hybrid retrieval for RAG
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0012_busca_hibrida/article/ARTICLE_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0012_busca_hibrida/article/ARTICLE_LINKEDIN.es.md)
 
 A query can carry an exact identifier and a concept expressed differently in the index. RRF adds contributions from positions in lexical and vector rankings. That makes the rankings comparable without calibrating the two scoring scales.
 

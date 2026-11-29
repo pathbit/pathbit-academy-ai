@@ -1,6 +1,6 @@
 # Recuperación de evidencia por ámbito
 
-[Português (Brasil)](POST_LINKEDIN.md) · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0019_recuperacao_por_escopo/article/POST_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0019_recuperacao_por_escopo/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0019_recuperacao_por_escopo/article/POST_LINKEDIN.es.md)
 
 Dos equipos usan el mismo catálogo. El mejor resultado pertenece al equipo equivocado. Si el fragmento llega al generador, ocultar su título en la interfaz ya es tarde.
 

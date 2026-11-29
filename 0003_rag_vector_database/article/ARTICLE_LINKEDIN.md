@@ -1,6 +1,6 @@
 # RAG e bancos de dados vetoriais para busca inteligente e redução de alucinações em sistemas de IA
 
-[English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/ARTICLE_LINKEDIN.es.md)
 
 Quando um modelo de linguagem é colocado em contato com a operação real de uma empresa, o primeiro desafio que surge não é a fluência do texto gerado, mas a confiabilidade factual da informação. Modelos pré-treinados conhecem fatos públicos consolidados até a data de corte dos seus pesos, mas desconhecem completamente políticas internas atualizadas, lançamentos financeiros recentes ou catálogos dinâmicos de produtos.
 
@@ -20,7 +20,7 @@ A arquitetura de Geração Aumentada por Recuperação (RAG, ou Retrieval-Augmen
 
 A premissa central do RAG baseia-se em desacoplar a memória paramétrica do modelo (o conhecimento estático internalizado em seus pesos) da memória não paramétrica (uma base de dados externa, viva e auditável).
 
-![Conceito de RAG](../assets/01.png)
+![Conceito de RAG](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/01.png)
 
 > Figura 1. O pipeline de RAG desacoplando a recuperação de fatos atualizados da geração linguística do modelo.
 
@@ -34,7 +34,7 @@ Primeiro, o sistema recupera trechos relevantes por busca vetorial, léxica ou h
 
 Busca vetorial em escala exige índices e uma estratégia de operação, mas não necessariamente um banco dedicado. PostgreSQL com pgvector e outros bancos relacionais oferecem índices vetoriais. A escolha depende de filtros, transações, volume, recall e latência exigidos; FAISS, listado abaixo, é uma biblioteca de indexação, não um banco de dados completo.
 
-![Fluxo do RAG](../assets/02.png)
+![Fluxo do RAG](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/02.png)
 
 > Figura 2. O ciclo completo de ingestão e recuperação semântica em bases de conhecimento vetoriais.
 
@@ -50,7 +50,7 @@ A tabela abaixo compara os principais bancos de dados vetoriais utilizados na en
 | `Pinecone` | Proprietário | Cloud Gerenciada | Proprietário | Escala corporativa global sem gestão de infraestrutura |
 | `FAISS` | Open Source | Biblioteca C++/Python | IVFFlat, HNSW | Pesquisa acadêmica e indexação estática de altíssima escala |
 
-![Comparação de Vector Databases](../assets/03.png)
+![Comparação de Vector Databases](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/03.png)
 
 > Figura 3. Comparativo estrutural de bancos vetoriais especializados para diferentes volumes de dados.
 
@@ -60,31 +60,31 @@ A tabela abaixo compara os principais bancos de dados vetoriais utilizados na en
 
 A flexibilidade de combinar busca vetorial e geração controlada sustenta casos de uso críticos em diversas verticais de negócio.
 
-![Chatbot Empresarial](../assets/04.png)
+![Chatbot Empresarial](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/04.png)
 
 > Figura 4. Assistentes corporativos consultando normas e manuais com resposta ancorada em documentos oficiais.
 
 Em assistentes empresariais de atendimento interno, colaboradores consultam políticas de benefícios ou procedimentos operacionais padrão e recebem orientações imediatas acompanhadas de citações literais da documentação vigente.
 
-![Assistente Técnico](../assets/05.png)
+![Assistente Técnico](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/05.png)
 
 > Figura 5. Assistentes de documentação para engenharia e suporte a infraestrutura computacional.
 
 Na engenharia de software e suporte de infraestrutura, assistentes de documentação técnica vasculham manuais de bancos de dados, guias de deploy e runbooks para orientar engenheiros na resolução de incidentes com comandos validados.
 
-![Suporte ao Cliente](../assets/06.png)
+![Suporte ao Cliente](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/06.png)
 
 > Figura 6. Atendimento ao consumidor com recuperação dinâmica de status de pedidos e políticas comerciais.
 
 No suporte direto ao cliente, a integração do RAG com dados transacionais permite responder dúvidas complexas sobre garantias e prazos cruzando informações estáticas de FAQ com o histórico de compras do usuário.
 
-![Análise Legal](../assets/07.png)
+![Análise Legal](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/07.png)
 
 > Figura 7. Auditoria de contratos e pareceres jurídicos apoiada por jurisprudência e precedentes.
 
 Em escritórios jurídicos e departamentos de compliance, o RAG acelera a análise de riscos contratuais identificando cláusulas abusivas com base em centenas de minutas anteriores e normas regulatórias.
 
-![Recomendação Inteligente](../assets/08.png)
+![Recomendação Inteligente](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/08.png)
 
 > Figura 8. Motores de recomendação baseados na proximidade de características de produtos e histórico de consumo.
 
@@ -96,7 +96,7 @@ No setor financeiro e em plataformas de e-commerce, motores de recomendação se
 
 Um sistema de recuperação maduro opera como um fluxo desacoplado composto por seis módulos interdependentes.
 
-![Arquitetura RAG](../assets/09.png)
+![Arquitetura RAG](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/09.png)
 
 > Figura 9. Diagrama arquitetural completo dos módulos de ingestão, indexação, recuperação e geração.
 
@@ -110,7 +110,7 @@ O terceiro componente é o modelo de embeddings, que converte cada trecho em um 
 
 A segmentação influencia quais trechos podem ser recuperados. Qualidade também depende da fonte, dos filtros, da busca e da forma como o gerador usa a evidência. Fragmentos longos demais diluem a atenção do modelo e misturam assuntos não relacionados, enquanto fragmentos curtos demais perdem o contexto necessário para que a resposta faça sentido.
 
-![Estratégias de Chunking](../assets/10.png)
+![Estratégias de Chunking](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/10.png)
 
 > Figura 10. Panorama de abordagens de quebra de documentos para alimentação de bases vetoriais.
 
@@ -128,7 +128,7 @@ Sobreposição entre chunks pode preservar contexto nas bordas, mas aumenta dupl
 
 Ambientes corporativos de alta criticidade raramente dependem apenas de uma busca vetorial ingênua. Três técnicas avançadas são empregadas para elevar a precisão do sistema.
 
-![Otimizações RAG](../assets/11.png)
+![Otimizações RAG](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/11.png)
 
 > Figura 11. Camadas avançadas de expansão de consulta, busca híbrida e re-ranking de candidatos.
 
@@ -144,7 +144,7 @@ O re-ranking atua como um filtro refinador sobre os candidatos preliminares. Enq
 
 Operar RAG em produção sem métricas objetivas é pilotar um sistema no escuro. A avaliação moderna decompõe a qualidade da solução em três camadas observáveis.
 
-![Métricas RAG](../assets/12.png)
+![Métricas RAG](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/12.png)
 
 > Figura 12. As três dimensões de mensuração da qualidade em pipelines de RAG.
 
@@ -154,7 +154,7 @@ Nas métricas de geração, avalia-se a coerência linguística e a concisão do
 
 Na geração, **faithfulness** estima se as afirmações são sustentadas pelo contexto, e **answer relevance** avalia a aderência à pergunta. Métodos automáticos, inclusive LLM-as-a-judge, são aproximações: não provam matematicamente a verdade. Combine-os com checagem de citações, testes rotulados e revisão humana de casos críticos.
 
-![Ciclo de Vida do RAG](../assets/13.png)
+![Ciclo de Vida do RAG](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/13.png)
 
 > Figura 13. O ciclo iterativo contínuo de ingestão, avaliação e refinamento de bases de conhecimento.
 
@@ -162,7 +162,7 @@ Na geração, **faithfulness** estima se as afirmações são sustentadas pelo c
 
 ## Execução prática do laboratório passo a passo
 
-O laboratório usa ChromaDB em memória e embeddings locais com Sentence-BERT. A seção de geração aceita Groq Cloud com `GROQ_API_KEY` ou [Ollama local](../../0008_llms_locais_ollama/README.md), com `LAB_PROVIDER=ollama` no ambiente do Jupyter.
+O laboratório usa ChromaDB em memória e embeddings locais com Sentence-BERT. A seção de geração aceita Groq Cloud com `GROQ_API_KEY` ou [Ollama local](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/README.md), com `LAB_PROVIDER=ollama` no ambiente do Jupyter.
 
 A inicialização do ambiente local requer apenas os comandos usuais de terminal:
 
@@ -222,7 +222,7 @@ Confira o procedimento e o resultado esperado no [artigo completo](https://githu
 
 ---
 
-Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0003_rag_vector_database.
+Repositório oficial no GitHub no endereço <https://github.com/pathbit/pathbit-academy-ai> no módulo 0003_rag_vector_database.
 
 #InteligenciaArtificial #RAG #VectorDatabase #ChromaDB #Embeddings #Python #EngenhariaDeSoftware #PathbitAcademy
 

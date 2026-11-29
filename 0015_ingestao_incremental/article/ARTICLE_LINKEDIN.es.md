@@ -1,12 +1,12 @@
 # Documentos actualizados en RAG
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0015_ingestao_incremental/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0015_ingestao_incremental/article/ARTICLE_LINKEDIN.en.md)
 
 El asistente encuentra un plazo antiguo porque la fuente cambió y el índice conservó ambas versiones. En este laboratorio cada documento tiene un ID estable y una huella del contenido indica qué se debe reconstruir. Las actualizaciones y eliminaciones se aplican en una transacción SQLite.
 
 Carga la primera revisión, aplica la segunda y repite la segunda. El informe muestra cuatro, tres y cero escrituras de fragmentos. El formulario retirado y el plazo obsoleto salen del índice.
 
-[Artículo completo](ARTICLE.es.md) · Encuentra el código, los datos y los comandos en el [laboratorio](../README.es.md).
+[Artículo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0015_ingestao_incremental/article/ARTICLE.es.md) · Encuentra el código, los datos y los comandos en el [laboratorio](https://github.com/pathbit/pathbit-academy-ai/blob/master/0015_ingestao_incremental/README.es.md).
 
 ## Requisitos obligatorios
 

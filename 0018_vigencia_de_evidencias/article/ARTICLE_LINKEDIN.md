@@ -1,6 +1,6 @@
 # Vigência das evidências em RAG
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0018_vigencia_de_evidencias/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0018_vigencia_de_evidencias/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0018_vigencia_de_evidencias/article/ARTICLE_LINKEDIN.es.md)
 
 Uma política de estorno dizia 14 dias até junho. Em julho, o prazo passou a 30. Recuperar os dois textos e pedir ao modelo que escolha transfere a regra de vigência para o lugar errado. O laboratório resolve a versão antes de montar o contexto.
 

@@ -6,8 +6,8 @@ O artigo mostra como ler o log, o que acontece com um plano malformado e por que
 
 📎 Artigo, código, registros e notebook
 
-https://github.com/pathbit/pathbit-academy-ai/tree/master/0007_agentes_tool_calling
+<https://github.com/pathbit/pathbit-academy-ai/tree/master/0007_agentes_tool_calling>
 
-![Quem escolheu a ação?](../assets/06.png)
+![Quem escolheu a ação?](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0007_agentes_tool_calling/assets/06.png)
 
 #AgentesIA #ToolCalling #Python #PathbitAcademy

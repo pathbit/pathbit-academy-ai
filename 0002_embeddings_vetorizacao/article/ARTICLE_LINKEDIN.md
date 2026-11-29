@@ -1,6 +1,6 @@
 # Como embeddings e vetorização estruturam a representação matemática do texto em sistemas de IA
 
-[English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/ARTICLE_LINKEDIN.es.md)
 
 Considere uma busca por “automóvel” em documentos que usam “carro”. Uma comparação literal pode deixar o documento de fora; um embedding permite comparar representações numéricas aprendidas dos dois textos. Computadores já processam texto como bytes e símbolos: embeddings acrescentam uma representação útil para medir relações semânticas.
 
@@ -22,7 +22,7 @@ Para compreender o salto geracional dos embeddings, vale revisar como a engenhar
 
 Busca léxica usa palavras e estatísticas de relevância, como TF-IDF e BM25. Sem expansão de consulta ou sinônimos, “automóvel” pode não recuperar um documento que só contém “carro”. Isso não torna busca léxica obsoleta: códigos, nomes próprios e identificadores exatos costumam se beneficiar dela. Busca híbrida combina esse sinal com embeddings.
 
-![Conceito de Embeddings](../assets/01.png)
+![Conceito de Embeddings](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0002_embeddings_vetorizacao/assets/01.png)
 
 > Figura 1. Projeção de palavras e conceitos em um espaço matemático onde proximidade espacial reflete afinidade semântica.
 
@@ -36,7 +36,7 @@ A transformação de uma sequência textual em um vetor de números reais segue 
 
 Primeiramente, o texto de entrada é dividido em unidades menores chamadas subtokens por meio de tokenizadores estatísticos como WordPiece ou Byte-Pair Encoding. Cada subtoken é convertido em um identificador inteiro que aponta para uma tabela interna de pesos aprendidos durante o treinamento.
 
-![Processo de Vetorização](../assets/02.png)
+![Processo de Vetorização](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0002_embeddings_vetorizacao/assets/02.png)
 
 > Figura 2. O pipeline de conversão de texto bruto em representação vetorial através das camadas do Transformer.
 
@@ -50,7 +50,7 @@ A estratégia de mean pooling, por exemplo, calcula a média aritmética de todo
 
 Uma vez que documentos e consultas são convertidos em vetores, a comparação entre textos deixa de ser uma comparação de strings e vira um cálculo trigonométrico em alta dimensionalidade.
 
-![Transformação Texto para Números](../assets/03.png)
+![Transformação Texto para Números](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0002_embeddings_vetorizacao/assets/03.png)
 
 > Figura 3. Representação de sentenças transformadas em coordenadas vetoriais densas de dimensão fixa.
 
@@ -58,7 +58,7 @@ A métrica mais consolidada para avaliar a proximidade entre dois vetores é a s
 
 $$\text{Similaridade}(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\|_2 \|\mathbf{v}\|_2} = \frac{\sum_{i=1}^d u_i v_i}{\sqrt{\sum_{i=1}^d u_i^2} \sqrt{\sum_{i=1}^d v_i^2}}$$
 
-![Cálculo de Similaridade](../assets/04.png)
+![Cálculo de Similaridade](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0002_embeddings_vetorizacao/assets/04.png)
 
 > Figura 4. Demonstração geométrica da similaridade de cosseno avaliando o ângulo entre vetores no plano.
 
@@ -74,7 +74,7 @@ O `all-MiniLM-L6-v2` é orientado a inglês e pode produzir rankings inadequados
 
 A literatura de processamento de linguagem natural desenvolveu diferentes modalidades de representação para atender requisitos operacionais distintos.
 
-![Comparação entre os modelos](../assets/05.png)
+![Comparação entre os modelos](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0002_embeddings_vetorizacao/assets/05.png)
 
 > Figura 5. Arquiteturas clássicas e modernas de geração de representações numéricas.
 
@@ -92,31 +92,31 @@ Por fim, os embeddings multimodais, exemplificados por arquiteturas como CLIP e 
 
 A aplicação de embeddings vai muito além da simples substituição do campo de busca de um portal.
 
-![Busca Semântica](../assets/06.png)
+![Busca Semântica](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0002_embeddings_vetorizacao/assets/06.png)
 
 > Figura 6. Busca semântica mapeando termos coloquiais de usuários para documentação técnica de investimentos.
 
 Na busca semântica, o usuário pode digitar termos coloquiais como "como guardar dinheiro para render todo mês" e o sistema recupera com precisão artigos sobre "aplicação em CDB com liquidez diária e renda fixa", superando barreiras de vocabulário formal.
 
-![Sistema de Recomendação](../assets/07.png)
+![Sistema de Recomendação](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0002_embeddings_vetorizacao/assets/07.png)
 
 > Figura 7. Mecanismos de recomendação de conteúdo baseados na distância entre perfis de consumo e catálogo de itens.
 
 Em motores de recomendação, o histórico de consumo de um profissional em materiais sobre data science e aprendizado de máquina posiciona seu perfil vetorial próximo a cursos práticos de bibliotecas analíticas, gerando sugestões contextuais sem necessidade de regras manuais exaustivas.
 
-![Classificação de Documentos](../assets/08.png)
+![Classificação de Documentos](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0002_embeddings_vetorizacao/assets/08.png)
 
 > Figura 8. Agrupamento e roteamento de documentos por meio de proximidade espacial em clusters temáticos.
 
 Na triagem e classificação de chamados de atendimento, documentos similares formam agrupamentos densos. É importante notar um aprendizado prático de engenharia: comparar o texto diretamente contra descrições curtas de categorias pode induzir a erros de fronteira. A abordagem robusta consiste em treinar um classificador linear leve, como regressão logística, alimentado pelos embeddings de centenas de exemplos históricos já validados pela equipe humana.
 
-![Detecção de Duplicatas](../assets/09.png)
+![Detecção de Duplicatas](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0002_embeddings_vetorizacao/assets/09.png)
 
 > Figura 9. Identificação de perguntas redundantes em bases de conhecimento aplicando limiares de corte angular.
 
 Na desduplicação, duas frases próximas podem expressar intenções diferentes: “esqueci a senha” não é necessariamente “esqueci o login”. Calibre o limiar em pares rotulados e revise falsos positivos antes de unificar registros; não existe um valor universal como 0,90 que prove equivalência.
 
-![RAG com Embeddings](../assets/10.png)
+![RAG com Embeddings](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0002_embeddings_vetorizacao/assets/10.png)
 
 > Figura 10. A recuperação vetorial alimentando o contexto do modelo gerativo em arquiteturas de RAG.
 
@@ -202,7 +202,7 @@ Confira o procedimento e o resultado esperado no [artigo completo](https://githu
 
 ---
 
-Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0002_embeddings_vetorizacao.
+Repositório oficial no GitHub no endereço <https://github.com/pathbit/pathbit-academy-ai> no módulo 0002_embeddings_vetorizacao.
 
 #InteligenciaArtificial #Embeddings #BuscaSemantica #Vetorizacao #Python #SentenceBERT #EngenhariaDeSoftware #PathbitAcademy
 

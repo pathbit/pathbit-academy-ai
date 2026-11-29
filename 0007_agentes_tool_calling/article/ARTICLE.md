@@ -88,7 +88,6 @@ A contagem devolve `business_rule: 3`, `bloqueado: 1` e `planner: 1`. As duas re
 
 > Figura 6. A execução preservada tem três ações escolhidas por regra, uma por planner e uma recusa antes do roteamento. O resumo por decisão exclui a recusa.
 
-
 ### Separe o erro do parser do erro de decisão
 
 No diretório do módulo, com as dependências Python instaladas, teste as duas funções diretamente. O exemplo usa texto e JSON didáticos. Nenhum modelo precisa ser carregado para verificar essas regras.

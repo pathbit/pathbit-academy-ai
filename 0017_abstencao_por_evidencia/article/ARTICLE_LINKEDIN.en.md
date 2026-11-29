@@ -1,12 +1,12 @@
 # When RAG retrieval lacks supporting evidence
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/article/ARTICLE_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/article/ARTICLE_LINKEDIN.es.md)
 
 A refund question requires procedure and deadline. Two passages describe the procedure and leave the deadline unsupported. The lab uses passage labels and a threshold to decide whether generation should start.
 
 Moving the threshold from 0.60 to 0.80 prevents one false admission and admits one fewer query. Handling a highly ranked archived policy still requires a separate validity rule.
 
-[Full article](ARTICLE.en.md) · Find the code, data, and commands in the [lab](../README.en.md).
+[Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/article/ARTICLE.en.md) · Find the code, data, and commands in the [lab](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/README.en.md).
 
 ## Required software
 

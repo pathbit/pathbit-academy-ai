@@ -1,12 +1,12 @@
 # Un JSON con forma correcta puede ocultar una mala decisión
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/article/ARTICLE_LINKEDIN.es.md)
 
 Nuestro benchmark de tres modos separa parseo, conformidad con el esquema y acierto semántico. La salida limitada por esquema alcanzó 100 % de conformidad estructural y 44,4 % de acierto semántico en el conjunto de referencia.
 
 Valida la salida en el consumidor y comprueba el acierto de negocio con datos etiquetados. El laboratorio también compara un enrutador por embeddings para los casos que eligen entre pocas etiquetas.
 
-[Inicio rápido](../README.es.md) · [Artículo completo](ARTICLE.es.md)
+[Inicio rápido](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/README.es.md) · [Artículo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/article/ARTICLE.es.md)
 
 ## Requisitos obligatorios
 

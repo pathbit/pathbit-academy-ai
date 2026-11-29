@@ -153,7 +153,7 @@ No [Artigo 0002 (Embeddings e Vetorização)](https://github.com/pathbit/pathbit
 
 ---
 
-Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0001_llm_x_lrm.
+Repositório oficial no GitHub no endereço <https://github.com/pathbit/pathbit-academy-ai> no módulo 0001_llm_x_lrm.
 
 #InteligenciaArtificial #LLM #LRM #DeepSeekR1 #OpenAIo1 #Groq #EngenhariaDeSoftware #PathbitAcademy
 

@@ -1,6 +1,6 @@
 # Did your prompt improve the result, or just the average?
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/ARTICLE_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/ARTICLE_LINKEDIN.es.md)
 
 A support-ticket assistant writes a clear summary and assigns the wrong priority. A composite score can still rise when the summary improves. The deployment decision needs the individual checks as well as the average.
 
@@ -8,7 +8,7 @@ Our Pathbit Academy lab crosses Qwen2.5 and FLAN-T5 with four instruction styles
 
 Run the same dataset and generation settings for each prompt version, then read the per-case CSV before using the aggregate report. Leave a strict check on any output your system must parse. Use more labeled cases to decide whether the improvement holds on your workload.
 
-[Full article](ARTICLE.en.md) · [Quick start](../README.en.md)
+[Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/ARTICLE.en.md) · [Quick start](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/README.en.md)
 
 ## Required software
 

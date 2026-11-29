@@ -1,6 +1,6 @@
 # Una respuesta de RAG empieza por el fragmento que recupera el sistema
 
-[Português (Brasil)](POST_LINKEDIN.md) · [English](POST_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/POST_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/POST_LINKEDIN.en.md)
 
 Un asistente de RAG devuelve el plazo de reembolso del mes pasado. Antes de ajustar el prompt, revisa el fragmento recuperado.
 

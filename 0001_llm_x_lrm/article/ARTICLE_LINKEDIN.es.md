@@ -1,6 +1,6 @@
 # ¿Cuándo compensa el cómputo extra de un modelo de razonamiento?
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/ARTICLE_LINKEDIN.en.md)
 
 Un asistente que clasifica tickets y otro que contrasta una decisión con varias condiciones pueden afrontar cargas muy diferentes. La clasificación puede exigir campos precisos y una respuesta rápida. La decisión puede requerir más cómputo y un resultado final que puedas verificar.
 
@@ -8,7 +8,7 @@ En el primer laboratorio de Pathbit Academy, comparamos configuraciones de model
 
 La ruta local de Ollama ejecuta el cuaderno con modelos Qwen compactos. Para comparar un modelo de razonamiento específico, la ruta de Groq requiere un modelo compatible y disponible en tu cuenta. Si el proveedor expone un rastro de razonamiento, úsalo para diagnóstico y verifica la respuesta final con el resultado esperado.
 
-[Artículo completo](ARTICLE.es.md) · [Inicio rápido](../README.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/ARTICLE.es.md) · [Inicio rápido](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/README.es.md)
 
 ## Requisitos obligatorios
 

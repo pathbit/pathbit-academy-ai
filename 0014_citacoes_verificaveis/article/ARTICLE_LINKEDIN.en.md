@@ -1,6 +1,6 @@
 # Verifiable RAG citations
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0014_citacoes_verificaveis/article/ARTICLE_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0014_citacoes_verificaveis/article/ARTICLE_LINKEDIN.es.md)
 
 A RAG citation has verifiable provenance when its ID is in the supplied context and the quote occurs in that source. Both checks can run without a model call.
 

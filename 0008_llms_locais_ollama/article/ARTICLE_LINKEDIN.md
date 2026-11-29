@@ -25,7 +25,7 @@ O caminho tem mais uma fronteira importante. No Docker Desktop para macOS, o ser
 
 Na API de streaming, o cliente recebe linhas JSON. A linha pode ter texto, estar vazia de conteúdo ou encerrar o pedido com as métricas de execução. O primeiro fragmento com texto marca a primeira medida que o usuário consegue perceber. Conte os tokens pelo campo `eval_count` do servidor. Um fragmento recebido e um token são unidades diferentes.
 
-![Primeiro chat com carga sob demanda e segundo chat com o mesmo modelo carregado](../assets/06_streaming_terminal.png)
+![Primeiro chat com carga sob demanda e segundo chat com o mesmo modelo carregado](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0008_llms_locais_ollama/assets/06_streaming_terminal.png)
 
 > Rode o mesmo prompt duas vezes. A primeira chamada pode carregar os pesos. A chamada seguinte pode reutilizar o modelo em memória.
 
@@ -35,7 +35,7 @@ Compare `load_duration` e o tempo até o primeiro conteúdo. Uma média que mist
 
 Na rodada histórica do repositório, houve 12 chamadas por modelo. O Qwen de 0,5 bilhão gerou cerca de 188 tokens/s em média e terminou em aproximadamente 593 ms. O Qwen de 1,5 bilhão gerou cerca de 106 tokens/s e terminou em 320 ms. O primeiro escreveu em média 74 tokens, o segundo cerca de 21. A pergunta “qual terminou primeiro?” tem resposta diferente de “qual gerou mais rápido?”.
 
-![Benchmark histórico de três modelos compactos, com vazão e latência separadas](../assets/04.png)
+![Benchmark histórico de três modelos compactos, com vazão e latência separadas](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0008_llms_locais_ollama/assets/04.png)
 
 > As barras vêm dos dados versionados da rodada em CPU com Ollama 0.35.1. A figura anterior mostra como preparar sua própria comparação de primeira chamada e chamada aquecida.
 

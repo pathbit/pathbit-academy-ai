@@ -1,6 +1,6 @@
 # Context budgeting for RAG
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0013_orcamento_contexto/article/ARTICLE_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0013_orcamento_contexto/article/ARTICLE_LINKEDIN.es.md)
 
 After retrieval, the space available has to fit the whole JSON document. IDs, sources, text, quotes, and UTF-8 characters all contribute to the measured size.
 

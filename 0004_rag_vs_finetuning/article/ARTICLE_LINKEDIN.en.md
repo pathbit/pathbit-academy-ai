@@ -1,6 +1,6 @@
 # What should change when your assistant gets an update?
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/ARTICLE_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/ARTICLE_LINKEDIN.es.md)
 
 A support team updates a policy and also asks the assistant to return the same fields on every ticket. The policy introduces new facts. The response format is a behavior the team needs to evaluate. Distinguishing those changes helps you choose a useful experiment.
 
@@ -8,7 +8,7 @@ In this Pathbit Academy lab, retrieval supplies reference material at request ti
 
 The notebook compares base generation and RAG and includes a LoRA training example. A hybrid can use both when the use case requires current references and consistent behavior. The lab’s cost calculator illustrates assumptions for the exercise. Use your own data and deployment costs when comparing architectures for production.
 
-[Full article](ARTICLE.en.md) · [Quick start](../README.en.md)
+[Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/ARTICLE.en.md) · [Quick start](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/README.en.md)
 
 ## Required software
 

@@ -6,8 +6,8 @@ O artigo mostra como reproduzir a sessão MCP stdio sem Ollama, como avaliar a e
 
 📎 Artigo, código, sessão reproduzível e notebook
 
-https://github.com/pathbit/pathbit-academy-ai/tree/master/0010_mcp_local
+<https://github.com/pathbit/pathbit-academy-ai/tree/master/0010_mcp_local>
 
-![A sessão funciona e o domínio decide](../assets/06.png)
+![A sessão funciona e o domínio decide](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0010_mcp_local/assets/06.png)
 
 #MCP #ToolCalling #Ollama #PathbitAcademy

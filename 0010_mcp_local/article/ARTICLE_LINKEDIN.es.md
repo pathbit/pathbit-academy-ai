@@ -1,12 +1,12 @@
 # Mide por separado el transporte MCP y la planificación del modelo
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/article/ARTICLE_LINKEDIN.es.md)
 
 Este laboratorio inicia un servidor MCP de herramientas como proceso hijo e intercambia mensajes mediante stdio. Descubre los esquemas y valida los argumentos elegidos antes de hacer una llamada.
 
 Los registros de referencia muestran una mediana aislada de 0,99 ms en 50 llamadas stdio y tiempos separados para el planificador. Stdio evita abrir un puerto para el servidor de herramientas. El aislamiento, los permisos y la aprobación dependen del host.
 
-[Inicio rápido](../README.es.md) · [Artículo completo](ARTICLE.es.md)
+[Inicio rápido](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/README.es.md) · [Artículo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0010_mcp_local/article/ARTICLE.es.md)
 
 ## Requisitos obligatorios
 

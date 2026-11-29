@@ -1,12 +1,12 @@
 # Trace the tool decision before relying on it
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0007_agentes_tool_calling/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0007_agentes_tool_calling/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0007_agentes_tool_calling/article/ARTICLE_LINKEDIN.es.md)
 
 The lab’s support agent can choose a tool through a business rule, a JSON plan, or an embedding route. A plan with well-formed fields still needs trust and authorization checks before an application applies a real effect.
 
 The runner captures the decision source, tool result, and final text separately. Its tickets are simulated, so you can inspect how the workflow behaves without changing an external system.
 
-[Quick start](../README.en.md) · [Full article](ARTICLE.en.md)
+[Quick start](https://github.com/pathbit/pathbit-academy-ai/blob/master/0007_agentes_tool_calling/README.en.md) · [Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0007_agentes_tool_calling/article/ARTICLE.en.md)
 
 ## Required software
 

@@ -1,6 +1,6 @@
 # LLM ou LRM? Como escolher entre velocidade de linguagem e raciocínio profundo em produção
 
-[English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/ARTICLE_LINKEDIN.es.md)
 
 Grande parte das discussões sobre Inteligência Artificial aplicada à engenharia de software ainda trata qualquer modelo gerativo sob o mesmo rótulo genérico de modelo de linguagem. Equipes inteiras desenham fluxos agênticos, bots de suporte ou motores de automação assumindo que um modelo treinado para prever a próxima palavra é capaz de raciocinar com rigor lógico diante de problemas encadeados. Essa simplificação cobra um preço alto em produção, manifestando-se em alucinações confiantes, quebra de contratos de dados e custos imprevisíveis de infraestrutura.
 
@@ -70,7 +70,7 @@ Se o cliente precisa saber o horário de uma agência, a aplicação pode recupe
 
 Em uma simulação financeira com várias restrições, teste uma configuração de raciocínio contra cenários com resultados conhecidos. Registre entradas, regras e cálculos validados para que uma pessoa possa revisar o resultado.
 
-![Arquitetura e Decisão Técnica: LLM vs LRM](../assets/05_arquitetura_llm_vs_lrm.png)
+![Arquitetura e Decisão Técnica: LLM vs LRM](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0001_llm_x_lrm/assets/05_arquitetura_llm_vs_lrm.png)
 
 > Figura 1. Arquitetura de decisão técnica mostrando o roteamento inteligente entre modelos de linguagem rápidos e motores de raciocínio profundo.
 
@@ -153,7 +153,7 @@ Confira o procedimento e o resultado esperado no [artigo completo](https://githu
 
 ---
 
-Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0001_llm_x_lrm.
+Repositório oficial no GitHub no endereço <https://github.com/pathbit/pathbit-academy-ai> no módulo 0001_llm_x_lrm.
 
 #InteligenciaArtificial #LLM #LRM #DeepSeekR1 #OpenAIo1 #Groq #EngenhariaDeSoftware #PathbitAcademy
 

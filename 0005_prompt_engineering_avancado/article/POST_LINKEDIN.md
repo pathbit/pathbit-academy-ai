@@ -1,4 +1,4 @@
-[English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/POST_LINKEDIN.es.md)
 
 O resumo do ticket ficou melhor. A prioridade ainda saiu errada. O que a média escondeu?
 
@@ -12,6 +12,6 @@ Confira as linhas do CSV antes de escolher uma estratégia pela média.
 
 O laboratório em Python executa a avaliação localmente após baixar os modelos. Use os resultados como ponto de partida para uma avaliação com seus próprios casos.
 
-![Resultados medidos na comparação de prompts](../assets/05.png)
+![Resultados medidos na comparação de prompts](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0005_prompt_engineering_avancado/assets/05.png)
 
 #InteligenciaArtificial #PromptEngineering #LLM #Qwen #NLP #Python #EngenhariaDeSoftware #PathbitAcademy

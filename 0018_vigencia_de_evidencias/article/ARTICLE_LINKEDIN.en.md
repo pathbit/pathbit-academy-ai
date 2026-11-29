@@ -1,6 +1,6 @@
 # Evidence validity in RAG
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0018_vigencia_de_evidencias/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0018_vigencia_de_evidencias/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0018_vigencia_de_evidencias/article/ARTICLE_LINKEDIN.es.md)
 
 A refund policy allowed 14 days until June. In July, the period became 30 days. Retrieving both versions and asking the model to choose hands it a business rule that can be applied before context assembly.
 

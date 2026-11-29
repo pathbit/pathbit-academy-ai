@@ -6,8 +6,8 @@ O laboratório mostra quatro resultados locais, incluindo o que passa no teste l
 
 📎 Exemplos, código e notebook
 
-https://github.com/pathbit/pathbit-academy-ai/tree/master/0014_citacoes_verificaveis
+<https://github.com/pathbit/pathbit-academy-ai/tree/master/0014_citacoes_verificaveis>
 
-![Um trecho autêntico, um prazo sem fonte](../assets/03.png)
+![Um trecho autêntico, um prazo sem fonte](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0014_citacoes_verificaveis/assets/03.png)
 
 #RAG #Citações #AvaliaçãoDeIA #PathbitAcademy

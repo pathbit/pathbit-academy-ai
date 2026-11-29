@@ -1,12 +1,12 @@
 # Mide la inferencia local etapa por etapa
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/article/ARTICLE_LINKEDIN.es.md)
 
 El generador más rápido de la prueba de referencia no devolvió la respuesta completa en menos tiempo. La longitud de salida, la carga del modelo y el procesamiento del prompt influyen en la latencia total.
 
 Usa Ollama en loopback para medir el primer fragmento visible, el tiempo total y los tokens por segundo. Tras descargar los modelos, el mismo laboratorio puede servir chat y embeddings de forma local.
 
-[Inicio rápido](../README.es.md) · [Artículo completo](ARTICLE.es.md)
+[Inicio rápido](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/README.es.md) · [Artículo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/article/ARTICLE.es.md)
 
 ## Requisitos obligatorios
 

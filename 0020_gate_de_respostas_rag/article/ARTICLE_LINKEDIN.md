@@ -1,6 +1,6 @@
 # Gate de release para respostas de RAG
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0020_gate_de_respostas_rag/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0020_gate_de_respostas_rag/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0020_gate_de_respostas_rag/article/ARTICLE_LINKEDIN.es.md)
 
 Um candidato responde rapidamente, mas ainda cita a política vencida. Outro responde usando uma fonte que a equipe não tem autorização para consultar. Uma avaliação de release precisa provar que essas respostas são barradas e que casos sem resultado também aparecem.
 

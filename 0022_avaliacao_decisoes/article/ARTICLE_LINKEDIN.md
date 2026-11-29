@@ -4,7 +4,7 @@ Uma equipe quer automatizar a triagem de oito chamados. Com o limiar em 0,70, se
 
 Suba o limiar para 0,85. A cobertura cai para três chamados automáticos e o erro crítico vai para revisão. Ainda sobra um erro com 0,90. Esse caso é o ponto de partida do laboratório de avaliação da Pathbit Academy.
 
-![Os mesmos oito casos em dois limiares](../assets/01_cobertura.png)
+![Os mesmos oito casos em dois limiares](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0022_avaliacao_decisoes/assets/01_cobertura.png)
 
 ## Decida o que entra no denominador
 
@@ -29,4 +29,4 @@ A mesma opção pode parecer mais atraente se estiver em primeiro lugar. O labor
 
 Use o mesmo conjunto, modelo e critérios para Laya, Jev ou outro candidato. Prepare o gabarito antes da rodada, conserve falhas de integração no denominador e observe o custo completo. Inclua a chamada do provedor, o caminho alternativo e o tempo de quem verifica uma recusa. Para uma avaliação operacional, mantenha amostras inéditas e acompanhe decisões em paralelo antes de ligar o efeito no sistema.
 
-[Abra o módulo 0022 no catálogo da Pathbit Academy](../../README.md).
+[Abra o módulo 0022 no catálogo da Pathbit Academy](https://github.com/pathbit/pathbit-academy-ai/blob/master/README.md).

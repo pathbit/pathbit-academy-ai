@@ -12,7 +12,7 @@ Na consulta sobre o protocolo de cancelamento, `rain-policy` lidera as duas busc
 
 A Reciprocal Rank Fusion soma `1 / (60 + posição)` para cada lista em que o ID aparece. Assim, `notification` recebe cerca de 0,0320 e `weather-alert` recebe cerca de 0,0161. A fusão dá a segunda posição a `notification`. Os dois sinais concordaram sobre um documento que não pertence ao gabarito daquela pergunta.
 
-![Contribuição da posição de cada candidato na fusão do caso RE42](../assets/02.png)
+![Contribuição da posição de cada candidato na fusão do caso RE42](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0012_busca_hibrida/assets/02.png)
 
 ## Duas métricas contam histórias diferentes
 

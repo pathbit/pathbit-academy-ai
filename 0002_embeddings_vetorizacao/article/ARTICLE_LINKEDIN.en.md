@@ -1,6 +1,6 @@
 # What your search engine learns from text embeddings
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/ARTICLE_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/ARTICLE_LINKEDIN.es.md)
 
 A customer asks to “get my money back” while the support page says “refund policy.” An embedding model can put those phrases near one another in vector space. Search can use that proximity to recover a useful page despite different wording.
 
@@ -8,7 +8,7 @@ This Pathbit Academy lab follows text through tokenization, encoding, pooling an
 
 Run the notebook, add a paraphrase in a language your users actually speak, and compare its nearest neighbors with the ones you expect. Include a phrase that shares words with the query and means something different. Check both examples before committing to a model or a duplicate-detection threshold. Read the two-dimensional plot as an illustration of the original vector space.
 
-[Full article](ARTICLE.en.md) · [Quick start](../README.en.md)
+[Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/ARTICLE.en.md) · [Quick start](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/README.en.md)
 
 ## Required software
 

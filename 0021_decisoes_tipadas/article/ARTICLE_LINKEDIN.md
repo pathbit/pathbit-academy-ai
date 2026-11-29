@@ -6,7 +6,7 @@ Uma regra de palavras-chave lê “fatura”, seleciona faturamento e registra o
 
 O laboratório da Pathbit Academy usa essa mensagem para fazer três perguntas diferentes. Qual é a fila correta? Qual fila o modelo propôs? O código aceitou a proposta?
 
-![O texto entra, o modelo propõe, a aplicação valida e escolhe a fila](../assets/01_fluxo.png)
+![O texto entra, o modelo propõe, a aplicação valida e escolhe a fila](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0021_decisoes_tipadas/assets/01_fluxo.png)
 
 ## Transforme a pergunta em um contrato
 
@@ -28,4 +28,4 @@ O relatório tem `candidate` e `route`. A primeira é a proposta. A segunda é o
 
 Para aplicar no seu dia a dia, pegue uma decisão repetitiva que tenha quatro ou cinco destinos reais. Separe exemplos claros, ambíguos e críticos. Rotule os casos antes de olhar as previsões. Comece com uma referência simples e compare cobertura e erros antes de automatizar a fila. O módulo seguinte da série ensina como fazer essa avaliação com JSONs que você consegue inspecionar.
 
-[Abra o módulo 0021 no catálogo da Pathbit Academy](../../README.md).
+[Abra o módulo 0021 no catálogo da Pathbit Academy](https://github.com/pathbit/pathbit-academy-ai/blob/master/README.md).

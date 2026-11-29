@@ -1,6 +1,6 @@
 # ¿Cuándo compensa el cómputo extra de un modelo de razonamiento?
 
-[Português (Brasil)](POST_LINKEDIN.md) · [English](POST_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/POST_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/POST_LINKEDIN.en.md)
 
 ¿Enviarías por defecto al mismo modelo la clasificación de un ticket y una decisión que exige varios pasos?
 

@@ -1,12 +1,12 @@
 # Keeping RAG documents current
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0015_ingestao_incremental/article/ARTICLE_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0015_ingestao_incremental/article/ARTICLE_LINKEDIN.es.md)
 
 Your assistant finds an old deadline because the source changed and the index retained both versions. Each document in this lab has a stable ID, and a content hash detects what needs rebuilding. Chunk updates and deletions run within one SQLite transaction.
 
 Load the first revision, apply the second, and repeat the second. The report shows four, three, and zero chunk writes. The retired form and outdated deadline leave the index.
 
-[Full article](ARTICLE.en.md) · Find the code, data, and commands in the [lab](../README.en.md).
+[Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0015_ingestao_incremental/article/ARTICLE.en.md) · Find the code, data, and commands in the [lab](https://github.com/pathbit/pathbit-academy-ai/blob/master/0015_ingestao_incremental/README.en.md).
 
 ## Required software
 

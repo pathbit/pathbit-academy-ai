@@ -222,7 +222,7 @@ No [Artigo 0004 (RAG vs Fine-Tuning)](https://github.com/pathbit/pathbit-academy
 
 ---
 
-Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0003_rag_vector_database.
+Repositório oficial no GitHub no endereço <https://github.com/pathbit/pathbit-academy-ai> no módulo 0003_rag_vector_database.
 
 #InteligenciaArtificial #RAG #VectorDatabase #ChromaDB #Embeddings #Python #EngenhariaDeSoftware #PathbitAcademy
 

@@ -1,4 +1,4 @@
-[English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/POST_LINKEDIN.es.md)
 
 Um usuário pede o dinheiro de volta. A documentação fala em política de reembolso. A busca do seu produto conecta essas duas frases?
 
@@ -14,6 +14,6 @@ Os exemplos em Python permitem inspecionar similaridades e visualizações. Ante
 
 [Início rápido do laboratório 0002](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/README.md)
 
-![Processo de vetorização de texto](../assets/02.png)
+![Processo de vetorização de texto](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0002_embeddings_vetorizacao/assets/02.png)
 
 #InteligenciaArtificial #Embeddings #BuscaSemantica #Vetorizacao #Python #SentenceBERT #EngenhariaDeSoftware #PathbitAcademy

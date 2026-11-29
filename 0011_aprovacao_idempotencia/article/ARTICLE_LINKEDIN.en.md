@@ -1,12 +1,12 @@
 # A retry can recover the existing ticket
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0011_aprovacao_idempotencia/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0011_aprovacao_idempotencia/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0011_aprovacao_idempotencia/article/ARTICLE_LINKEDIN.es.md)
 
 If a client times out after a ticket is committed, it can retry with the original request key. In the lab, the executor checks the stored approval and writes the ticket inside one SQLite transaction.
 
 A uniqueness constraint keeps one ticket per proposal. The pending and rejected paths leave the database without a ticket. The quick start shows how to check all three outcomes.
 
-[Quick start](../README.en.md) · [Full article](ARTICLE.en.md)
+[Quick start](https://github.com/pathbit/pathbit-academy-ai/blob/master/0011_aprovacao_idempotencia/README.en.md) · [Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0011_aprovacao_idempotencia/article/ARTICLE.en.md)
 
 ## Required software
 

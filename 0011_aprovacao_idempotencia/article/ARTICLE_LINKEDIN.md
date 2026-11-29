@@ -16,7 +16,7 @@ O executor abre uma transação SQLite, confere a decisão, tenta inserir um cha
 
 A consequência aparece na execução local. Antes de aprovar, a CLI retorna “A execução exige uma proposta aprovada.” Depois de aprovar, dois comandos de execução devolvem o mesmo ID. Para testar a primeira execução concorrente, registre outra proposta, aprove e inicie dois processos. Compare os IDs retornados e confira se há uma única linha no SQLite para aquele pedido.
 
-![Dois processos devolvendo o mesmo chamado e uma linha conferida no SQLite](../assets/04.png)
+![Dois processos devolvendo o mesmo chamado e uma linha conferida no SQLite](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0011_aprovacao_idempotencia/assets/04.png)
 
 ## Faça a falha acontecer
 

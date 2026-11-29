@@ -1,6 +1,6 @@
 # Did your prompt improve the result, or just the average?
 
-[Português (Brasil)](POST_LINKEDIN.md) · [Español](POST_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/POST_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/POST_LINKEDIN.es.md)
 
 One prompt scored 0.741 and its baseline scored 0.408. It still got one of two priorities wrong in the published Qwen example.
 

@@ -14,7 +14,7 @@ No laboratório, uma frase alterada gera `quote_not_found`. Uma citação que tr
 
 O caso dos cinco minutos retorna `citations_verified`. A verificação literal funcionou: a frase citada faz parte do documento. Falta um teste de suporte. Separe o que a resposta afirma em unidades revisáveis. “Inicie no painel” tem evidência. “Em cinco minutos” introduz duração. “Todo estorno” amplia o escopo para todos os casos. A política entregue não cobre os dois últimos pontos.
 
-![O caso sem suporte semântico passa na verificação literal](../assets/03.png)
+![O caso sem suporte semântico passa na verificação literal](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0014_citacoes_verificaveis/assets/03.png)
 
 Essa diferença altera o que você apresenta para a pessoa. O status da CLI serve para dizer que a citação foi localizada. Uma interface que informe “resposta confirmada” estaria prometendo algo mais abrangente que o teste executado. Para validar suporte textual, anote casos apoiados, contraditos e insuficientes. Confira também se todas as afirmações factuais receberam evidência.
 

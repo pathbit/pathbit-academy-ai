@@ -205,7 +205,7 @@ No [Artigo 0006 (LLM Evals e Regressão)](https://github.com/pathbit/pathbit-aca
 
 ---
 
-Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0005_prompt_engineering_avancado.
+Repositório oficial no GitHub no endereço <https://github.com/pathbit/pathbit-academy-ai> no módulo 0005_prompt_engineering_avancado.
 
 #InteligenciaArtificial #PromptEngineering #LLM #Qwen #NLP #Python #EngenhariaDeSoftware #PathbitAcademy
 

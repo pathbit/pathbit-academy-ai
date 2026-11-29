@@ -1,6 +1,6 @@
 # Recuperação de evidências por escopo
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0019_recuperacao_por_escopo/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0019_recuperacao_por_escopo/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0019_recuperacao_por_escopo/article/ARTICLE_LINKEDIN.es.md)
 
 Duas equipes usam o mesmo catálogo. O documento que melhor coincide com a consulta pertence à equipe errada. Se o sistema encaminhar esse trecho ao gerador, ocultar o título na interface já será tarde.
 

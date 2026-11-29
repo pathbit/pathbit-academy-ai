@@ -1,6 +1,6 @@
 # Qué aportan los embeddings de texto a tu buscador
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/ARTICLE_LINKEDIN.en.md)
 
 Un cliente pide que le «devuelvan el dinero» y la página de soporte dice «política de reembolsos». Un modelo de embeddings puede acercar ambas frases en el espacio vectorial. El buscador puede aprovechar esa proximidad para recuperar una página útil aunque las palabras sean distintas.
 
@@ -8,7 +8,7 @@ Este laboratorio de Pathbit Academy sigue el texto a través de la tokenización
 
 Ejecuta el cuaderno, añade una paráfrasis en un idioma que usen tus usuarios y compara sus vecinos con los resultados esperados. Incluye una frase que comparta palabras con la consulta y tenga otro sentido. Comprueba ambos ejemplos antes de elegir un modelo o un umbral para detectar duplicados. Lee la proyección bidimensional como una ilustración del espacio vectorial original.
 
-[Artículo completo](ARTICLE.es.md) · [Inicio rápido](../README.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/ARTICLE.es.md) · [Inicio rápido](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/README.es.md)
 
 ## Requisitos obligatorios
 

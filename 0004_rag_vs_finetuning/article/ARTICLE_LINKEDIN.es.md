@@ -1,6 +1,6 @@
 # ¿Qué debe cambiar cuando actualizas tu asistente?
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/ARTICLE_LINKEDIN.en.md)
 
 Un equipo de soporte actualiza una política y también pide al asistente los mismos campos en cada ticket. La política introduce hechos nuevos. El formato es un comportamiento que el equipo necesita evaluar. Distinguir ambos cambios ayuda a elegir un experimento útil.
 
@@ -8,7 +8,7 @@ En este laboratorio de Pathbit Academy, la recuperación aporta material de refe
 
 El cuaderno compara generación base y RAG e incluye un ejemplo de entrenamiento con LoRA. Una arquitectura híbrida puede usar ambos cuando la tarea requiere referencias actuales y un comportamiento consistente. La calculadora de costes ilustra los supuestos del ejercicio. Usa tus datos y los costes de tu despliegue al comparar arquitecturas para producción.
 
-[Artículo completo](ARTICLE.es.md) · [Inicio rápido](../README.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/ARTICLE.es.md) · [Inicio rápido](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/README.es.md)
 
 ## Requisitos obligatorios
 

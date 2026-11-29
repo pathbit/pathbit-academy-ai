@@ -8,7 +8,7 @@ O laboratório compara três combinações de modelo e prompt sobre as mesmas pe
 
 No caso de fatura do Qwen estruturado, a similaridade foi 0,750, a cobertura de palavras críticas 0,667 e a sobreposição 0,389. A média desses três sinais, multiplicada por 1,5 por criticidade alta, dá escore de 0,903. A referência chegou a 1,101 na mesma pergunta. O delta foi −0,198 pontos do índice ponderado. Abra a resposta e você consegue apontar a instrução introduzida pelo candidato.
 
-![Média do candidato e regressão no caso de fatura, extraídas dos CSVs](../assets/06.png)
+![Média do candidato e regressão no caso de fatura, extraídas dos CSVs](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0006_llm_evals_regressao/assets/06.png)
 
 ## O vencedor ainda precisa passar pelos próprios casos críticos
 

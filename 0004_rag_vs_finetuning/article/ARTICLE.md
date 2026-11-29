@@ -220,7 +220,7 @@ No [Artigo 0005 (Prompt Engineering Avançado)](https://github.com/pathbit/pathb
 
 ---
 
-Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0004_rag_vs_finetuning.
+Repositório oficial no GitHub no endereço <https://github.com/pathbit/pathbit-academy-ai> no módulo 0004_rag_vs_finetuning.
 
 #InteligenciaArtificial #RAG #FineTuning #LoRA #QLoRA #VectorDatabase #Python #EngenhariaDeSoftware #PathbitAcademy
 

@@ -1,12 +1,12 @@
 # Quando a média de recuperação esconde uma regressão
 
-[English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0016_regressao_recuperacao/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0016_regressao_recuperacao/article/ARTICLE_LINKEDIN.es.md)
 
 Um ranking novo melhora três consultas de rotina e deixa a consulta urgente sem nenhum acerto nos dois primeiros resultados. Recall@2 e MRR@2 sobem de 0,50 para 0,75 na média, mas caem de 1 para 0 no grupo urgente. A decisão do laboratório leva esse grupo em conta e segura a publicação.
 
 O exercício usa duas listas de resultados e o mesmo gabarito. Aumente o corte para quatro e veja o recall do grupo se recuperar enquanto o primeiro acerto continua mais abaixo.
 
-[Artigo completo](ARTICLE.md) · Veja o código, os dados e os comandos no [laboratório](../README.md).
+[Artigo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0016_regressao_recuperacao/article/ARTICLE.md) · Veja o código, os dados e os comandos no [laboratório](https://github.com/pathbit/pathbit-academy-ai/blob/master/0016_regressao_recuperacao/README.md).
 
 ## Pré-requisitos obrigatórios
 

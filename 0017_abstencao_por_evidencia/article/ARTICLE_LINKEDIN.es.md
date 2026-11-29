@@ -1,12 +1,12 @@
 # Cuando la búsqueda de RAG carece de evidencia suficiente
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/article/ARTICLE_LINKEDIN.en.md)
 
 Una consulta de reembolso requiere el procedimiento y el plazo. Dos fragmentos describen el procedimiento y dejan el plazo sin respaldo. El laboratorio usa etiquetas y un umbral para decidir si debe empezar la generación.
 
 Subir el umbral de 0,60 a 0,80 evita una admisión indebida y admite una consulta menos. Una política archivada con buena puntuación aún requiere una regla de vigencia.
 
-[Artículo completo](ARTICLE.es.md) · Encuentra el código, los datos y los comandos en el [laboratorio](../README.es.md).
+[Artículo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/article/ARTICLE.es.md) · Encuentra el código, los datos y los comandos en el [laboratorio](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/README.es.md).
 
 ## Requisitos obligatorios
 

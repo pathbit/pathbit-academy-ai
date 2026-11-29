@@ -1,6 +1,6 @@
 # RAG ou Fine-Tuning? Como escolher a estratégia certa para sua arquitetura de IA
 
-[English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/ARTICLE_LINKEDIN.es.md)
 
 Uma das encruzilhadas arquiteturais mais frequentes em projetos de inteligência artificial surge no momento de adaptar um modelo de fundação às particularidades de um negócio: devemos construir um pipeline de RAG ou realizar o fine-tuning dos pesos do modelo? A escolha inadequada entre essas duas abordagens costuma drenar meses de esforço de engenharia, queimar orçamentos elevados de GPU e entregar soluções instáveis em produção.
 
@@ -20,7 +20,7 @@ Este artigo estabelece uma matriz objetiva de decisão de engenharia. Analisamos
 
 Para tomar uma decisão técnica fundamentada, é necessário distinguir claramente a natureza do problema que se deseja solucionar.
 
-![Conceito RAG vs Fine-Tuning](../assets/01.png)
+![Conceito RAG vs Fine-Tuning](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0004_rag_vs_finetuning/assets/01.png)
 
 > Figura 1. A distinção fundamental entre recuperar informações dinâmicas em uma base externa e internalizar comportamento nos pesos do modelo.
 
@@ -36,7 +36,7 @@ Tratar Fine-Tuning como substituto de RAG para memorizar manuais corporativos é
 
 O pipeline de RAG destaca-se pela transparência operacional e pela velocidade de atualização.
 
-![Como RAG funciona](../assets/02.png)
+![Como RAG funciona](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0004_rag_vs_finetuning/assets/02.png)
 
 > Figura 2. O fluxo operacional do RAG, conectando ingestão, busca vetorial e geração condicionada.
 
@@ -50,7 +50,7 @@ Entre suas vantagens dominantes, destacam-se a rastreabilidade imediata, já que
 
 Quando prompts e exemplos não atingem o comportamento desejado de forma estável, fine-tuning é uma opção a avaliar, não a única solução. Compare antes com mudanças de dados, instrução e validação.
 
-![Como Fine-Tuning funciona](../assets/03.png)
+![Como Fine-Tuning funciona](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0004_rag_vs_finetuning/assets/03.png)
 
 > Figura 3. O ciclo de treinamento supervisionado e ajuste fino de tensores em modelos de linguagem.
 
@@ -76,7 +76,7 @@ A tabela abaixo sintetiza os principais trade-offs operacionais entre as duas es
 | Recursos | Geração, ingestão e busca | Geração e recursos para treinar e avaliar a adaptação |
 | Custo de inferência | Depende de busca, contexto, modelo e volume | Depende de modelo, hospedagem e tamanho da entrada e saída |
 
-![Comparação RAG vs Fine-Tuning](../assets/04.png)
+![Comparação RAG vs Fine-Tuning](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0004_rag_vs_finetuning/assets/04.png)
 
 > Figura 4. Matriz comparativa entre a dinâmica de contexto externo do RAG e a especialização paramétrica do Fine-Tuning.
 
@@ -86,13 +86,13 @@ A tabela abaixo sintetiza os principais trade-offs operacionais entre as duas es
 
 A escolha entre uma abordagem ou outra deve ser norteada pela natureza dos requisitos funcionais do projeto.
 
-![Casos de uso RAG](../assets/05.png)
+![Casos de uso RAG](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0004_rag_vs_finetuning/assets/05.png)
 
 > Figura 5. Casos de uso dominantes para arquiteturas de RAG, onde atualização constante e rastreabilidade são prioritárias.
 
 O RAG pode apoiar bases de documentação técnica viva, centrais de atendimento ao consumidor com políticas comerciais sazonais, sistemas de conformidade jurídica que exigem prova documental de cada alegação e plataformas de suporte a colaboradores com histórico dinâmico de chamados.
 
-![Casos de uso Fine-Tuning](../assets/06.png)
+![Casos de uso Fine-Tuning](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0004_rag_vs_finetuning/assets/06.png)
 
 > Figura 6. Casos de uso onde o Fine-Tuning se destaca pela padronização de linguagem e especialização de formato.
 
@@ -104,7 +104,7 @@ Por outro lado, o Fine-Tuning consolida-se como o caminho ideal para transformar
 
 Em sistemas empresariais maduros, a dicotomia entre RAG e Fine-Tuning desaparece para dar lugar a pipelines híbridos altamente eficazes.
 
-![Combinando RAG e Fine-Tuning](../assets/07.png)
+![Combinando RAG e Fine-Tuning](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0004_rag_vs_finetuning/assets/07.png)
 
 > Figura 7. Arquitetura híbrida utilizando um modelo ajustado por fine-tuning para consumir contexto recuperado via RAG.
 
@@ -118,7 +118,7 @@ O resultado é o melhor dos dois mundos: o modelo comporta-se exatamente como o 
 
 A viabilidade financeira de uma solução de IA exige considerar o custo total de propriedade ao longo de todo o seu ciclo de vida.
 
-![Custos comparados](../assets/08.png)
+![Custos comparados](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0004_rag_vs_finetuning/assets/08.png)
 
 > Figura 8. Curvas comparativas de investimento inicial e custos operacionais contínuos de inferência.
 
@@ -132,7 +132,7 @@ Em fine-tuning, inclua preparo de dados, treinamento e avaliação. Uma adaptaç
 
 Projetos de IA frequentemente tropeçam em erros clássicos de dimensionamento que podem ser prevenidos com boas práticas de engenharia.
 
-![Erros comuns](../assets/09_.png)
+![Erros comuns](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0004_rag_vs_finetuning/assets/09_.png)
 
 > Figura 9. Principais armadilhas na escolha de arquitetura e mitigação de falhas em produção.
 
@@ -148,7 +148,7 @@ O terceiro equívoco reside em negligenciar a curadoria dos dados de treino no f
 
 A governança do sistema exige métricas específicas para acompanhar a evolução de cada camada da solução.
 
-![Métricas de avaliação](../assets/10.png)
+![Métricas de avaliação](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0004_rag_vs_finetuning/assets/10.png)
 
 > Figura 10. Conjunto de métricas para monitoramento contínuo de pipelines de recuperação e modelos ajustados.
 
@@ -220,7 +220,7 @@ Confira o procedimento e o resultado esperado no [artigo completo](https://githu
 
 ---
 
-Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0004_rag_vs_finetuning.
+Repositório oficial no GitHub no endereço <https://github.com/pathbit/pathbit-academy-ai> no módulo 0004_rag_vs_finetuning.
 
 #InteligenciaArtificial #RAG #FineTuning #LoRA #QLoRA #VectorDatabase #Python #EngenhariaDeSoftware #PathbitAcademy
 

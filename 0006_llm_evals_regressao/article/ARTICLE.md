@@ -81,7 +81,6 @@ O snippet imprime `flan_estruturado | ganho=0.607 | regressões altas=0`. Para s
 
 > Figura 6. Valores dos CSVs preservados. `qwen_estruturado` melhora a média em 0,186 pontos e regride 0,198 no caso da fatura.
 
-
 ### Um caso de negócio merece uma checagem que a média não faz
 
 Veja a regra de cancelamento do dataset. O documento autoriza cancelar sem multa em até sete dias corridos após a contratação. Depois desse período vale o contrato. A expressão “sete dias” aparece tanto numa orientação correta quanto na frase “depois de sete dias o cancelamento sempre é gratuito”. O trecho exige pelo menos o número, a unidade, o ponto de partida e o sentido da condição. Se sua empresa aceita diferentes formas de escrever o mesmo número, dê exemplos no gabarito antes de programar um filtro literal.

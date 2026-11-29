@@ -1,12 +1,12 @@
 # Measure local inference one stage at a time
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/article/ARTICLE_LINKEDIN.es.md)
 
 The fastest generator in our reference run did not return the shortest complete response. Different output lengths, model loading, and prompt processing affect end-to-end latency.
 
 Use Ollama on loopback to measure the first visible chunk, total response time, and tokens per second. After downloading the model, the same lab can serve both chat and embeddings locally.
 
-[Quick start](../README.en.md) · [Full article](ARTICLE.en.md)
+[Quick start](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/README.en.md) · [Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0008_llms_locais_ollama/article/ARTICLE.en.md)
 
 ## Required software
 

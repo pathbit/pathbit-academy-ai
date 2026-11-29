@@ -1,6 +1,6 @@
 # When is a reasoning model worth the extra compute?
 
-[Português (Brasil)](POST_LINKEDIN.md) · [Español](POST_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/POST_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/POST_LINKEDIN.es.md)
 
 Would you send ticket routing and a multi-step policy decision to the same model by default?
 

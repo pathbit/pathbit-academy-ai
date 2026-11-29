@@ -1,6 +1,6 @@
 # ¿Mejoró el resultado de tu prompt o solo subió la media?
 
-[Português (Brasil)](POST_LINKEDIN.md) · [English](POST_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/POST_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/POST_LINKEDIN.en.md)
 
 Un prompt obtuvo 0,741 frente a 0,408 de la referencia. Aun así, falló en una de dos prioridades en el ejemplo publicado de Qwen.
 

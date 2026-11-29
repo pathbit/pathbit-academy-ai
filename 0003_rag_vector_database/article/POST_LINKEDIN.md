@@ -1,4 +1,4 @@
-[English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/POST_LINKEDIN.es.md)
 
 Seu assistente citou a política antiga de reembolso? Antes de mexer no prompt, examine o trecho que chegou ao modelo.
 
@@ -12,6 +12,6 @@ O artigo propõe três verificações ao ajustar a arquitetura.
 
 Separe os testes de recuperação dos testes da resposta. Métricas como faithfulness e relevância estimam aspectos diferentes da qualidade. Confira as citações contra o contexto enviado e revise exemplos em que a evidência esperada não aparece.
 
-![Fluxo de recuperação e geração em RAG](../assets/02.png)
+![Fluxo de recuperação e geração em RAG](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0003_rag_vector_database/assets/02.png)
 
 #InteligenciaArtificial #RAG #VectorDatabase #ChromaDB #Embeddings #Python #EngenhariaDeSoftware #PathbitAcademy

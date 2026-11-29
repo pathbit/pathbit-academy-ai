@@ -1,6 +1,6 @@
 # Búsqueda híbrida para RAG
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0012_busca_hibrida/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0012_busca_hibrida/article/ARTICLE_LINKEDIN.en.md)
 
 Una consulta puede contener un identificador exacto y un concepto expresado de otro modo en el índice. RRF suma aportaciones según las posiciones de las listas léxica y vectorial. Así combina las listas sin calibrar sus escalas de puntuación.
 

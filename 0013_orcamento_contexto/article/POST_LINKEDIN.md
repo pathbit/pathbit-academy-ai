@@ -6,8 +6,8 @@ O resultado cabe em menos bytes, mas ajuda menos a responder à pergunta. O exer
 
 📎 Laboratório offline, notebook e casos de fronteira
 
-https://github.com/pathbit/pathbit-academy-ai/tree/master/0013_orcamento_contexto
+<https://github.com/pathbit/pathbit-academy-ai/tree/master/0013_orcamento_contexto>
 
-![A cota muda a cobertura da pergunta](../assets/03.png)
+![A cota muda a cobertura da pergunta](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0013_orcamento_contexto/assets/03.png)
 
 #RAG #EngenhariaDeContexto #Python #PathbitAcademy

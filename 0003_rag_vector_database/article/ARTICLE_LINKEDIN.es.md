@@ -1,6 +1,6 @@
 # Una respuesta de RAG empieza por el fragmento que recupera el sistema
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/ARTICLE_LINKEDIN.en.md)
 
 Un asistente de soporte recibe una consulta sobre el nuevo plazo de reembolso. La fuente se actualizó la semana pasada, pero el índice recupera un fragmento anterior. El generador recibe evidencia equivocada. Ajustar el prompt deja intacto ese problema en la recuperación.
 
@@ -8,7 +8,7 @@ Nuestro laboratorio de Chroma recorre la extracción de texto, la segmentación,
 
 Evalúa por separado la búsqueda y la calidad de la respuesta. Genera una clasificación para consultas con una fuente esperada e incluye una pregunta sin evidencia en la colección. Examina los fragmentos recuperados antes de leer la respuesta final. Comprueba después que cada fuente citada se envió al generador y respalda la afirmación. Aplica los permisos antes de incorporar cualquier fragmento a la solicitud.
 
-[Artículo completo](ARTICLE.es.md) · [Inicio rápido](../README.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/ARTICLE.es.md) · [Inicio rápido](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/README.es.md)
 
 ## Requisitos obligatorios
 

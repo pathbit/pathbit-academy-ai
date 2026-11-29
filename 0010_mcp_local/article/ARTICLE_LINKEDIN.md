@@ -8,7 +8,7 @@ No laboratório da Academy IA, um cliente Python conecta o planner em Ollama a u
 
 Inicie a sessão, liste o catálogo e chame `buscar_politica` com o tópico `devolucao`. O servidor devolve a regra do dataset. Depois chame `criar_ticket` com prioridade `urgente`. O catálogo descreve a prioridade como string. A ferramenta recebe o argumento e devolve “ticket nao criado”. No exemplo, `is_error` continua falso porque o servidor representou a recusa no texto.
 
-![Saída local da descoberta de ferramentas e de uma recusa de domínio](../assets/06.png)
+![Saída local da descoberta de ferramentas e de uma recusa de domínio](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0010_mcp_local/assets/06.png)
 
 Esse teste separa três perguntas. O servidor conversou com o cliente? O valor tinha o tipo correto? A operação foi aceita pelas regras de domínio? Antes de considerar um efeito realizado, a aplicação precisa verificar a última resposta.
 

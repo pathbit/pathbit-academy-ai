@@ -1,4 +1,4 @@
-[English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/article/POST_LINKEDIN.es.md)
 
 A política de atendimento mudou ontem. O formato dos tickets precisa continuar consistente. Em qual parte da aplicação você mexeria primeiro?
 
@@ -11,9 +11,10 @@ O notebook compara geração base e recuperação com Chroma. Também executa um
 
 [Início rápido do laboratório 0004](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/README.md)
 
-Repositório no GitHub: https://github.com/pathbit/pathbit-academy-ai
+Repositório no GitHub: <https://github.com/pathbit/pathbit-academy-ai>
+
 Módulo: 0004_rag_vs_finetuning
 
-![Comparação entre RAG e fine-tuning](../assets/04.png)
+![Comparação entre RAG e fine-tuning](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0004_rag_vs_finetuning/assets/04.png)
 
 #InteligenciaArtificial #RAG #FineTuning #LoRA #QLoRA #VectorDatabase #Python #EngenhariaDeSoftware #PathbitAcademy

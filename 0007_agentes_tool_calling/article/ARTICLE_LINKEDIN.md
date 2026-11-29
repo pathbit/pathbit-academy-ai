@@ -14,7 +14,7 @@ Quando nenhuma regra resolve a mensagem, o planner recebe o catálogo e propõe 
 - Uma entrada foi bloqueada antes do roteamento.
 - Em um caso, o planner escolheu resposta direta.
 
-![Contagem por origem da decisão ou bloqueio](../assets/06.png)
+![Contagem por origem da decisão ou bloqueio](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0007_agentes_tool_calling/assets/06.png)
 
 O resumo por origem traz as quatro decisões que passaram pelo bloqueio. A taxa de roteamento compara a ação executada à esperada. Ela não diz se o documento recuperado tinha a informação certa, se o texto final respeitou a política ou se um efeito foi autorizado.
 

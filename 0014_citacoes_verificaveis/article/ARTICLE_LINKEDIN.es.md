@@ -1,6 +1,6 @@
 # Citas verificables en RAG
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0014_citacoes_verificaveis/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0014_citacoes_verificaveis/article/ARTICLE_LINKEDIN.en.md)
 
 Una cita de RAG tiene procedencia verificable cuando el ID está en el contexto enviado y el fragmento aparece en esa fuente. Ambas comprobaciones se pueden hacer sin llamar a un modelo.
 

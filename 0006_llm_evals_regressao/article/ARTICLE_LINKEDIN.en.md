@@ -1,12 +1,12 @@
 # A release gate belongs beside the model leaderboard
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0006_llm_evals_regressao/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0006_llm_evals_regressao/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0006_llm_evals_regressao/article/ARTICLE_LINKEDIN.es.md)
 
 A new prompt can lift the average and still miss a critical refund rule. Compare the same cases for each candidate, weight the score by business risk, and check the highest-ranked candidate’s regressions one by one.
 
 The lab preserves a case where the recorded regressions came from a different candidate. The updated gate filters by the selected candidate before deciding whether it clears the gain and critical-case thresholds.
 
-[Quick start](../README.en.md) · [Full article](ARTICLE.en.md)
+[Quick start](https://github.com/pathbit/pathbit-academy-ai/blob/master/0006_llm_evals_regressao/README.en.md) · [Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0006_llm_evals_regressao/article/ARTICLE.en.md)
 
 ## Required software
 

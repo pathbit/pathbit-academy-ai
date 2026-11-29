@@ -1,6 +1,6 @@
 # When is a reasoning model worth the extra compute?
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/ARTICLE_LINKEDIN.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/ARTICLE_LINKEDIN.es.md)
 
 An assistant that routes tickets and an assistant that checks a decision against several conditions can receive very different workloads. The routing task might need accurate fields and a quick response. The decision task might need more computation and a final result you can verify.
 
@@ -8,7 +8,7 @@ In the first Pathbit Academy lab, we compare language model configurations using
 
 The local Ollama path exercises the notebook with compact Qwen models. For a comparison with a dedicated reasoning model, the Groq path requires a currently supported model available to your account. Treat a reasoning trace, when exposed by the provider, as a diagnostic artifact. Check the final answer against the expected result.
 
-[Full article](ARTICLE.en.md) · [Quick start](../README.en.md)
+[Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/ARTICLE.en.md) · [Quick start](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/README.en.md)
 
 ## Required software
 

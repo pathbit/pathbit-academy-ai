@@ -1,6 +1,6 @@
 # Qué aportan los embeddings de texto a tu buscador
 
-[Português (Brasil)](POST_LINKEDIN.md) · [English](POST_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/POST_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/POST_LINKEDIN.en.md)
 
 Un usuario pide que le «devuelvan el dinero». El centro de ayuda habla de «política de reembolsos». ¿Tu buscador los relacionaría?
 

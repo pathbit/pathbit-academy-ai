@@ -1,6 +1,6 @@
 # Presupuesto de contexto para RAG
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0013_orcamento_contexto/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0013_orcamento_contexto/article/ARTICLE_LINKEDIN.en.md)
 
 Después de recuperar los documentos, el espacio disponible tiene que admitir el JSON completo. Los IDs, las fuentes, el texto, las comillas y los caracteres UTF-8 contribuyen al tamaño medido.
 

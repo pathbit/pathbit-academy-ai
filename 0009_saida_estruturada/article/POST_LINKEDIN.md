@@ -6,7 +6,7 @@ No laboratório da Pathbit Academy, `{"rota":"resposta_direta","urgencia":"alta"
 
 A figura mostra os quatro resultados esperados com as entradas fixas do exemplo. Começa com JSON truncado, passa por um campo faltando e chega a dois objetos com exatamente a mesma estrutura e decisões diferentes.
 
-![Resultados esperados para as quatro entradas do exemplo](../assets/07_validacao_terminal.png)
+![Resultados esperados para as quatro entradas do exemplo](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0009_saida_estruturada/assets/07_validacao_terminal.png)
 
 No resultado histórico, o modo com esquema entregou 18 de 18 objetos válidos. Só oito seguiram o gabarito de negócio. Se a sua métrica termina na validação do JSON, há dez decisões desse conjunto que ficam fora da conversa.
 

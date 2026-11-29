@@ -1,12 +1,12 @@
 # A correct JSON shape can hide a wrong decision
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/article/ARTICLE_LINKEDIN.es.md)
 
 Our three-mode benchmark separates parseability, schema compliance, and semantic accuracy. With schema-constrained output, the reference fixture reached 100% structural compliance and 44.4% semantic accuracy.
 
 Validate the output in the consumer and check business correctness on labeled data. The lab also compares a separate embedding router for cases that only need one of a few labels.
 
-[Quick start](../README.en.md) · [Full article](ARTICLE.en.md)
+[Quick start](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/README.en.md) · [Full article](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/article/ARTICLE.en.md)
 
 ## Required software
 

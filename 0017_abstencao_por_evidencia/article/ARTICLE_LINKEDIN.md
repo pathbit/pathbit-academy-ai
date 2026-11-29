@@ -1,12 +1,12 @@
 # Quando a busca em RAG não sustenta uma resposta
 
-[English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/article/ARTICLE_LINKEDIN.es.md)
 
 Uma pergunta sobre estorno exige procedimento e prazo. Dois trechos descrevem o procedimento e deixam o prazo sem evidência. A regra do laboratório usa os rótulos dos trechos e um limiar para decidir se a geração deve começar.
 
 Ao subir o limiar de 0,60 para 0,80, a política evita uma admissão indevida e admite uma consulta a menos. Uma regra de vigência ainda é necessária para tratar uma política arquivada.
 
-[Artigo completo](ARTICLE.md) · Veja o código, os dados e os comandos no [laboratório](../README.md).
+[Artigo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/article/ARTICLE.md) · Veja o código, os dados e os comandos no [laboratório](https://github.com/pathbit/pathbit-academy-ai/blob/master/0017_abstencao_por_evidencia/README.md).
 
 ## Pré-requisitos obrigatórios
 

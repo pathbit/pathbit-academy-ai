@@ -2,7 +2,7 @@
 
 # Engenharia de prompt avançada - como medir estratégia, modelo e ganho real antes de escalar custos
 
-[English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[English](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-academy-ai/blob/master/0005_prompt_engineering_avancado/article/ARTICLE_LINKEDIN.es.md)
 
 A engenharia de prompt é frequentemente reduzida a um exercício cosmético de redação. No dia a dia de muitas equipes, o processo consiste em alterar adjetivos no texto de instrução, executar meia dúzia de testes manuais na interface web do provedor e concluir empiricamente que o sistema melhorou. Essa abordagem informal cria uma ilusão perigosa de progresso, pois falha em isolar duas variáveis fundamentais de software: o ganho real derivado do desenho da instrução e a capacidade intrínseca do modelo de fundação.
 
@@ -22,7 +22,7 @@ Este artigo estabelece uma metodologia empírica para avaliar estratégias de in
 
 O erro mais comum ao integrar modelos gerativos em esteiras de software é confundir fluência linguística com adequação operacional.
 
-![Prompt Engineering na prática](../assets/01.png)
+![Prompt Engineering na prática](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0005_prompt_engineering_avancado/assets/01.png)
 
 > Figura 1. Respostas textualmente convincentes que falham em fornecer campos determinísticos para automação.
 
@@ -36,7 +36,7 @@ O prompt genérico cria uma armadilha cognitiva. Ao ser lido por um humano duran
 
 Para transformar o desenvolvimento de prompts em uma disciplina científica, o experimento deste módulo implementa uma matriz bidimensional que cruza arquiteturas de modelos com estratégias de instrução.
 
-![Framework de prompt](../assets/02.png)
+![Framework de prompt](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0005_prompt_engineering_avancado/assets/02.png)
 
 > Figura 2. Matriz experimental cruzando capacidade do modelo gerador com diferentes técnicas de engenharia de prompt.
 
@@ -50,7 +50,7 @@ No eixo de estratégias, comparamos quatro abordagens consolidadas na engenharia
 
 O ponto de inflexão na estabilidade de um sistema gerativo ocorre no momento em que o formato de saída deixa de ser uma sugestão e passa a ser uma especificação rígida.
 
-![Comparativo de prompt](../assets/03.png)
+![Comparativo de prompt](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0005_prompt_engineering_avancado/assets/03.png)
 
 > Figura 3. A transição de texto aberto para uma interface delimitada consumível por microsserviços.
 
@@ -76,7 +76,7 @@ def structured_prompt(texto: str) -> list[dict[str, str]]:
     ]
 ```
 
-O prompt pede que o modelo emita as chaves `resumo:`, `prioridade:` e `proxima_acao:`, com três valores válidos para prioridade. A instrução ainda pode ser descumprida. O parser mede a conformidade, e o consumidor deve tratar entradas inválidas antes de acionar uma operação. O [artigo 0009](../../0009_saida_estruturada/article/ARTICLE.md) mostra como aplicar restrições também durante a geração.
+O prompt pede que o modelo emita as chaves `resumo:`, `prioridade:` e `proxima_acao:`, com três valores válidos para prioridade. A instrução ainda pode ser descumprida. O parser mede a conformidade, e o consumidor deve tratar entradas inválidas antes de acionar uma operação. O [artigo 0009](https://github.com/pathbit/pathbit-academy-ai/blob/master/0009_saida_estruturada/article/ARTICLE.md) mostra como aplicar restrições também durante a geração.
 
 A técnica few-shot potencializa essa dinâmica ao incluir um ou mais pares completos de entrada e resposta ideal no contexto do prompt. Isso orienta a distribuição probabilística do modelo por analogia, demonstrando visualmente o padrão de brevidade e pontuação esperado.
 
@@ -88,7 +88,7 @@ Já a técnica de checklist instrui o modelo a avaliar mentalmente um conjunto d
 
 Medir a qualidade de um prompt exige ir além da simples observação humana de respostas isoladas. O laboratório implementa uma função objetiva de pontuação que avalia cada resposta sob quatro critérios complementares.
 
-![Benchmark de prompts](../assets/04.png)
+![Benchmark de prompts](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0005_prompt_engineering_avancado/assets/04.png)
 
 > Figura 4. Esteira de avaliação automatizada julgando simultaneamente conformidade sintática e qualidade semântica.
 
@@ -120,7 +120,7 @@ Essa separação impede os dois erros mais frequentes na homologação de prompt
 
 Os dados colhidos na bateria de testes revelam como a capacidade do modelo interage de forma profunda com o desenho do prompt.
 
-![Leitura do benchmark real](../assets/05.png)
+![Leitura do benchmark real](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0005_prompt_engineering_avancado/assets/05.png)
 
 > Figura 5. Gráfico consolidado de desempenho comparando ganhos percentuais de cada estratégia sobre o baseline.
 
@@ -130,7 +130,7 @@ No FLAN, `checklist` obteve **0,460**, contra **0,266** no `base` - ganho de 0,1
 
 Esse achado desmistifica a ideia de que existe uma fórmula mágica universal de prompt. A técnica ideal depende diretamente da arquitetura e do tamanho do modelo utilizado.
 
-![Trilha de Auditoria](../assets/06.png)
+![Trilha de Auditoria](https://raw.githubusercontent.com/pathbit/pathbit-academy-ai/master/0005_prompt_engineering_avancado/assets/06.png)
 
 > Figura 6. Registro tabular detalhado permitindo auditar o comportamento de cada par prompt-modelo caso a caso.
 
@@ -199,7 +199,7 @@ Confira o procedimento e o resultado esperado no [artigo completo](https://githu
 
 ---
 
-Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0005_prompt_engineering_avancado.
+Repositório oficial no GitHub no endereço <https://github.com/pathbit/pathbit-academy-ai> no módulo 0005_prompt_engineering_avancado.
 
 #InteligenciaArtificial #PromptEngineering #LLM #Qwen #NLP #Python #EngenhariaDeSoftware #PathbitAcademy
 
