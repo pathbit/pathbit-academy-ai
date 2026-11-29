@@ -47,6 +47,8 @@ La decisión esperada en el JSON es `"hold"`. El recall general sube de `0.5` a 
 | [0018 - Vigencia de la evidencia en RAG](0018_vigencia_de_evidencias/article/ARTICLE.es.md) | 2026 | Consulta la misma política en dos fechas y comprueba qué revisión cubre cada atención. | [Inicio rápido](0018_vigencia_de_evidencias/README.es.md) |
 | [0019 - Recuperación de evidencia por ámbito](0019_recuperacao_por_escopo/article/ARTICLE.es.md) | 2026 | Filtra por organización y grupo antes de ordenar y comprueba que un documento ajeno al ámbito queda fuera del top-k. | [Inicio rápido](0019_recuperacao_por_escopo/README.es.md) |
 | [0020 - Control de publicación para respuestas RAG](0020_gate_de_respostas_rag/article/ARTICLE.es.md) | 2026 | Comprueba si una versión candidata conserva las decisiones y las fuentes válidas antes de publicar el cambio. | [Inicio rápido](0020_gate_de_respostas_rag/README.es.md) |
+| [0021 - Modelos de decisión para soporte](0021_decisoes_tipadas/article/ARTICLE.md) | 2026 | Reglas, decisiones tipadas y revisión con Laya, Jev o Kev. Artículo en portugués de Brasil. | [Inicio rápido](0021_decisoes_tipadas/README.es.md) |
+| [0022 - Evaluación de modelos de decisión](0022_avaliacao_decisoes/article/ARTICLE.md) | 2026 | Cobertura, errores críticos y comparación por orden de opciones. Artículo en portugués de Brasil. | [Inicio rápido](0022_avaliacao_decisoes/README.es.md) |
 
 ## 📖 Documentación
 

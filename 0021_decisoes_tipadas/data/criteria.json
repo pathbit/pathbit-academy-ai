@@ -1,0 +1,41 @@
+{
+  "pt": {
+    "question": "Qual fila deve tratar o pedido principal deste chamado?",
+    "criteria": {
+      "billing": "Cobrança duplicada, fatura, pagamento ou estorno.",
+      "technical": "Falha técnica, erro, indisponibilidade ou defeito do aplicativo.",
+      "access": "Senha, login, autenticação ou recuperação de acesso.",
+      "review": "Pedido ambíguo, múltiplos pedidos sem prioridade ou informação insuficiente."
+    },
+    "keywords": {
+      "billing": [
+        "cobrado",
+        "cobranca",
+        "estorno",
+        "fatura",
+        "pagamento"
+      ],
+      "technical": [
+        "erro",
+        "falha",
+        "indisponivel",
+        "travou"
+      ],
+      "access": [
+        "acesso",
+        "autenticacao",
+        "login",
+        "senha"
+      ]
+    }
+  },
+  "en": {
+    "question": "Which queue should handle the main request in this ticket?",
+    "criteria": {
+      "billing": "Duplicate charges, invoices, payments, or refunds.",
+      "technical": "Technical issues, outages, or application defects.",
+      "access": "Passwords, sign-in, authentication, or account recovery.",
+      "review": "Ambiguous requests, unrelated issues without priority, or insufficient information."
+    }
+  }
+}

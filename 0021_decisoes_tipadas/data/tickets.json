@@ -1,0 +1,8 @@
+[
+  {"id":"charge","text":"Identifiquei uma cobrança duplicada na fatura deste mês.","expected":"billing","critical":false},
+  {"id":"outage","text":"O aplicativo travou; a tela de pedidos está indisponível.","expected":"technical","critical":true},
+  {"id":"password","text":"Esqueci minha senha e preciso recuperar meu acesso.","expected":"access","critical":false},
+  {"id":"mixed","text":"Meu login não funciona e a fatura também está incorreta.","expected":"review","critical":false},
+  {"id":"vague","text":"Preciso de ajuda urgente, podem me retornar?","expected":"review","critical":false},
+  {"id":"negation","text":"A fatura está certa. O painel fecha sozinho sempre que abro a área de pedidos.","expected":"technical","critical":true}
+]

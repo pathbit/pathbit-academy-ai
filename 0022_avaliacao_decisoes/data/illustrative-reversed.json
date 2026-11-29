@@ -1,0 +1,110 @@
+{
+  "backend": "illustration",
+  "model": "synthetic-scores",
+  "threshold": 0.7,
+  "margin": 0.15,
+  "option_order": [
+    "review",
+    "access",
+    "technical",
+    "billing"
+  ],
+  "results": [
+    {
+      "id": "h1",
+      "candidate": "billing",
+      "route": "billing",
+      "reason": "policy_accepted",
+      "probabilities": {
+        "billing": 0.92,
+        "technical": 0.02,
+        "access": 0.02,
+        "review": 0.04
+      }
+    },
+    {
+      "id": "h2",
+      "candidate": "billing",
+      "route": "billing",
+      "reason": "policy_accepted",
+      "probabilities": {
+        "billing": 0.74,
+        "technical": 0.2,
+        "access": 0.02,
+        "review": 0.04
+      }
+    },
+    {
+      "id": "h3",
+      "candidate": "review",
+      "route": "review",
+      "reason": "model_requested_review",
+      "probabilities": {
+        "billing": 0.03,
+        "technical": 0.1,
+        "access": 0.4,
+        "review": 0.47
+      }
+    },
+    {
+      "id": "h4",
+      "candidate": "review",
+      "route": "review",
+      "reason": "model_requested_review",
+      "probabilities": {
+        "billing": 0.39,
+        "technical": 0.03,
+        "access": 0.03,
+        "review": 0.55
+      }
+    },
+    {
+      "id": "h5",
+      "candidate": "technical",
+      "route": "technical",
+      "reason": "policy_accepted",
+      "probabilities": {
+        "billing": 0.04,
+        "technical": 0.91,
+        "access": 0.02,
+        "review": 0.03
+      }
+    },
+    {
+      "id": "h6",
+      "candidate": "access",
+      "route": "access",
+      "reason": "policy_accepted",
+      "probabilities": {
+        "billing": 0.07,
+        "technical": 0.02,
+        "access": 0.9,
+        "review": 0.01
+      }
+    },
+    {
+      "id": "h7",
+      "candidate": "billing",
+      "route": "review",
+      "reason": "policy_abstained",
+      "probabilities": {
+        "billing": 0.54,
+        "technical": 0.04,
+        "access": 0.01,
+        "review": 0.41
+      }
+    },
+    {
+      "id": "h8",
+      "candidate": "access",
+      "route": "access",
+      "reason": "policy_accepted",
+      "probabilities": {
+        "billing": 0.03,
+        "technical": 0.07,
+        "access": 0.83,
+        "review": 0.07
+      }
+    }
+  ]
+}

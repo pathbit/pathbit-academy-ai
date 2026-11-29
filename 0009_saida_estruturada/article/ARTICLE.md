@@ -171,6 +171,8 @@ python3 -m unittest discover -s tests -p test_review_regressions.py -k test_stru
 
 ---
 
+Para exercitar um modelo de decisão especializado, siga o [0021, Modelos de decisão no suporte](../../0021_decisoes_tipadas/article/ARTICLE.md). Lá a mesma pergunta passa por uma regra de referência e pode usar Laya, Jev ou Kev. Os dados desta seção continuam sendo os do roteador por similaridade de embeddings.
+
 ## Da decisão proposta ao efeito no sistema
 
 Uma integração de atendimento pode aplicar o seguinte percurso: validar o envelope recebido, decodificar o objeto, validar sua estrutura, consultar as permissões e a política vigente, gravar a decisão ou encaminhar o caso para revisão. Em chamadas que alteram dados, coloque o mecanismo de idempotência ao lado da escrita. Um segundo pedido de classificação não pode gerar dois chamados para o mesmo incidente.

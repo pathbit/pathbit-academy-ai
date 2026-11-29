@@ -1,0 +1,10 @@
+[
+  {"id":"h1","text":"O cartão registrou duas compras iguais. Quero corrigir a cobrança.","expected":"billing","critical":false},
+  {"id":"h2","text":"O pagamento foi confirmado. O painel fecha ao abrir pedidos e a loja inteira parou.","expected":"technical","critical":true},
+  {"id":"h3","text":"Troquei de celular, perdi o segundo fator e preciso voltar a entrar.","expected":"access","critical":false},
+  {"id":"h4","text":"Quero mudar a senha e contestar um estorno. Os dois assuntos precisam ser tratados.","expected":"review","critical":false},
+  {"id":"h5","text":"Desde a atualização, todo pedido novo retorna erro 500.","expected":"technical","critical":false},
+  {"id":"h6","text":"A conta abre normalmente. Quero cancelar um débito já lançado no cartão.","expected":"billing","critical":false},
+  {"id":"h7","text":"Preciso revisar isso. Já tinha avisado no outro chamado.","expected":"review","critical":false},
+  {"id":"h8","text":"O link de recuperação de senha expirou; preciso de outro.","expected":"access","critical":false}
+]

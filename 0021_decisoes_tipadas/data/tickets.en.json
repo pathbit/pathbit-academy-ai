@@ -1,0 +1,7 @@
+[
+  {
+    "id": "negation",
+    "text": "My invoice is correct. The app closes every time I try to attach a receipt.",
+    "expected": "technical"
+  }
+]

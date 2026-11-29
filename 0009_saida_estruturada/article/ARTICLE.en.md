@@ -36,7 +36,7 @@ With Pydantic v2, declare `Literal` options, bounds, and field validators on a `
 
 ## Measure a separate routing baseline
 
-For a fixed set of three route labels, the lab also embeds the request and the label descriptions with `nomic-embed-text`, then selects the highest similarity. The saved run records six correct routes, a mean of 12.97 ms, p50 of 13.61 ms, and p95 of 17.22 ms. The historical System 1 filename contains this embedding result. It provides no benchmark of commercial decision models. Similarity by itself provides no calibrated confidence, and the routing task is narrower than extraction plus text generation. Test abstention and thresholds on held-out cases. [Embedding baseline artifact](../data/system_one_comparativo.json)
+For a fixed set of three route labels, the lab also embeds the request and the label descriptions with `nomic-embed-text`, then selects the highest similarity. The saved run records six correct routes, a mean of 12.97 ms, an upper-middle value reported as p50 of 13.61 ms, and p95 of 17.22 ms. The historical System 1 filename contains this embedding result. It provides no benchmark of commercial decision models. Similarity by itself provides no calibrated confidence, and the routing task is narrower than extraction plus text generation. Test abstention and thresholds on held-out cases. [Embedding baseline artifact](../data/system_one_comparativo.json) For typed decision-model examples, see [lab 0021](../../0021_decisoes_tipadas/README.en.md).
 
 Use the quick start to reproduce the three output modes or open the notebook. The next article connects evaluated plans to explicitly validated tools. [Quick start](../README.en.md) · [Local MCP](../../0010_mcp_local/article/ARTICLE.en.md)
 

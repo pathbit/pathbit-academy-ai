@@ -4,6 +4,10 @@
 
 Conteúdos sobre inteligência artificial publicados pela **Pathbit**.
 
+## Modelos de decisão
+
+Comece com quatro filas e seis chamados fictícios. Execute a referência por regras, compare com Laya ou Jev e avalie cobertura, erros automáticos e abstenção. [0021 · Triagem com decisões tipadas](0021_decisoes_tipadas/README.md) · [0022 · Avaliação de encaminhamento](0022_avaliacao_decisoes/README.md)
+
 ## Início rápido
 
 Baixe e extraia o repositório ou clone-o com Git. Execute o comando na raiz do repositório. No Windows, use `py -3` no lugar de `python3`. [Baixar o repositório](https://github.com/pathbit/pathbit-academy-ai/archive/refs/heads/master.zip) · [Baixar Git](https://git-scm.com/downloads/)
@@ -103,7 +107,7 @@ Sirva modelos com Ollama em Docker e compare tempo até o primeiro token, tempo 
 
 ### [0009 - Saída Estruturada](./0009_saida_estruturada/)
 
-**Ano:** 2026 | **Categoria:** Inteligência Artificial / Saída Estruturada, Grammar-Guided Sampling e Modelos System 1
+**Ano:** 2026 | **Categoria:** Inteligência Artificial / Saída Estruturada e Roteamento por Embeddings
 
 Compare geração livre, modo JSON e JSON Schema. O laboratório separa parse, validade de esquema e acerto da tarefa para mostrar quando uma saída bem formada ainda exige validação de domínio.
 
@@ -221,6 +225,26 @@ Meça se um candidato preserva decisões e fontes válidas antes de liberar a mu
 
 ---
 
+### [0021 - Modelos de decisão no suporte](0021_decisoes_tipadas/)
+
+**Ano** 2026 · **Categoria** Inteligência Artificial / Decisões tipadas
+
+Reproduza um encaminhamento incorreto por palavra-chave e teste a mesma pergunta com uma regra, Laya, Jev ou Kev. A aplicação valida a proposta e decide se o caso vai para revisão.
+
+[📖 Ler artigo](0021_decisoes_tipadas/article/ARTICLE.md) | [🔧 Executar localmente](0021_decisoes_tipadas/README.md) | [English](0021_decisoes_tipadas/README.en.md) | [Español](0021_decisoes_tipadas/README.es.md)
+
+---
+
+### [0022 - Avaliação de modelos de decisão](0022_avaliacao_decisoes/)
+
+**Ano** 2026 · **Categoria** Inteligência Artificial / Avaliação e operação
+
+Meça cobertura, encaminhamentos automáticos incorretos e casos críticos. Compare resultados com opções invertidas e aplique a avaliação aos relatórios do 0021.
+
+[📖 Ler artigo](0022_avaliacao_decisoes/article/ARTICLE.md) | [🔧 Executar localmente](0022_avaliacao_decisoes/README.md) | [English](0022_avaliacao_decisoes/README.en.md) | [Español](0022_avaliacao_decisoes/README.es.md)
+
+---
+
 ## 📖 Documentação
 
 ### 🔧 Soluções para Problemas Comuns
@@ -329,7 +353,9 @@ pathbit-academy-ai/
 ├── 0017_abstencao_por_evidencia/
 ├── 0018_vigencia_de_evidencias/
 ├── 0019_recuperacao_por_escopo/
-└── 0020_gate_de_respostas_rag/
+├── 0020_gate_de_respostas_rag/
+├── 0021_decisoes_tipadas/
+└── 0022_avaliacao_decisoes/
 ```
 
 ---

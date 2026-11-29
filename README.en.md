@@ -47,6 +47,8 @@ The expected JSON decision is `"hold"`. Overall recall rises from `0.5` to `0.75
 | [0018 - Evidence validity in RAG](0018_vigencia_de_evidencias/article/ARTICLE.en.md) | 2026 | Look up the same policy on two dates and see which revision covers each inquiry. | [Quick start](0018_vigencia_de_evidencias/README.en.md) |
 | [0019 - Scope-aware evidence retrieval](0019_recuperacao_por_escopo/article/ARTICLE.en.md) | 2026 | Filter by tenant and group before ranking and verify that an out-of-scope document never occupies a top-k slot. | [Quick start](0019_recuperacao_por_escopo/README.en.md) |
 | [0020 - Release gates for RAG answers](0020_gate_de_respostas_rag/article/ARTICLE.en.md) | 2026 | Check whether a candidate preserves decisions and valid sources before releasing the change. | [Quick start](0020_gate_de_respostas_rag/README.en.md) |
+| [0021 - Decision models for support](0021_decisoes_tipadas/article/ARTICLE.md) | 2026 | Rule baseline, typed choices, and review with Laya, Jev, or Kev. Article in Brazilian Portuguese. | [Quick start](0021_decisoes_tipadas/README.en.md) |
+| [0022 - Evaluating decision models](0022_avaliacao_decisoes/article/ARTICLE.md) | 2026 | Automatic coverage, critical routing errors, and paired option-order tests. Article in Brazilian Portuguese. | [Quick start](0022_avaliacao_decisoes/README.en.md) |
 
 ## 📖 Documentation
 
