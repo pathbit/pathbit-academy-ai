@@ -1,20 +1,16 @@
-Colocar um modelo de linguagem em produção sem ancoragem factual é pedir para conviver com alucinações caras.
+[English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
 
-A maioria dos sistemas corporativos falha ao tentar alimentar o modelo colando páginas e páginas de manuais dentro do prompt. O resultado é latência explosiva, custos multiplicados e respostas imprecisas devido ao esquecimento no meio de contextos longos.
+Seu assistente citou a política antiga de reembolso? Antes de mexer no prompt, examine o trecho que chegou ao modelo.
 
-No módulo 0003 da Pathbit Academy, desmontamos a arquitetura completa de RAG (Retrieval-Augmented Generation) com bancos de dados vetoriais dedicados.
+No módulo 0003 da Pathbit Academy, desmontamos um fluxo de RAG desde a segmentação dos documentos até a geração. O laboratório em Python monta uma coleção Chroma e usa embeddings do Sentence-BERT. Para testar a geração, siga a configuração de Ollama ou Groq no guia.
 
-Analisamos cada etapa de engenharia sob o capô:
-- A mecânica do HNSW (Hierarchical Navigable Small World) para busca aproximada de vizinhos mais próximos em milissegundos.
-- Heurísticas de segmentação de texto (chunking recursivo e semântico com sobreposição calculada de tokens).
-- A combinação de busca híbrida com Reciprocal Rank Fusion para unir a precisão léxica de palavras-chave à afinidade semântica de vetores densos.
-- O refinamento via re-ranking com cross-encoders antes da injeção no prompt.
-- As métricas determinísticas do framework Ragas para auditar fidelidade factual e relevância da resposta.
+O artigo propõe três verificações ao ajustar a arquitetura.
 
-O laboratório prático em Python com ChromaDB, Sentence-BERT e modelos da Groq Cloud já está disponível no nosso repositório open-source.
+- Compare dois tamanhos de fragmento mantendo o corpus e as consultas.
+- Entenda quais funções HNSW, busca híbrida e re-ranking cumprem no fluxo.
+- Meça qualidade, memória e latência no seu corpus.
 
-Repositório no GitHub: https://github.com/pathbit/pathbit-academy-ai
-Módulo: 0003_rag_vector_database
+Separe os testes de recuperação dos testes da resposta. Métricas como faithfulness e relevância estimam aspectos diferentes da qualidade. Confira as citações contra o contexto enviado e revise exemplos em que a evidência esperada não aparece.
 
 ![Fluxo de recuperação e geração em RAG](../assets/02.png)
 

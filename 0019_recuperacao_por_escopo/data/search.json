@@ -1,0 +1,14 @@
+{
+  "principals": {
+    "north-support": {"tenant":"north","groups":["support"]},
+    "south-support": {"tenant":"south","groups":["support"]},
+    "north-guest": {"tenant":"north","groups":[]}
+  },
+  "passages": [
+    {"id":"south-policy","tenant":"south","group":"support","score":0.99,"text":"The south team tracks requests in channel S."},
+    {"id":"north-finance","tenant":"north","group":"finance","score":0.98,"text":"Synthetic finance-only note."},
+    {"id":"north-policy","tenant":"north","group":"support","score":0.73,"text":"Use the north support portal."},
+    {"id":"north-guide","tenant":"north","group":"support","score":0.63,"text":"Track the request in the support portal."},
+    {"id":"unclassified","tenant":"north","score":0.97,"text":"Synthetic record with missing access metadata."}
+  ]
+}

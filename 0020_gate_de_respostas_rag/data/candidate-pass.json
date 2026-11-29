@@ -1,0 +1,5 @@
+[
+  {"id":"active-policy","decision":"answer","sources":["refund-v2"]},
+  {"id":"no-visible-policy","decision":"abstain","sources":[]},
+  {"id":"support-procedure","decision":"answer","sources":["portal-guide","faq"]}
+]

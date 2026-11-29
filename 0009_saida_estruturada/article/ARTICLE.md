@@ -151,6 +151,24 @@ O laboratório também mede `nomic-embed-text` como roteador por similaridade. E
 
 Na amostra histórica, a posição central superior foi 13,61 ms. O runner rotula esse valor como p50 e, com seis chamadas, escolhe o maior dos dois valores centrais. O tempo inclui calcular o embedding da consulta e classificá-la. Os vetores das rotas já estavam calculados. O caminho não extrai argumentos nem produz uma resposta ao cliente. Para experimentar com seus dados, reserve mensagens que não entraram nos exemplos e observe também quais duas rotas ficam mais próximas em casos de empate. A pontuação de similaridade continua sendo uma medida vetorial, não uma probabilidade de decisão certa. [Resultados do roteador](../data/system_one_comparativo.json).
 
+### Opção 2. Reproduza o caso em uma cópia do laboratório
+
+Abra o notebook em uma cópia do repositório para manter os artefatos da sua cópia de trabalho.
+
+Compare conformidade do JSON e acerto da decisão para as mesmas entradas. [notebook](../notebooks/saida_estruturada.ipynb)
+
+### Como conferir o resultado
+
+A resposta simulada devolve 30 dias para uma frase que dizia 10. Ela passa no JSON Schema e falha na avaliação semântica. O teste confirma que a regra de retry do laboratório reage a formato inválido e deixa esse erro de negócio para a avaliação.
+
+[Código do teste](../../tests/test_review_regressions.py) · [Dependências da suíte](../../tests/requirements.txt)
+
+Na raiz do repositório, execute.
+
+```bash
+python3 -m unittest discover -s tests -p test_review_regressions.py -k test_structured_output -k test_retry_accumulates
+```
+
 ---
 
 ## Da decisão proposta ao efeito no sistema

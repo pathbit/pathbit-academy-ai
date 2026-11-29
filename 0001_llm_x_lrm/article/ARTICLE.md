@@ -1,5 +1,7 @@
 # LLM ou LRM? Como escolher entre velocidade de linguagem e raciocínio profundo em produção
 
+[Português (Brasil)](ARTICLE.md) · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
+
 Grande parte das discussões sobre Inteligência Artificial aplicada à engenharia de software ainda trata qualquer modelo gerativo sob o mesmo rótulo genérico de modelo de linguagem. Equipes inteiras desenham fluxos agênticos, bots de suporte ou motores de automação assumindo que um modelo treinado para prever a próxima palavra é capaz de raciocinar com rigor lógico diante de problemas encadeados. Essa simplificação cobra um preço alto em produção, manifestando-se em alucinações confiantes, quebra de contratos de dados e custos imprevisíveis de infraestrutura.
 
 Os chamados Large Reasoning Models (LRMs), como as famílias OpenAI o1, DeepSeek-R1 e QwQ, continuam sendo modelos de linguagem. O nome destaca treinamento e estratégias de inferência orientados a problemas de múltiplas etapas, não uma arquitetura oposta à dos LLMs. A decisão prática é quanto orçamento de computação dedicar ao problema antes de entregar a resposta.
@@ -8,11 +10,17 @@ Compreender esse trade-off é uma decisão de arquitetura: avaliar qualidade, la
 
 ---
 
+## Pré-requisitos obrigatórios
+
+[Python 3.13 ou 3.14](https://www.python.org/downloads/)
+
+[Instalação e configuração do laboratório](../README.md)
+
 ## O erro conceitual e a física da geração autorregressiva
 
 Para entender onde a fronteira se estabelece, é preciso olhar para a mecânica de inferência de um Large Language Model padrão.
 
-Um LLM autorregressivo estima a distribuição do próximo **token** — uma unidade que pode representar uma palavra, parte dela ou pontuação — a partir dos tokens anteriores. A seleção pode usar amostragem ou uma estratégia gulosa; não é sempre a palavra mais provável. O custo de cada passo depende da arquitetura, do comprimento do contexto, do cache KV e do hardware. Portanto, não é constante nem idêntico para qualquer posição da sequência.
+Um LLM autorregressivo estima a distribuição do próximo **token** - uma unidade que pode representar uma palavra, parte dela ou pontuação - a partir dos tokens anteriores. A seleção pode usar amostragem ou uma estratégia gulosa; não é sempre a palavra mais provável. O custo de cada passo depende da arquitetura, do comprimento do contexto, do cache KV e do hardware. Portanto, não é constante nem idêntico para qualquer posição da sequência.
 
 A analogia com o Sistema 1 da psicologia ajuda a explicar respostas rápidas, mas não descreve literalmente o funcionamento de uma rede neural. LLMs podem resumir, traduzir e encadear raciocínios; o desempenho depende do treinamento, do prompt e da tarefa. Fluência não é prova de correção.
 
@@ -28,7 +36,7 @@ Modelos de raciocínio podem produzir tokens intermediários antes da resposta f
 
 Treinamento supervisionado e aprendizado por reforço com resultados verificáveis podem melhorar raciocínio. As receitas variam por modelo, e prompts de decomposição também podem ajudar. Não há garantia de autocorreção: recompensas, dados e testes determinam o que foi aprendido.
 
-Na prática da engenharia de software, o LRM atua como o Sistema 2: deliberado, analítico, capaz de autocorreção e focado em consistência de longo prazo.
+“Sistema 2” é uma analogia para modelos que podem empregar mais computação antes da resposta. Aumentar esse orçamento pode ajudar em algumas tarefas, e o resultado ainda precisa de verificação externa.
 
 ---
 
@@ -38,7 +46,7 @@ Confundir essas duas classes de modelos no desenho de uma solução corporativa 
 
 Quando um desenvolvedor utiliza um LLM convencional para auditar cláusulas contratuais interdependentes, reconciliar lançamentos contábeis ou projetar migrações de esquemas de banco de dados, o sistema frequentemente falha de forma silenciosa. O texto devolvido possui gramática irretocável e tom assertivo, mas as premissas matemáticas e lógicas subjacentes contêm erros factuais que passam despercebidos até gerarem incidentes operacionais.
 
-O inverso é igualmente danoso para o produto. Implementar um LRM com raciocínio profundo para alimentar um assistente de triagem de atendimento ao cliente, buscar políticas de reembolso ou formatar e-mails institucionais cria uma experiência de uso inaceitável. O usuário final precisa aguardar dezenas de segundos olhando para uma tela de carregamento enquanto o modelo executa cadeias invisíveis de reflexão para responder perguntas simples que um modelo leve resolveria em duzentos milissegundos por uma fração ínfima do custo.
+O inverso é igualmente danoso para o produto. Implementar um LRM com raciocínio profundo para alimentar um assistente de triagem de atendimento ao cliente, buscar políticas de reembolso ou formatar e-mails institucionais cria uma experiência de uso inaceitável. O usuário final precisa aguardar dezenas de segundos olhando para uma tela de carregamento enquanto o modelo executa cadeias invisíveis de reflexão para responder perguntas simples que um modelo leve pode atender com menor latência ou custo. Meça ambos com as mesmas entradas antes de decidir.
 
 ---
 
@@ -82,7 +90,13 @@ Terceiro, rejeite a tentação de usar tecnologias complexas como argumento de m
 
 ---
 
-## Execução prática do laboratório passo a passo
+<a id="execução-prática-do-laboratório-passo-a-passo"></a>
+
+## Show-Me-The-Code
+
+### Opção 1. Execute pelo guia do laboratório
+
+[Guia do laboratório](../README.md)
 
 O notebook compara `openai/gpt-oss-20b` com esforço baixo e `openai/gpt-oss-120b` com esforço alto via Groq. **Ambos são modelos de raciocínio**: o experimento varia tamanho e esforço ao mesmo tempo, portanto não isola uma diferença causal entre LLM e LRM. O modo explícito `LAB_PROVIDER=ollama` usa Qwen 0.5B/1.5B como baseline local para testar o fluxo sem chave; não substitui a avaliação dos modelos Groq.
 
@@ -107,6 +121,18 @@ LAB_PROVIDER=ollama jupyter notebook notebooks/comparacao_llm_lrm.ipynb
 
 O laboratório também pode ser executado diretamente em nuvem sem instalação local por meio do Google Colab acessando o notebook pelo repositório oficial da Pathbit Academy no GitHub.
 
+### Opção 2. Reproduza o caso em uma cópia do laboratório
+
+Abra o notebook em uma cópia do repositório para manter os artefatos da sua cópia de trabalho.
+
+Compare latência e qualidade nas mesmas entradas. [notebook](../notebooks/comparacao_llm_lrm.ipynb)
+
+### Como conferir o resultado
+
+Na célula “Confira a comparação”, as duas configurações recebem a mesma entrada. A saída deve conter texto e os tempos devem ser positivos. Use o gabarito do cenário para comparar a qualidade e mantenha a latência como uma medida separada.
+
+[Execute as células pelo começo rápido do laboratório](../README.md) · [Notebook](../notebooks/comparacao_llm_lrm.ipynb)
+
 ---
 
 ## Conclusão e continuidade na trilha de arquitetura de IA
@@ -130,3 +156,5 @@ No [Artigo 0002 (Embeddings e Vetorização)](https://github.com/pathbit/pathbit
 Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0001_llm_x_lrm.
 
 #InteligenciaArtificial #LLM #LRM #DeepSeekR1 #OpenAIo1 #Groq #EngenhariaDeSoftware #PathbitAcademy
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

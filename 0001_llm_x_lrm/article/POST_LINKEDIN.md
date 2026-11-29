@@ -1,14 +1,14 @@
-LLM ou LRM? Tratar as duas siglas como se fossem a mesma coisa é construir software no escuro.
+[English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
 
-A maioria das aplicações corporativas de inteligência artificial ainda assume que qualquer modelo de linguagem é capaz de resolver raciocínios lógicos encadeados. O resultado clássico dessa premissa são alucinações assertivas, quebras de regras de negócio e custos imprevisíveis.
+LLM ou LRM? Que ganho justifica gastar mais tempo de inferência na sua aplicação?
 
-No módulo 0001 da Pathbit Academy, desmontamos essa confusão conceitual e comparamos na prática o funcionamento de Large Language Models e Large Reasoning Models.
+Um assistente de suporte precisa classificar chamados com rapidez e acertar campos obrigatórios. Uma tarefa com várias restrições pede casos de teste em que a decisão final possa ser verificada. No módulo 0001 da Pathbit Academy, usamos esses critérios para comparar caminhos de geração.
 
-A diferença fundamental não é a quantidade de parâmetros memorizados, mas a física da computação no momento da inferência. 
+Modelos de raciocínio são modelos de linguagem que podem usar computação adicional antes da resposta. O ganho depende da tarefa e da configuração. Quando o provedor expõe texto intermediário, use-o como material de diagnóstico e confira a resposta final com uma referência.
 
-Um LLM estima o próximo token; custo depende de contexto, cache, arquitetura e hardware. Modelos de raciocínio também são LLMs: a distinção útil é orçamento de inferência, treinamento e qualidade medida, não uma oposição rígida entre duas arquiteturas.
+A versão local do laboratório usa Qwen via Ollama para reproduzir o fluxo do notebook. Para comparar com um modelo dedicado de raciocínio, a rota Groq requer um modelo compatível e disponível na sua conta. Compare qualidade da resposta, tempo e consumo de tokens nas mesmas entradas.
 
-Já um LRM explora a escalabilidade da computação durante a inferência. Antes de devolver o primeiro caractere, o modelo gera uma cadeia oculta de reflexão, formula hipóteses, detecta inconsistências em passos anteriores e se autocorrige. É o Sistema 2: deliberado, analítico e essencial para lógica formal, auditoria de dados e geração de código complexo.
+[Início rápido do laboratório 0001](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/README.md)
 
 No laboratório prático do módulo, colocamos ambos os modelos frente a frente em problemas reais de tomada de decisão utilizando a infraestrutura do Groq, medindo latências, tokens de pensamento e qualidade das conclusões.
 

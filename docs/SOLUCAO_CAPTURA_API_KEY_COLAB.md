@@ -47,7 +47,7 @@ except ImportError:
         try:
             groq_api_key = userdata.get(GROQ_API_KEY_NAME)
             os.environ[GROQ_API_KEY_NAME] = groq_api_key
-            print(f"✅ {GROQ_API_KEY_NAME}: {os.environ[GROQ_API_KEY_NAME][:6]}******")
+            print(f"✅ {GROQ_API_KEY_NAME} configurada")
             return True
         except Exception as e:
             print(f"❌ Erro ao configurar API Key: {e}")

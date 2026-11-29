@@ -29,7 +29,7 @@ Convert text to vectors, compare similarities, and see how representation affect
 
 ### Article Structure
 
-- [Full article (PT-BR)](article/ARTICLE.md)
+- [Full article](article/ARTICLE.en.md)
 - [`src/`](src/) - Lab source code.
 - [`notebooks/`](notebooks/) - Interactive notebook.
 
@@ -65,11 +65,11 @@ python3 -m venv .venv
 
 ### Useful links
 
-- [Article (PT-BR)](article/ARTICLE.md) · [Runnable notebook (Brazilian Portuguese)](notebooks/embeddings_vetorizacao.ipynb)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md) · [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
-- [Full article (PT-BR)](article/ARTICLE.md)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md)
-- [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
+- [Article](article/ARTICLE.en.md) · [Runnable notebook (Brazilian Portuguese)](notebooks/embeddings_vetorizacao.ipynb)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md) · [LinkedIn post](article/POST_LINKEDIN.en.md)
+- [Full article](article/ARTICLE.en.md)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md)
+- [LinkedIn post](article/POST_LINKEDIN.en.md)
 - [Repository](https://github.com/pathbit/pathbit-academy-ai)
 
 ---

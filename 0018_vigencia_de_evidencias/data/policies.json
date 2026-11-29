@@ -1,0 +1,5 @@
+[
+  {"source":"refund","revision":"refund-v1","valid_from":"2026-01-01","valid_until":"2026-07-01","text":"Requests can be filed within 14 days."},
+  {"source":"refund","revision":"refund-v2","valid_from":"2026-07-01","valid_until":null,"text":"Requests can be filed within 30 days."},
+  {"source":"printed-form","revision":"printed-form-v1","valid_from":"2026-01-01","valid_until":"2026-06-01","text":"Printed forms are available by request."}
+]

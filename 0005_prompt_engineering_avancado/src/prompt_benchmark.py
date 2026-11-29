@@ -16,11 +16,13 @@ import argparse
 import json
 import re
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
-from sentence_transformers import SentenceTransformer
-from transformers import AutoModelForCausalLM, AutoModelForSeq2SeqLM, AutoTokenizer
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 DEFAULT_GENERATION_MODELS = [
     "Qwen/Qwen2.5-0.5B-Instruct",
@@ -29,9 +31,9 @@ DEFAULT_GENERATION_MODELS = [
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 OUTPUT_FIELDS = ["resumo", "prioridade", "proxima_acao"]
 FIELD_PATTERNS = {
-    "resumo": r"^\s*resumo\s*:\s*(.+)$",
-    "prioridade": r"^\s*prioridade\s*:\s*(.+)$",
-    "proxima_acao": r"^\s*proxima[_\s]+a[cç][aã]o\s*:\s*(.+)$",
+    "resumo": r"^[ \t]*resumo[ \t]*:[ \t]*([^\r\n]+)",
+    "prioridade": r"^[ \t]*prioridade[ \t]*:[ \t]*([^\r\n]+)",
+    "proxima_acao": r"^[ \t]*proxima[_ \t]+a[cç][aã]o[ \t]*:[ \t]*([^\r\n]+)",
 }
 
 FEW_SHOT_EXAMPLE = """Exemplo 1
@@ -71,6 +73,8 @@ def build_generator(model_name: str):
     - seq2seq, como T5/FLAN
     - chat/causal, como Qwen instruct
     """
+    from transformers import AutoModelForCausalLM, AutoModelForSeq2SeqLM, AutoTokenizer
+
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     if "t5" in model_name.lower():
         model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
@@ -83,6 +87,8 @@ def build_generator(model_name: str):
 
 def build_embedder(model_name: str) -> SentenceTransformer:
     """Cria o modelo de embeddings usado na avaliação semântica."""
+    from sentence_transformers import SentenceTransformer
+
     return SentenceTransformer(model_name)
 
 
@@ -209,11 +215,7 @@ def extract_field(output: str, field_name: str) -> str:
 
 
 def structure_score(output: str) -> float:
-    found = sum(
-        1
-        for field in OUTPUT_FIELDS
-        if re.search(FIELD_PATTERNS[field], output, flags=re.MULTILINE | re.IGNORECASE)
-    )
+    found = sum(bool(extract_field(output, field)) for field in OUTPUT_FIELDS)
     return found / len(OUTPUT_FIELDS)
 
 

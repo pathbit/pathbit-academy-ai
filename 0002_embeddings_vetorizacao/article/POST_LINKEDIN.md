@@ -1,21 +1,18 @@
-Modelos de linguagem não entendem texto. Eles processam matrizes, tensores e geometria vetorial.
+[English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
 
-A chave que transforma palavras humanas em números computáveis é o embedding vetorial. Longe de ser apenas um recurso de busca melhorada, ele é a espinha dorsal de qualquer sistema moderno de busca semântica, desduplicação e recuperação para RAG.
+Um usuário pede o dinheiro de volta. A documentação fala em política de reembolso. A busca do seu produto conecta essas duas frases?
 
 No módulo 0002 da Pathbit Academy, desmontamos a matemática da vetorização de texto e mostramos como projetar sentenças em espaços multidimensionais.
 
-Analisamos o funcionamento sob o capô:
-- A decomposição da sequência em subtokens e a atenção contextual do Transformer.
-- A consolidação do vetor da sentença via pooling e a normalização L2.
-- A geometria da similaridade de cosseno, que avalia o ângulo entre vetores e não o tamanho do texto.
-- O perigo invisível de modelos de embeddings: usar um modelo orientado a inglês pode prejudicar rankings em português; valide consultas rotuladas antes de escolher.
+O laboratório cobre etapas que afetam o ranking.
 
-Também comparamos as principais opções abertas e proprietárias em uma matriz objetiva de latência, dimensões e custos de infraestrutura, além de demonstrar casos reais de triagem de suporte e classificação com classificadores lineares sobre vetores.
+- A divisão em subtokens e a consolidação do vetor por pooling.
+- A comparação por similaridade de cosseno.
+- O teste com paráfrases no idioma dos usuários e com códigos exatos de produto, para avaliar busca vetorial e léxica.
 
-O laboratório completo em Python, com cálculos práticos, notebook interativo e visualizações em alta resolução, está disponível no nosso repositório open-source.
+Os exemplos em Python permitem inspecionar similaridades e visualizações. Antes de definir um limiar para detectar duplicatas, use pares rotulados do seu próprio domínio e confira os falsos positivos.
 
-Repositório no GitHub: https://github.com/pathbit/pathbit-academy-ai
-Módulo: 0002_embeddings_vetorizacao
+[Início rápido do laboratório 0002](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/README.md)
 
 ![Processo de vetorização de texto](../assets/02.png)
 

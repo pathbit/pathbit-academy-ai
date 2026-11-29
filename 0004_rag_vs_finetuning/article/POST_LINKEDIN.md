@@ -1,18 +1,15 @@
-RAG ou Fine-Tuning? A resposta errada para essa pergunta pode queimar meses de engenharia e orçamentos elevados de GPU.
+[English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
 
-Muitas equipes tratam as duas abordagens como concorrentes. Na prática, elas resolvem dimensões completamente diferentes de aprendizado de máquina.
+A política de atendimento mudou ontem. O formato dos tickets precisa continuar consistente. Em qual parte da aplicação você mexeria primeiro?
 
-No módulo 0004 da Pathbit Academy, estabelecemos uma matriz técnica de decisão para orientar arquiteturas de inteligência artificial em produção.
+No módulo 0004 da Pathbit Academy, a matriz de decisão começa pelo tipo de mudança.
 
-Analisamos os fundamentos sob o capô:
-- O RAG atua na memória não paramétrica: mantém o modelo intacto e injeta dados atualizados via banco vetorial com total rastreabilidade de fontes.
-- O Fine-Tuning atua na memória paramétrica: ajusta matrizes neurais (via LoRA/QLoRA) para especializar estilo, tom, raciocínio e contratos sintáticos estritos.
-- O perigo clássico: tentar usar Fine-Tuning para memorizar fatos corporativos voláteis gera alucinações caras e exige retreinamentos contínuos a cada mudança de política.
-- A solução madura: arquiteturas híbridas onde modelos ajustados por LoRA processam contextos vivos recuperados por RAG.
+- Para atender com fatos atualizados, recupere a revisão certa e confira a origem do trecho.
+- Para adaptar um comportamento aprendido, avalie um ajuste com LoRA em exemplos representativos e teste tarefas que o modelo base já resolvia.
 
-Também decompomos curvas reais de custos computacionais (investimento inicial em GPUs versus custo operacional por token de contexto) e métricas de observabilidade.
+O notebook compara geração base e recuperação com Chroma. Também executa um treino de LoRA com um conjunto didático. Uma arquitetura híbrida pode combinar as duas abordagens quando a tarefa exige evidência recente e comportamento consistente. As curvas de custo ilustram hipóteses do exercício. Calcule os custos com sua carga e sua infraestrutura antes de decidir.
 
-O laboratório prático em Python, com notebooks interativos e simulações completas, já está disponível no nosso repositório open-source.
+[Início rápido do laboratório 0004](https://github.com/pathbit/pathbit-academy-ai/blob/master/0004_rag_vs_finetuning/README.md)
 
 Repositório no GitHub: https://github.com/pathbit/pathbit-academy-ai
 Módulo: 0004_rag_vs_finetuning

@@ -1,0 +1,6 @@
+{
+  "change-password": ["password-guide", "account-access", "terms"],
+  "invoice-copy": ["invoice-portal", "billing-help", "support"],
+  "switch-theme": ["theme-guide", "release-notes"],
+  "lost-keys": ["archiving-faq", "support", "recover-archive", "backup-policy"]
+}

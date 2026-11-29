@@ -29,7 +29,7 @@ Comprueba los IDs y las citas literales frente al contexto entregado y devuelve 
 
 ### Estructura del Artículo
 
-- [Artículo completo (PT-BR)](article/ARTICLE.md)
+- [Artículo completo](article/ARTICLE.es.md)
 - [`src/`](src/) - Código del laboratorio.
 - [`data/`](data/) - Datos de entrada del laboratorio.
 - [`notebooks/`](notebooks/) - Cuaderno interactivo.
@@ -96,14 +96,14 @@ En Windows, usa `.venv\Scripts\python.exe` en lugar de `.venv/bin/python`.
 
 ### Enlaces útiles
 
-- [Cuaderno (PT-BR)](notebooks/citacoes_verificaveis.ipynb)
-- [Artículo completo (PT-BR)](article/ARTICLE.md)
-- [Artículo para LinkedIn (PT-BR)](article/ARTICLE_LINKEDIN.md)
+- [Cuaderno](notebooks/citacoes_verificaveis.es.ipynb)
+- [Artículo completo](article/ARTICLE.es.md)
+- [Artículo para LinkedIn](article/ARTICLE_LINKEDIN.es.md)
 - [Publicación para LinkedIn (PT-BR)](article/POST_LINKEDIN.md)
-- [Artículo completo (PT-BR)](article/ARTICLE.md)
-- [Artículo para LinkedIn (PT-BR)](article/ARTICLE_LINKEDIN.md)
+- [Artículo completo](article/ARTICLE.es.md)
+- [Artículo para LinkedIn](article/ARTICLE_LINKEDIN.es.md)
 - [Publicación para LinkedIn (PT-BR)](article/POST_LINKEDIN.md)
-- [Cuaderno (PT-BR)](notebooks/citacoes_verificaveis.ipynb)
+- [Cuaderno](notebooks/citacoes_verificaveis.es.ipynb)
 - [Repositorio](https://github.com/pathbit/pathbit-academy-ai)
 
 ---

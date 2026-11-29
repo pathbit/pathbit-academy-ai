@@ -29,7 +29,7 @@ Compara cuatro estrategias de instrucciones en los mismos casos y dos modelos pa
 
 ### Estructura del Artículo
 
-- [Artículo completo (PT-BR)](article/ARTICLE.md)
+- [Artículo completo](article/ARTICLE.es.md)
 - [`src/`](src/) - Código del laboratorio.
 - [`data/`](data/) - Datos de entrada del laboratorio.
 - [`notebooks/`](notebooks/) - Cuaderno interactivo.
@@ -83,11 +83,11 @@ Para cada modelo ejecutado, comprueba que el CSV de resultados incluya `base`, `
 
 ### Enlaces útiles
 
-- [Artículo (PT-BR)](article/ARTICLE.md) · [Cuaderno ejecutable (portugués de Brasil)](notebooks/prompt_engineering_avancado.ipynb)
-- [Artículo para LinkedIn (PT-BR)](article/ARTICLE_LINKEDIN.md) · [Publicación para LinkedIn (PT-BR)](article/POST_LINKEDIN.md)
-- [Artículo completo (PT-BR)](article/ARTICLE.md)
-- [Artículo para LinkedIn (PT-BR)](article/ARTICLE_LINKEDIN.md)
-- [Publicación para LinkedIn (PT-BR)](article/POST_LINKEDIN.md)
+- [Artículo](article/ARTICLE.es.md) · [Cuaderno ejecutable (portugués de Brasil)](notebooks/prompt_engineering_avancado.ipynb)
+- [Artículo para LinkedIn](article/ARTICLE_LINKEDIN.es.md) · [Publicación para LinkedIn](article/POST_LINKEDIN.es.md)
+- [Artículo completo](article/ARTICLE.es.md)
+- [Artículo para LinkedIn](article/ARTICLE_LINKEDIN.es.md)
+- [Publicación para LinkedIn](article/POST_LINKEDIN.es.md)
 - [Repositorio](https://github.com/pathbit/pathbit-academy-ai)
 
 ---

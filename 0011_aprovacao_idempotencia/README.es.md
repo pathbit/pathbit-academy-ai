@@ -29,7 +29,7 @@ Propón un ticket de soporte, registra una decisión humana y repite la ejecuci�
 
 ### Estructura del Artículo
 
-- [Artículo completo (PT-BR)](article/ARTICLE.md)
+- [Artículo completo](article/ARTICLE.es.md)
 - [`src/`](src/) - Código del laboratorio.
 - [`notebooks/`](notebooks/) - Cuaderno interactivo.
 
@@ -80,11 +80,11 @@ jupyter lab notebooks/aprovacao_idempotencia.ipynb
 
 ### Enlaces útiles
 
-- [Artículo completo (PT-BR)](article/ARTICLE.md) · [Código fuente](src/main.py)
-- [Artículo para LinkedIn (PT-BR)](article/ARTICLE_LINKEDIN.md) · [Publicación para LinkedIn (PT-BR)](article/POST_LINKEDIN.md)
-- [Artículo completo (PT-BR)](article/ARTICLE.md)
-- [Artículo para LinkedIn (PT-BR)](article/ARTICLE_LINKEDIN.md)
-- [Publicación para LinkedIn (PT-BR)](article/POST_LINKEDIN.md)
+- [Artículo completo](article/ARTICLE.es.md) · [Código fuente](src/main.py)
+- [Artículo para LinkedIn](article/ARTICLE_LINKEDIN.es.md) · [Publicación para LinkedIn](article/POST_LINKEDIN.es.md)
+- [Artículo completo](article/ARTICLE.es.md)
+- [Artículo para LinkedIn](article/ARTICLE_LINKEDIN.es.md)
+- [Publicación para LinkedIn](article/POST_LINKEDIN.es.md)
 - [Cuaderno (PT-BR)](notebooks/aprovacao_idempotencia.ipynb)
 - [Repositorio](https://github.com/pathbit/pathbit-academy-ai)
 

@@ -1,5 +1,7 @@
 import json
+from contextlib import closing
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -9,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SEARCH = "0012_busca_hibrida"
 CONTEXT = "0013_orcamento_contexto"
 CITATIONS = "0014_citacoes_verificaveis"
+INGESTION = "0015_ingestao_incremental"
+RETRIEVAL_EVAL = "0016_regressao_recuperacao"
+ABSTENTION = "0017_abstencao_por_evidencia"
 
 
 def invoke(lab, *options):
@@ -92,3 +97,105 @@ class RagLabsTest(unittest.TestCase):
             rejected = self.read_report(CITATIONS, "--context-report", report_path)
             self.assertEqual(rejected["status"], "abstained")
             self.assertEqual(rejected["errors"][0]["reason"], "unknown_source")
+
+    def test_incremental_ingestion_replaces_and_deletes_chunks_without_rewriting_stable_text(self):
+        updated = str(ROOT / INGESTION / "data" / "updated.json")
+        with TemporaryDirectory() as directory:
+            database = str(Path(directory) / "index.sqlite3")
+            original = self.read_report(INGESTION, "--db", database)
+            changed = self.read_report(INGESTION, "--db", database, "--snapshot", updated)
+            repeated = self.read_report(INGESTION, "--db", database, "--snapshot", updated)
+
+            self.assertEqual(original["chunks_written"], 4)
+            self.assertEqual(changed["chunks_written"], 3)
+            self.assertEqual(changed["inserted"], ["receipts"])
+            self.assertEqual(changed["updated"], ["refund"])
+            self.assertEqual(changed["removed"], ["legacy-form"])
+            self.assertEqual(changed["unchanged"], ["opening-hours"])
+            self.assertEqual(repeated["chunks_written"], 0)
+            self.assertEqual(repeated["chunks_total"], 4)
+            with closing(sqlite3.connect(database)) as connection:
+                self.assertEqual(
+                    connection.execute("SELECT text FROM chunks WHERE document_id = 'refund' ORDER BY position")
+                    .fetchall(),
+                    [("Request refunds through the account portal.",), ("The deadline is 30 days.",)],
+                )
+                self.assertIsNone(connection.execute(
+                    "SELECT 1 FROM chunks WHERE document_id = 'legacy-form'"
+                ).fetchone())
+
+            stale = invoke(INGESTION, "--db", database)
+            self.assertEqual(stale.returncode, 2)
+            self.assertIn("older than applied revision 2", stale.stderr)
+
+    def test_incremental_ingestion_rolls_back_a_failed_write_and_refuses_partial_snapshots(self):
+        updated = str(ROOT / INGESTION / "data" / "updated.json")
+        with TemporaryDirectory() as directory:
+            database = str(Path(directory) / "index.sqlite3")
+            self.read_report(INGESTION, "--db", database)
+            partial = Path(directory) / "partial.json"
+            partial.write_text('{"complete": false, "revision": 2, "documents": []}', encoding="utf-8")
+            refused = invoke(INGESTION, "--db", database, "--snapshot", str(partial))
+            self.assertEqual(refused.returncode, 2)
+            self.assertIn("complete snapshot is required", refused.stderr)
+
+            with closing(sqlite3.connect(database)) as connection:
+                before = connection.execute("SELECT * FROM chunks ORDER BY document_id, position").fetchall()
+                connection.execute(
+                    "CREATE TRIGGER reject_new_deadline BEFORE INSERT ON chunks "
+                    "WHEN NEW.text = 'The deadline is 30 days.' "
+                    "BEGIN SELECT RAISE(ABORT, 'simulated write failure'); END"
+                )
+                failed = invoke(INGESTION, "--db", database, "--snapshot", updated)
+                self.assertEqual(failed.returncode, 2)
+                self.assertIn("simulated write failure", failed.stderr)
+                self.assertEqual(connection.execute("SELECT revision FROM snapshot").fetchone(), (1,))
+                self.assertEqual(connection.execute(
+                    "SELECT * FROM chunks ORDER BY document_id, position"
+                ).fetchall(), before)
+
+    def test_retrieval_gate_detects_a_critical_group_regression_when_overall_scores_improve(self):
+        report = self.read_report(RETRIEVAL_EVAL)
+        self.assertEqual(report["overall"]["candidate"], {"recall_at_k": 0.75, "mrr_at_k": 0.75})
+        self.assertEqual(report["overall"]["baseline"], {"recall_at_k": 0.5, "mrr_at_k": 0.5})
+        self.assertEqual(report["groups"]["urgent"]["candidate"], {"recall_at_k": 0.0, "mrr_at_k": 0.0})
+        self.assertEqual(report["regressions"], ["recall_at_k", "mrr_at_k"])
+        held = invoke(RETRIEVAL_EVAL, "--enforce")
+        self.assertEqual(held.returncode, 1)
+        self.assertEqual(json.loads(held.stdout)["decision"], "hold")
+        deeper = self.read_report(RETRIEVAL_EVAL, "--k", "4")
+        self.assertEqual(deeper["groups"]["urgent"]["candidate"], {"recall_at_k": 1.0, "mrr_at_k": 1 / 3})
+        self.assertEqual(deeper["regressions"], ["mrr_at_k"])
+        passed = self.read_report(RETRIEVAL_EVAL, "--required-group", "routine", "--enforce")
+        self.assertEqual(passed["decision"], "pass")
+
+    def test_retrieval_evaluator_distinguishes_a_missing_query_from_an_empty_ranking(self):
+        with TemporaryDirectory() as directory:
+            candidate = Path(directory) / "candidate.json"
+            run = json.loads((ROOT / RETRIEVAL_EVAL / "data" / "candidate.json").read_text(encoding="utf-8"))
+            del run["lost-keys"]
+            candidate.write_text(json.dumps(run), encoding="utf-8")
+            incomplete = invoke(RETRIEVAL_EVAL, "--candidate", str(candidate))
+            self.assertEqual(incomplete.returncode, 2)
+            self.assertIn("exactly the labeled query IDs", incomplete.stderr)
+
+            run["lost-keys"] = []
+            candidate.write_text(json.dumps(run), encoding="utf-8")
+            valid = self.read_report(RETRIEVAL_EVAL, "--candidate", str(candidate))
+            self.assertEqual(valid["decision"], "hold")
+
+    def test_abstention_threshold_exposes_coverage_and_false_admissions(self):
+        relaxed = self.read_report(ABSTENTION, "--min-score", "0.6")
+        self.assertEqual(relaxed["coverage"], 4 / 6)
+        self.assertEqual(relaxed["false_admission_rate"], 2 / 4)
+        standard = self.read_report(ABSTENTION)
+        self.assertEqual(standard["coverage"], 3 / 6)
+        self.assertEqual(standard["false_admission_rate"], 1 / 3)
+        decisions = {case["id"]: case for case in standard["cases"]}
+        self.assertEqual(decisions["duplicate-topic"]["missing_facets"], ["deadline"])
+        self.assertEqual(decisions["out-of-scope"]["reason"], "unsupported_intent")
+        self.assertEqual(decisions["outdated-policy"]["status"], "eligible_to_answer")
+        self.assertFalse(decisions["outdated-policy"]["answerable"])
+        strict = self.read_report(ABSTENTION, "--min-score", "0.95")
+        self.assertEqual(strict["coverage"], 0)
+        self.assertIsNone(strict["false_admission_rate"])

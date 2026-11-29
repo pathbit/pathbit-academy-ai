@@ -32,7 +32,7 @@ Execute esta célula **ANTES** de instalar outras dependências:
 
 ```python
 # 🔧 Correção para conflito de dependências do tqdm
-!pip install --upgrade tqdm>=4.67 --force-reinstall
+%pip install --upgrade "tqdm>=4.67"
 ```
 
 ## 📁 Arquivos Disponíveis
@@ -53,7 +53,7 @@ Execute esta célula **ANTES** de instalar outras dependências:
 2. **Execute esta célula primeiro:**
    ```python
    # 🔧 Correção para conflito de dependências
-   !pip install --upgrade tqdm>=4.67 --force-reinstall
+   %pip install --upgrade "tqdm>=4.67"
    ```
 3. **Depois execute:**
    ```python

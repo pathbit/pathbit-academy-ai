@@ -1,5 +1,7 @@
 # RAG ou Fine-Tuning? Como escolher a estratégia certa para sua arquitetura de IA
 
+[Português (Brasil)](ARTICLE.md) · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
+
 Uma das encruzilhadas arquiteturais mais frequentes em projetos de inteligência artificial surge no momento de adaptar um modelo de fundação às particularidades de um negócio: devemos construir um pipeline de RAG ou realizar o fine-tuning dos pesos do modelo? A escolha inadequada entre essas duas abordagens costuma drenar meses de esforço de engenharia, queimar orçamentos elevados de GPU e entregar soluções instáveis em produção.
 
 RAG e fine-tuning não são alternativas mutuamente exclusivas. RAG recupera evidências no momento da consulta; fine-tuning altera parâmetros ou adaptadores para melhorar tarefas, formato e comportamento. A distinção “conhecimento versus comportamento” é uma heurística útil, não uma separação matemática: um ajuste também pode ensinar fatos, e um prompt com contexto também pode orientar estilo.
@@ -7,6 +9,12 @@ RAG e fine-tuning não são alternativas mutuamente exclusivas. RAG recupera evi
 Este artigo estabelece uma matriz objetiva de decisão de engenharia. Analisamos a mecânica fundamental de cada abordagem, decompomos os trade-offs de infraestrutura e custos operacionais, avaliamos os riscos de esquecimento catastrófico e exploramos a sinergia de arquiteturas híbridas onde RAG e Fine-Tuning operam em conjunto.
 
 ---
+
+## Pré-requisitos obrigatórios
+
+[Python 3.13 ou 3.14](https://www.python.org/downloads/)
+
+[Instalação e configuração do laboratório](../README.md)
 
 ## O equívoco conceitual entre conhecimento e comportamento
 
@@ -61,12 +69,12 @@ A tabela abaixo sintetiza os principais trade-offs operacionais entre as duas es
 | Dimensão | Geração Aumentada por Recuperação (RAG) | Ajuste Fino de Pesos (Fine-Tuning) |
 | :--- | :--- | :--- |
 | Conhecimento Primário | Externo, dinâmico e recuperado em tempo real | Interno, fixado nos pesos neurais |
-| Atualização de Fatos | Imediata, via inserção no banco vetorial | Demorada, exige novo pipeline de treino |
-| Auditabilidade | Elevada, com citações diretas de fontes | Baixa, opera como caixa preta estatística |
+| Atualização de fatos | Depois que novas versões e exclusões se tornam visíveis no índice | Exige revisar dados e treinar ou substituir o adaptador |
+| Auditabilidade | Registre os trechos recuperados e verifique as citações | Registre versões de dados, treino e avaliação |
 | Modificação de Estilo | Limitada por instruções no prompt de sistema | Profunda, consistente e natural |
-| Risco de Alucinação | Baixo quando ancorado em contexto recuperado | Moderado a alto sobre dados factuais |
-| Requisitos de Hardware | Mínimos para treino, moderados na busca | Elevados, demanda GPUs para retreinamento |
-| Custo de Inferência | Maior devido ao volume de tokens de contexto | Menor por dispensar prompts longos |
+| Fatos inventados | Podem ocorrer mesmo com recuperação | Podem ocorrer mesmo após treino |
+| Recursos | Geração, ingestão e busca | Geração e recursos para treinar e avaliar a adaptação |
+| Custo de inferência | Depende de busca, contexto, modelo e volume | Depende de modelo, hospedagem e tamanho da entrada e saída |
 
 ![Comparação RAG vs Fine-Tuning](../assets/04.png)
 
@@ -82,7 +90,7 @@ A escolha entre uma abordagem ou outra deve ser norteada pela natureza dos requi
 
 > Figura 5. Casos de uso dominantes para arquiteturas de RAG, onde atualização constante e rastreabilidade são prioritárias.
 
-O RAG é a escolha mandatória para bases de documentação técnica viva, centrais de atendimento ao consumidor com políticas comerciais sazonais, sistemas de conformidade jurídica que exigem prova documental de cada alegação e plataformas de suporte a colaboradores com histórico dinâmico de chamados.
+O RAG pode apoiar bases de documentação técnica viva, centrais de atendimento ao consumidor com políticas comerciais sazonais, sistemas de conformidade jurídica que exigem prova documental de cada alegação e plataformas de suporte a colaboradores com histórico dinâmico de chamados.
 
 ![Casos de uso Fine-Tuning](../assets/06.png)
 
@@ -150,7 +158,13 @@ Em RAG, monitore Recall e Precision da recuperação, aderência a fontes e exat
 
 ---
 
-## Execução prática do laboratório passo a passo
+<a id="execução-prática-do-laboratório-passo-a-passo"></a>
+
+## Show-Me-The-Code
+
+### Opção 1. Execute pelo guia do laboratório
+
+[Guia do laboratório](../README.md)
 
 O laboratório executa recuperação com Chroma e **fine-tuning real com LoRA** em um GPT-2 em português. O conjunto de treino é pequeno e didático; a comparação envolve modelos diferentes e não mede superioridade geral de RAG ou fine-tuning. As tabelas financeiras são simulações com hipóteses explícitas, não custos medidos de produção.
 
@@ -173,6 +187,18 @@ LAB_PROVIDER=ollama jupyter notebook notebooks/rag_vs_finetuning.ipynb
 ```
 
 O notebook também pode ser executado gratuitamente em ambiente de nuvem pelo Google Colab através dos links indicados no arquivo de instruções da raiz do módulo.
+
+### Opção 2. Reproduza o caso em uma cópia do laboratório
+
+Abra o notebook em uma cópia do repositório para manter os artefatos da sua cópia de trabalho.
+
+Compare as mesmas entradas no modelo base e no RAG. Use casos separados para avaliar o adaptador. [notebook](../notebooks/rag_vs_finetuning.ipynb)
+
+### Como conferir o resultado
+
+Na célula “Confira o que muda em cada abordagem”, os documentos do RAG devem ter vindo do corpus, o LoRA deve treinar só parte dos parâmetros e os custos devem se igualar no ponto de equilíbrio das premissas. Use perguntas fora do treino para medir a qualidade das respostas.
+
+[Execute as células pelo começo rápido do laboratório](../README.md) · [Notebook](../notebooks/rag_vs_finetuning.ipynb)
 
 ---
 
@@ -197,3 +223,5 @@ No [Artigo 0005 (Prompt Engineering Avançado)](https://github.com/pathbit/pathb
 Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0004_rag_vs_finetuning.
 
 #InteligenciaArtificial #RAG #FineTuning #LoRA #QLoRA #VectorDatabase #Python #EngenhariaDeSoftware #PathbitAcademy
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

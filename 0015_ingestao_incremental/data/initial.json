@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "revision": 1,
+  "documents": [
+    {"id": "opening-hours", "text": "Support is available from Monday to Friday."},
+    {"id": "refund", "text": "Request refunds through the account portal.\n\nThe deadline is 14 days."},
+    {"id": "legacy-form", "text": "Use the paper form when the portal is unavailable."}
+  ]
+}

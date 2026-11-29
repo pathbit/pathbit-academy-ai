@@ -1,0 +1,64 @@
+{
+  "required_facets": {
+    "refund": ["procedure", "deadline"]
+  },
+  "cases": [
+    {
+      "id": "complete",
+      "question": "Where do I request a refund and what is the deadline?",
+      "intent": "refund",
+      "answerable": true,
+      "matches": [
+        {"id": "portal", "score": 0.95, "facets": ["procedure"], "text": "Request refunds through the account portal."},
+        {"id": "refund-window", "score": 0.9, "facets": ["deadline"], "text": "Submit the request within 30 days."}
+      ]
+    },
+    {
+      "id": "duplicate-topic",
+      "question": "How and by when can I request a refund?",
+      "intent": "refund",
+      "answerable": false,
+      "matches": [
+        {"id": "portal", "score": 0.94, "facets": ["procedure"], "text": "Request refunds through the account portal."},
+        {"id": "portal-faq", "score": 0.92, "facets": ["procedure"], "text": "Open the account portal to start a refund."}
+      ]
+    },
+    {
+      "id": "weak-overlap",
+      "question": "How do I request a refund and what is the return window?",
+      "intent": "refund",
+      "answerable": false,
+      "matches": [
+        {"id": "portal", "score": 0.92, "facets": ["procedure"], "text": "Request refunds through the account portal."},
+        {"id": "shipping-window", "score": 0.65, "facets": ["deadline"], "text": "Shipments are usually delivered within five days."}
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "question": "Which discount applies to next year?",
+      "intent": "promotion",
+      "answerable": false,
+      "matches": []
+    },
+    {
+      "id": "outdated-policy",
+      "question": "What is the current procedure and deadline for a refund?",
+      "intent": "refund",
+      "answerable": false,
+      "matches": [
+        {"id": "portal", "score": 0.93, "facets": ["procedure"], "text": "Request refunds through the account portal."},
+        {"id": "archived-window", "score": 0.91, "facets": ["deadline"], "text": "Archived policy from 2019: submit the request within 14 days."}
+      ]
+    },
+    {
+      "id": "borderline-valid",
+      "question": "When is a refund application due and where is the form?",
+      "intent": "refund",
+      "answerable": true,
+      "matches": [
+        {"id": "portal", "score": 0.82, "facets": ["procedure"], "text": "Request refunds through the account portal."},
+        {"id": "refund-window", "score": 0.84, "facets": ["deadline"], "text": "Submit the request within 30 days."}
+      ]
+    }
+  ]
+}

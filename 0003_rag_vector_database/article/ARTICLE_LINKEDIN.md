@@ -1,5 +1,7 @@
 # RAG e bancos de dados vetoriais para busca inteligente e redução de alucinações em sistemas de IA
 
+[English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+
 Quando um modelo de linguagem é colocado em contato com a operação real de uma empresa, o primeiro desafio que surge não é a fluência do texto gerado, mas a confiabilidade factual da informação. Modelos pré-treinados conhecem fatos públicos consolidados até a data de corte dos seus pesos, mas desconhecem completamente políticas internas atualizadas, lançamentos financeiros recentes ou catálogos dinâmicos de produtos.
 
 A tentativa ingênua de resolver esse problema inserindo toda a base de conhecimento da organização dentro da janela de contexto do prompt esbarra em três gargalos severos de engenharia: limites físicos de tokens, degradação da atenção em contextos excessivamente longos (o efeito conhecido como lost in the middle) e custos financeiros astronômicos por requisição.
@@ -7,6 +9,12 @@ A tentativa ingênua de resolver esse problema inserindo toda a base de conhecim
 A arquitetura de Geração Aumentada por Recuperação (RAG, ou Retrieval-Augmented Generation), combinada a bancos de dados vetoriais dedicados, estabeleceu o padrão da indústria para conectar LLMs a repositórios de dados corporativos em tempo real. Este artigo disseca a anatomia completa de um pipeline de RAG, desde a ingestão e segmentação de documentos até técnicas avançadas de busca híbrida, re-ranking e métricas formais de avaliação de fidelidade.
 
 ---
+
+## Pré-requisitos obrigatórios
+
+[Python 3.13 ou 3.14](https://www.python.org/downloads/)
+
+[Instalação e configuração do laboratório](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/README.md)
 
 ## Como a recuperação ajuda a reduzir alucinações
 
@@ -30,7 +38,7 @@ Busca vetorial em escala exige índices e uma estratégia de operação, mas nã
 
 > Figura 2. O ciclo completo de ingestão e recuperação semântica em bases de conhecimento vetoriais.
 
-Os bancos vetoriais armazenam as coordenadas densas geradas pelos modelos de embeddings e criam índices de busca aproximada de vizinhos mais próximos (Approximate Nearest Neighbors, ou ANN). Entre os algoritmos dominantes na indústria, destaca-se o HNSW (Hierarchical Navigable Small World), que constrói grafos hierárquicos multicamadas inspirados em skip lists. Durante a consulta, o motor desce pelas camadas do grafo saltando entre nós distantes até convergir com altíssima velocidade para a vizinhança semântica mais densa.
+Os bancos vetoriais armazenam as coordenadas densas geradas pelos modelos de embeddings e criam índices de busca aproximada de vizinhos mais próximos (Approximate Nearest Neighbors, ou ANN). Entre os algoritmos dominantes na indústria, destaca-se o HNSW (Hierarchical Navigable Small World), que constrói grafos hierárquicos multicamadas inspirados em skip lists. Durante a consulta, o motor navega pelas camadas do grafo para encontrar candidatos próximos. Meça recall, latência e memória com o corpus e os parâmetros de busca do produto.
 
 A tabela abaixo compara os principais bancos de dados vetoriais utilizados na engenharia moderna:
 
@@ -100,7 +108,7 @@ O terceiro componente é o modelo de embeddings, que converte cada trecho em um 
 
 ## Estratégias de segmentação de documentos (Chunking)
 
-A qualidade de um sistema RAG é definida primariamente na etapa de segmentação textual. Fragmentos longos demais diluem a atenção do modelo e misturam assuntos não relacionados, enquanto fragmentos curtos demais perdem o contexto necessário para que a resposta faça sentido.
+A segmentação influencia quais trechos podem ser recuperados. Qualidade também depende da fonte, dos filtros, da busca e da forma como o gerador usa a evidência. Fragmentos longos demais diluem a atenção do modelo e misturam assuntos não relacionados, enquanto fragmentos curtos demais perdem o contexto necessário para que a resposta faça sentido.
 
 ![Estratégias de Chunking](../assets/10.png)
 
@@ -108,7 +116,7 @@ A qualidade de um sistema RAG é definida primariamente na etapa de segmentaçã
 
 A abordagem de tamanho fixo divide o texto a cada determinado número de caracteres ou tokens. Embora seja trivial de implementar, ela frequentemente quebra sentenças ao meio, comprometendo a semântica do vetor.
 
-A segmentação recursiva (Recursive Character Splitting) resolve essa limitação respeitando a hierarquia natural do texto. O algoritmo tenta dividir primeiro por parágrafos duplos, depois por quebras de linha simples, pontuações de final de frase e, em último caso, por espaços em branco, preservando blocos lógicos intactos.
+A segmentação recursiva (Recursive Character Splitting) tenta preservar a hierarquia natural do texto. O algoritmo tenta dividir primeiro por parágrafos duplos, depois por quebras de linha simples, pontuações de final de frase e, em último caso, por espaços em branco, preservando blocos lógicos intactos.
 
 A segmentação semântica monitora a variação do vetor de embedding entre sentenças adjacentes. Quando a distância angular entre duas frases ultrapassa um limiar estatístico, o algoritmo infere uma mudança de assunto e realiza a quebra automaticamente.
 
@@ -140,7 +148,7 @@ Operar RAG em produção sem métricas objetivas é pilotar um sistema no escuro
 
 > Figura 12. As três dimensões de mensuração da qualidade em pipelines de RAG.
 
-Nas métricas de recuperação, o Recall mede se todos os documentos essenciais foram capturados entre os candidatos, enquanto a Precisão avalia se os trechos recuperados são estritamente pertinentes ao tema.
+No corte avaliado, recall mede a fração dos documentos relevantes recuperados. Precisão mede a fração dos resultados recuperados considerados relevantes.
 
 Nas métricas de geração, avalia-se a coerência linguística e a concisão do texto gerado por meio de pontuações semânticas.
 
@@ -174,7 +182,7 @@ Para acompanhar a divisão dos chunks, a indexação de artigos de suporte e as 
 jupyter notebook notebooks/rag_vector_database.ipynb
 ```
 
-O laboratório também pode ser executado em nuvem sem custos utilizando o Google Colab através dos links documentados no arquivo principal de instruções do repositório.
+Se preferir executar o notebook no Google Colab, confira as instruções do README e os limites atuais da plataforma.
 
 ---
 
@@ -186,12 +194,30 @@ No [Artigo 0004 (RAG vs Fine-Tuning)](https://github.com/pathbit/pathbit-academy
 
 ---
 
+## Show-Me-The-Code
+
+### Opção 1. Execute pelo guia do laboratório
+
+[Guia do laboratório](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/README.md)
+
+### Opção 2. Reproduza o caso em uma cópia do laboratório
+
+Abra o notebook em uma cópia do repositório para manter os artefatos da sua cópia de trabalho.
+
+Compare os trechos recuperados para perguntas com e sem evidência. [notebook](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/notebooks/rag_vector_database.ipynb)
+
+### Como conferir o resultado
+
+Na célula “Confira a divisão e a recuperação”, dividir `ABCDEFGHIJ` com tamanho 5 e sobreposição 2 produz `ABCDE`, `DEFGH` e `GHIJ`. Uma sobreposição igual ao tamanho precisa ser recusada. A consulta também confirma a origem e a ordem dos dois trechos recuperados.
+
+Confira o procedimento e o resultado esperado no [artigo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0003_rag_vector_database/article/ARTICLE.md#como-conferir-o-resultado).
+
 ## Referências
 
 - [Lewis, Patrick et al.: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)](https://arxiv.org/abs/2005.11401)
 - [Malkov, Yu A. e Yashunin, D. A.: Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs](https://arxiv.org/abs/1603.09320)
 - [Es, Shahul et al.: Ragas (Automated Evaluation of Retrieval Augmented Generation)](https://arxiv.org/abs/2309.15217)
-- [Cormack, Gordon et al.: Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods](https://dl.acm.org/doi/10.1145/1571941.1572114)
+- [Cormack, Gordon et al.: Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
 - [Documentação oficial do banco vetorial ChromaDB](https://docs.trychroma.com/)
 
 ---
@@ -199,3 +225,5 @@ No [Artigo 0004 (RAG vs Fine-Tuning)](https://github.com/pathbit/pathbit-academy
 Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0003_rag_vector_database.
 
 #InteligenciaArtificial #RAG #VectorDatabase #ChromaDB #Embeddings #Python #EngenhariaDeSoftware #PathbitAcademy
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

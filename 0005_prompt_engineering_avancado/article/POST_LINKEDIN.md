@@ -1,20 +1,16 @@
-Engenharia de prompt não é ajuste de redação. É especificação de software e contrato de dados.
+[English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
 
-A maioria dos projetos de IA tenta resolver inconsistências migrando para modelos gigantes e caros, quando o problema real está na ausência de contratos formais de instrução.
+O resumo do ticket ficou melhor. A prioridade ainda saiu errada. O que a média escondeu?
 
-No módulo 0005 da Pathbit Academy, desmontamos essa prática empírica construindo um benchmark rigoroso em Python que cruza arquiteturas de modelos e estratégias de prompt.
+No módulo 0005 da Pathbit Academy, comparamos quatro estratégias de prompt em Qwen2.5 e FLAN-T5.
 
-Analisamos os resultados medidos sob o capô:
-- O abismo entre respostas que soam bem aos olhos humanos e saídas estruturadas consumíveis por microsserviços.
-- Como impor contratos determinísticos de saída em linhas delimitadas ou JSON estrito.
-- A comparação entre estratégias Base, Estruturada, Few-Shot e Checklist.
-- O ganho real medido: no Qwen 2.5 0.5B, a abordagem Few-Shot aumentou a precisão em mais de 80% sobre a base sem gastar um único centavo a mais de infraestrutura.
-- A esteira de avaliação multidimensional combinando validação sintática, acerto categórico e similaridade semântica por embeddings.
+- Medimos separadamente estrutura, palavras-chave, acerto de prioridade e similaridade semântica.
+- Validamos se a saída segue o formato antes de usá-la em outro sistema.
+- No recorte de dois casos por estratégia, o Qwen com exemplos obteve escore composto de 0,741. O prompt base ficou em 0,408. A prioridade saiu correta em um dos dois casos.
 
-O laboratório prático em Python, com execução 100% local em CPU e notebooks interativos, já está disponível no nosso repositório open-source.
+Confira as linhas do CSV antes de escolher uma estratégia pela média.
 
-Repositório no GitHub: https://github.com/pathbit/pathbit-academy-ai
-Módulo: 0005_prompt_engineering_avancado
+O laboratório em Python executa a avaliação localmente após baixar os modelos. Use os resultados como ponto de partida para uma avaliação com seus próprios casos.
 
 ![Resultados medidos na comparação de prompts](../assets/05.png)
 

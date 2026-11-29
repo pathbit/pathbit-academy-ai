@@ -1,4 +1,8 @@
-# Engenharia de prompt avançada: como medir estratégia, modelo e ganho real antes de escalar custos
+<a id="engenharia-de-prompt-avançada-como-medir-estratégia-modelo-e-ganho-real-antes-de-escalar-custos"></a>
+
+# Engenharia de prompt avançada - como medir estratégia, modelo e ganho real antes de escalar custos
+
+[Português (Brasil)](ARTICLE.md) · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
 
 A engenharia de prompt é frequentemente reduzida a um exercício cosmético de redação. No dia a dia de muitas equipes, o processo consiste em alterar adjetivos no texto de instrução, executar meia dúzia de testes manuais na interface web do provedor e concluir empiricamente que o sistema melhorou. Essa abordagem informal cria uma ilusão perigosa de progresso, pois falha em isolar duas variáveis fundamentais de software: o ganho real derivado do desenho da instrução e a capacidade intrínseca do modelo de fundação.
 
@@ -7,6 +11,12 @@ Quando um sistema entra em produção corporativa atendendo milhares de requisi�
 Este artigo estabelece uma metodologia empírica para avaliar estratégias de instrução. Construímos um laboratório que cruza diferentes padrões de prompt com múltiplos modelos de linguagem, medindo de forma independente a conformidade estrutural, a assertividade de palavras-chave, a precisão categórica e a fidelidade semântica.
 
 ---
+
+## Pré-requisitos obrigatórios
+
+[Python 3.13 ou 3.14](https://www.python.org/downloads/)
+
+[Instalação e configuração do laboratório](../README.md)
 
 ## O abismo entre resposta plausível e interface de produção
 
@@ -66,7 +76,7 @@ def structured_prompt(texto: str) -> list[dict[str, str]]:
     ]
 ```
 
-Essa construção altera radicalmente a dinâmica da inferência. O modelo é constrangido a alocar seus primeiros tokens na emissão da chave `resumo:`, forçando uma sintetização imediata, seguida pelo campo categórico `prioridade:`, que admite apenas três opções válidas, e encerrando com a recomendação operacional em `proxima_acao:`.
+O prompt pede que o modelo emita as chaves `resumo:`, `prioridade:` e `proxima_acao:`, com três valores válidos para prioridade. A instrução ainda pode ser descumprida. O parser mede a conformidade, e o consumidor deve tratar entradas inválidas antes de acionar uma operação. O [artigo 0009](../../0009_saida_estruturada/article/ARTICLE.md) mostra como aplicar restrições também durante a geração.
 
 A técnica few-shot potencializa essa dinâmica ao incluir um ou mais pares completos de entrada e resposta ideal no contexto do prompt. Isso orienta a distribuição probabilística do modelo por analogia, demonstrando visualmente o padrão de brevidade e pontuação esperado.
 
@@ -82,7 +92,7 @@ Medir a qualidade de um prompt exige ir além da simples observação humana de 
 
 > Figura 4. Esteira de avaliação automatizada julgando simultaneamente conformidade sintática e qualidade semântica.
 
-O primeiro critério é o escore de estrutura, que valida se o texto devolvido respeita o número exato de linhas e a presença das tags contratuais. O segundo é o escore de palavras-chave, que checa a inclusão de termos operacionais obrigatórios. O terceiro avalia a precisão na categorização de prioridade contra o gabarito esperado do chamado. Por fim, o escore semântico utiliza um modelo de embeddings para calcular a similaridade de cosseno entre o resumo gerado e a síntese de referência elaborada por especialistas.
+O primeiro critério é o escore de estrutura, que mede a fração de campos nomeados preenchidos. O número de linhas pertence à instrução do prompt. O segundo é o escore de palavras-chave, que checa a inclusão de termos operacionais obrigatórios. O terceiro avalia a precisão na categorização de prioridade contra o gabarito esperado do chamado. Por fim, o escore semântico utiliza um modelo de embeddings para calcular a similaridade de cosseno entre o resumo gerado e a síntese de referência elaborada por especialistas.
 
 ```python
 def evaluate_output(output: str, row: pd.Series, embedder: SentenceTransformer) -> dict[str, float]:
@@ -116,7 +126,7 @@ Os dados colhidos na bateria de testes revelam como a capacidade do modelo inter
 
 Em `data/benchmark_resumo.csv`, Qwen com `few_shot` alcança score composto **0,741**, contra **0,408** no `base`: ganho de **0,333 pontos** ou **81,7% relativo**. Não é 81,7% a mais de acurácia: o score combina métricas diferentes. O acerto de prioridade foi 50% e a estrutura média 0,667, portanto a maior nota ainda deixa falhas operacionais. O recorte contém dois casos por estratégia; não sustenta uma conclusão universal nem prova custo de inferência inalterado.
 
-No FLAN, `checklist` obteve **0,460**, contra **0,266** no `base` — ganho de 0,193 pontos, ou 72,6% relativo. Porém, estrutura e prioridade tiveram score zero. A semântica e as keywords elevaram a média sem tornar a saída pronta para automação. O experimento sugere testar estratégia por modelo, não atribuir o resultado apenas à idade da arquitetura.
+No FLAN, `checklist` obteve **0,460**, contra **0,266** no `base` - ganho de 0,193 pontos, ou 72,6% relativo. Porém, estrutura e prioridade tiveram score zero. A semântica e as keywords elevaram a média sem tornar a saída pronta para automação. O experimento sugere testar estratégia por modelo, não atribuir o resultado apenas à idade da arquitetura.
 
 Esse achado desmistifica a ideia de que existe uma fórmula mágica universal de prompt. A técnica ideal depende diretamente da arquitetura e do tamanho do modelo utilizado.
 
@@ -126,7 +136,13 @@ Esse achado desmistifica a ideia de que existe uma fórmula mágica universal de
 
 ---
 
-## Execução prática do laboratório passo a passo
+<a id="execução-prática-do-laboratório-passo-a-passo"></a>
+
+## Show-Me-The-Code
+
+### Opção 1. Execute pelo guia do laboratório
+
+[Guia do laboratório](../README.md)
 
 O repositório fornece todos os arquivos para reproduzir o benchmark localmente em CPU pura com modelos open source do Hugging Face.
 
@@ -151,6 +167,24 @@ jupyter notebook notebooks/prompt_engineering_avancado.ipynb
 
 O ambiente executa todos os modelos e cálculos de embeddings localmente, sem custos de API e sem necessidade de conexão ativa com a internet após o download inicial dos pesos.
 
+### Opção 2. Reproduza o caso em uma cópia do laboratório
+
+Abra o notebook em uma cópia do repositório para manter os artefatos da sua cópia de trabalho.
+
+Abra os resultados por chamado e confira onde a média esconde erros de prioridade. [notebook](../notebooks/prompt_engineering_avancado.ipynb)
+
+### Como conferir o resultado
+
+Uma resposta com `resumo:` vazio seguido de `prioridade: alta` tem dois dos três campos preenchidos. O escore de estrutura deve ser 2/3 e a prioridade ainda pode estar correta. O teste mostra por que medir cada dimensão separadamente.
+
+[Código do teste](../../tests/test_review_regressions.py) · [Dependências da suíte](../../tests/requirements.txt)
+
+Na raiz do repositório, execute.
+
+```bash
+python3 -m unittest discover -s tests -p test_review_regressions.py -k test_prompt_structure
+```
+
 ---
 
 ## Próximos passos na jornada de IA da Pathbit Academy
@@ -174,3 +208,5 @@ No [Artigo 0006 (LLM Evals e Regressão)](https://github.com/pathbit/pathbit-aca
 Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0005_prompt_engineering_avancado.
 
 #InteligenciaArtificial #PromptEngineering #LLM #Qwen #NLP #Python #EngenhariaDeSoftware #PathbitAcademy
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

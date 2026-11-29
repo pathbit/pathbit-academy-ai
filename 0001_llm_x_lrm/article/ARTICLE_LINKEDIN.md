@@ -1,5 +1,7 @@
 # LLM ou LRM? Como escolher entre velocidade de linguagem e raciocínio profundo em produção
 
+[English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+
 Grande parte das discussões sobre Inteligência Artificial aplicada à engenharia de software ainda trata qualquer modelo gerativo sob o mesmo rótulo genérico de modelo de linguagem. Equipes inteiras desenham fluxos agênticos, bots de suporte ou motores de automação assumindo que um modelo treinado para prever a próxima palavra é capaz de raciocinar com rigor lógico diante de problemas encadeados. Essa simplificação cobra um preço alto em produção, manifestando-se em alucinações confiantes, quebra de contratos de dados e custos imprevisíveis de infraestrutura.
 
 Os chamados Large Reasoning Models (LRMs), como as famílias OpenAI o1, DeepSeek-R1 e QwQ, continuam sendo modelos de linguagem. O nome destaca treinamento e estratégias de inferência orientados a problemas de múltiplas etapas, não uma arquitetura oposta à dos LLMs. A decisão prática é quanto orçamento de computação dedicar ao problema antes de entregar a resposta.
@@ -8,11 +10,17 @@ Compreender esse trade-off é uma decisão de arquitetura: avaliar qualidade, la
 
 ---
 
+## Pré-requisitos obrigatórios
+
+[Python 3.13 ou 3.14](https://www.python.org/downloads/)
+
+[Instalação e configuração do laboratório](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/README.md)
+
 ## O erro conceitual e a física da geração autorregressiva
 
 Para entender onde a fronteira se estabelece, é preciso olhar para a mecânica de inferência de um Large Language Model padrão.
 
-Um LLM autorregressivo estima a distribuição do próximo **token** — uma unidade que pode representar uma palavra, parte dela ou pontuação — a partir dos tokens anteriores. A seleção pode usar amostragem ou uma estratégia gulosa; não é sempre a palavra mais provável. O custo de cada passo depende da arquitetura, do comprimento do contexto, do cache KV e do hardware. Portanto, não é constante nem idêntico para qualquer posição da sequência.
+Um LLM autorregressivo estima a distribuição do próximo **token** - uma unidade que pode representar uma palavra, parte dela ou pontuação - a partir dos tokens anteriores. A seleção pode usar amostragem ou uma estratégia gulosa; não é sempre a palavra mais provável. O custo de cada passo depende da arquitetura, do comprimento do contexto, do cache KV e do hardware. Portanto, não é constante nem idêntico para qualquer posição da sequência.
 
 A analogia com o Sistema 1 da psicologia ajuda a explicar respostas rápidas, mas não descreve literalmente o funcionamento de uma rede neural. LLMs podem resumir, traduzir e encadear raciocínios; o desempenho depende do treinamento, do prompt e da tarefa. Fluência não é prova de correção.
 
@@ -28,7 +36,7 @@ Modelos de raciocínio podem produzir tokens intermediários antes da resposta f
 
 Treinamento supervisionado e aprendizado por reforço com resultados verificáveis podem melhorar raciocínio. As receitas variam por modelo, e prompts de decomposição também podem ajudar. Não há garantia de autocorreção: recompensas, dados e testes determinam o que foi aprendido.
 
-Na prática da engenharia de software, o LRM atua como o Sistema 2: deliberado, analítico, capaz de autocorreção e focado em consistência de longo prazo.
+“Sistema 2” é uma analogia para modelos que podem empregar mais computação antes da resposta. Aumentar esse orçamento pode ajudar em algumas tarefas, e o resultado ainda precisa de verificação externa.
 
 ---
 
@@ -38,7 +46,7 @@ Confundir essas duas classes de modelos no desenho de uma solução corporativa 
 
 Quando um desenvolvedor utiliza um LLM convencional para auditar cláusulas contratuais interdependentes, reconciliar lançamentos contábeis ou projetar migrações de esquemas de banco de dados, o sistema frequentemente falha de forma silenciosa. O texto devolvido possui gramática irretocável e tom assertivo, mas as premissas matemáticas e lógicas subjacentes contêm erros factuais que passam despercebidos até gerarem incidentes operacionais.
 
-O inverso é igualmente danoso para o produto. Implementar um LRM com raciocínio profundo para alimentar um assistente de triagem de atendimento ao cliente, buscar políticas de reembolso ou formatar e-mails institucionais cria uma experiência de uso inaceitável. O usuário final precisa aguardar dezenas de segundos olhando para uma tela de carregamento enquanto o modelo executa cadeias invisíveis de reflexão para responder perguntas simples que um modelo leve resolveria em duzentos milissegundos por uma fração ínfima do custo.
+Usar mais computação em toda requisição também pode aumentar a latência e o custo de tarefas simples, como triagem de atendimento, busca de uma política e formatação de e-mails. Meça qualidade, latência e uso de tokens com as mesmas entradas antes de decidir.
 
 ---
 
@@ -46,11 +54,11 @@ O inverso é igualmente danoso para o produto. Implementar um LRM com raciocíni
 
 Para consolidar as diferenças de engenharia, podemos analisar os modelos sob cinco dimensões práticas de operação:
 
-O objetivo primário de um LLM é a geração e transformação fluida de linguagem natural em alta velocidade. Seu treinamento foca no aprendizado de padrões estatísticos sobre vastos corpora textuais via aprendizado supervisionado e alinhamento por preferências. O ponto forte reside na baixa latência, alta vazão e flexibilidade conversacional. Por outro lado, sua limitação estrutural é a fragilidade em problemas com dependências encadeadas e restrições lógicas rigorosas.
+Em geração conversacional e transformação de texto, uma configuração com menor orçamento de inferência pode atender bem a metas de latência e vazão. A adequação depende do modelo e da carga de trabalho. Inclua exemplos com restrições encadeadas quando o fluxo exigir esse comportamento.
 
-Já o objetivo primário de um LRM é a resolução estruturada de problemas complexos com prova de raciocínio. Seu treinamento combina grandes bases textuais com aprendizado por reforço em regras formais e modelos de recompensa supervisionados por processo, que auditam cada elo da cadeia de pensamento. O ponto forte é a robustez dedutiva, a capacidade de planejar cenários e a verificação cruzada antes da resposta final. A desvantagem operacional é a latência elevada no primeiro token e o custo multiplicado de tokens de pensamento.
+Um modelo de raciocínio pode empregar computação extra para resolver uma tarefa em várias etapas. Técnicas de treino e contabilização de tokens variam por modelo e provedor. Compare acertos verificáveis, falhas e latência observada para entender se esse orçamento ajuda.
 
-Um exemplo prático ajuda a ilustrar essa divisão em um ambiente de negócios. Em uma esteira de investimentos, um LLM tradicional é ideal para redigir o resumo executivo de um relatório setorial de cinquenta páginas, identificando tendências de mercado e organizando parágrafos temáticos com excelente estilo de redação. No entanto, se o desafio for simular o impacto de uma alteração tributária complexa cruzando balanços patrimoniais, fluxo de caixa e múltiplos cenários de taxas de juros, o LLM falhará nos cálculos intermediários, enquanto o LRM estruturará cada equação passo a passo para chegar à recomendação consistente.
+Para redigir um resumo executivo, compare fidelidade ao documento e facilidade de revisão. Em uma simulação com várias dependências, prepare cenários de referência e valide os resultados com uma ferramenta de cálculo. Use os erros observados para decidir se a tarefa se beneficia de mais computação.
 
 ---
 
@@ -58,15 +66,15 @@ Um exemplo prático ajuda a ilustrar essa divisão em um ambiente de negócios. 
 
 Imagine a construção de uma plataforma financeira para análise de crédito e atendimento bancário.
 
-Se o cliente envia uma dúvida rápida perguntando qual é o rendimento atual do CDI ou solicitando o horário de funcionamento das agências, a requisição deve ser atendida por um LLM. O modelo processa o contexto fornecido pelo RAG, formula a resposta em menos de meio segundo e devolve uma experiência conversacional fluida.
+Se o cliente precisa saber o horário de uma agência, a aplicação pode recuperar a informação vigente e testar um modelo compacto. Meça a resposta completa desde a consulta ao corpus, pois a busca também afeta o tempo percebido.
 
-Por outro lado, quando o cliente solicita uma reestruturação de sua carteira de investimentos considerando perfil conservador, metas de liquidez em três horizontes temporais diferentes, tributação regressiva e projeções de inflação, o fluxo precisa ser roteado para um LRM. O modelo investirá vários segundos executando reflexões internas, avaliando trade-offs entre ativos e verificando restrições orçamentárias antes de emitir o plano de investimento auditável.
+Em uma simulação financeira com várias restrições, teste uma configuração de raciocínio contra cenários com resultados conhecidos. Registre entradas, regras e cálculos validados para que uma pessoa possa revisar o resultado.
 
 ![Arquitetura e Decisão Técnica: LLM vs LRM](../assets/05_arquitetura_llm_vs_lrm.png)
 
 > Figura 1. Arquitetura de decisão técnica mostrando o roteamento inteligente entre modelos de linguagem rápidos e motores de raciocínio profundo.
 
-Essa separação arquitetural demonstra que a solução escalável não é escolher uma tecnologia em detrimento da outra, mas construir um pipeline híbrido onde a triagem rápida de intenção direciona a carga de trabalho para o motor adequado.
+Se os testes mostrarem ganhos em tarefas diferentes, a triagem de intenção pode direcionar cada requisição para a configuração adequada.
 
 ---
 
@@ -117,6 +125,24 @@ No [Artigo 0002 (Embeddings e Vetorização)](https://github.com/pathbit/pathbit
 
 ---
 
+## Show-Me-The-Code
+
+### Opção 1. Execute pelo guia do laboratório
+
+[Guia do laboratório](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/README.md)
+
+### Opção 2. Reproduza o caso em uma cópia do laboratório
+
+Abra o notebook em uma cópia do repositório para manter os artefatos da sua cópia de trabalho.
+
+Compare latência e qualidade nas mesmas entradas. [notebook](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/notebooks/comparacao_llm_lrm.ipynb)
+
+### Como conferir o resultado
+
+Na célula “Confira a comparação”, as duas configurações recebem a mesma entrada. A saída deve conter texto e os tempos devem ser positivos. Use o gabarito do cenário para comparar a qualidade e mantenha a latência como uma medida separada.
+
+Confira o procedimento e o resultado esperado no [artigo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0001_llm_x_lrm/article/ARTICLE.md#como-conferir-o-resultado).
+
 ## Referências
 
 - [Anthropic: pesquisas sobre modelos de raciocínio e cadeias de pensamento](https://www.anthropic.com/research/reasoning-models-dont-say-think)
@@ -130,3 +156,5 @@ No [Artigo 0002 (Embeddings e Vetorização)](https://github.com/pathbit/pathbit
 Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0001_llm_x_lrm.
 
 #InteligenciaArtificial #LLM #LRM #DeepSeekR1 #OpenAIo1 #Groq #EngenhariaDeSoftware #PathbitAcademy
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

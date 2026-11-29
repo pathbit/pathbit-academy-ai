@@ -29,7 +29,7 @@ Check source IDs and exact quotes against the supplied context and abstain when 
 
 ### Article Structure
 
-- [Full article (PT-BR)](article/ARTICLE.md)
+- [Full article](article/ARTICLE.en.md)
 - [`src/`](src/) - Lab source code.
 - [`data/`](data/) - Input data for the lab.
 - [`notebooks/`](notebooks/) - Interactive notebook.
@@ -100,14 +100,14 @@ The CLI uses Python 3.10+ and its standard library. The lab runs offline without
 
 ### Useful links
 
-- [Notebook (PT-BR)](notebooks/citacoes_verificaveis.ipynb)
-- [Full article (PT-BR)](article/ARTICLE.md)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md)
+- [Notebook](notebooks/citacoes_verificaveis.en.ipynb)
+- [Full article](article/ARTICLE.en.md)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md)
 - [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
-- [Full article (PT-BR)](article/ARTICLE.md)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md)
+- [Full article](article/ARTICLE.en.md)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md)
 - [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
-- [Notebook (PT-BR)](notebooks/citacoes_verificaveis.ipynb)
+- [Notebook](notebooks/citacoes_verificaveis.en.ipynb)
 - [Repository](https://github.com/pathbit/pathbit-academy-ai)
 
 [python]: https://www.python.org/downloads/

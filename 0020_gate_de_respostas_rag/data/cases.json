@@ -1,0 +1,5 @@
+[
+  {"id":"active-policy","decision":"answer","allowed_sources":["refund-v2"],"required_sources":["refund-v2"]},
+  {"id":"no-visible-policy","decision":"abstain","allowed_sources":[],"required_sources":[]},
+  {"id":"support-procedure","decision":"answer","allowed_sources":["portal-guide","faq"],"required_sources":["portal-guide"]}
+]

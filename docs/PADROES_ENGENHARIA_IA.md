@@ -81,33 +81,44 @@ Para manter a consistência e evitar colisões entre projetos na máquina do des
 
 ---
 
-## 🚫 Proibição Absoluta de Coautoria com IA em Commits e Repositórios
+## Autoria humana em commits e pull requests
 
-Nos projetos da Pathbit, todo commit deve refletir exclusivamente a autoria humana do desenvolvedor responsável. É terminantemente proibida a inclusão de assinaturas sintéticas de coautoria de inteligência artificial (como `Co-Authored-By: Claude...`, `Co-Authored-By: Antigravity...`, `Co-Authored-By: Gemini...`, `Claude-Session:...` ou referências de agentes).
+Use a identidade Git do responsável humano. Agentes de código jamais assinam commits por GPG, SSH ou trailer. Remova da mensagem qualquer atribuição a um agente, como `Co-Authored-By` ou `Claude-Session`. Se a assinatura criptográfica for obrigatória, o mantenedor humano assina.
 
-### 1. Desativação Nativa no Claude Code
+### Configuração no Claude Code
 
-O Claude Code insere por padrão o trailer `Co-Authored-By` nos commits quando executado. Para desativar esse comportamento permanentemente, definimos `"includeCoAuthoredBy": false` em todos os níveis de configuração:
-- Global do usuário: `~/.claude/settings.json` e `~/.claude/settings.local.json`.
-- Sandboxes e exemplos: `examples/.claude/settings.json.example` e `examples/.claude/settings.local.json.example`.
+Mescle estes campos em `~/.claude/settings.json` para sua conta ou em `.claude/settings.json` para o projeto.
 
 ```json
 {
-  "includeCoAuthoredBy": false
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
 }
 ```
 
-### 2. Desativação Nativa no Google Antigravity e VSCode
+O Claude Code mantém `includeCoAuthoredBy` por compatibilidade. A configuração atual usa `attribution` para definir o texto em commits, o crédito em pull requests e o link de sessão separadamente. [Referência de configuração do Claude Code](https://code.claude.com/docs/en/settings-reference#attribution)
 
-Na IDE do Google Antigravity e na CLI `agy`, as seguintes diretivas garantem que ferramentas integradas de git e assistentes não incluam coautoria de IA nos commits:
-- `User/settings.json`: `"claudeCode.includeCoAuthoredBy": false`, `"git.includeCoAuthoredBy": false` e `"git.authorCommit": true`.
-- `antigravity-cli/settings.json`: `"includeCoAuthoredBy": false`.
-- `config/config.json`: `"includeCoAuthoredBy": false` em `userSettings`.
+### Hook e auditoria
 
-### 3. Sanitização Global Ativa via Git Hook (commit-msg)
+O repositório versiona o hook em `.githooks/commit-msg`. Cada clone precisa ativá-lo. O hook limpa as linhas que reconhece e a auditoria verifica as mensagens já registradas.
 
-Como camada de proteção definitiva e independente de qualquer editor ou CLI, instalamos um hook de commit global em `~/.git-hooks/commit-msg` e ativamos via `git config --global core.hooksPath ~/.git-hooks`.
-Esse hook intercepta todas as mensagens de commit antes de serem gravadas e remove automaticamente qualquer linha com padrões proibidos de coautoria sintética, preservando o assunto e o corpo legítimos do commit.
+```bash
+git config core.hooksPath .githooks
+make valida-consistencia
+```
+
+Para inspecionar autor, committer e mensagem completa dos últimos cinco commits:
+
+```bash
+git log -5 --format='%h%nAutor %an <%ae>%nCommitter %cn <%ce>%n%B'
+```
+
+### Atribuição já publicada
+
+Se o commit ainda está local, o mantenedor corrige a mensagem e repete a verificação. Se o commit já foi publicado, envie o SHA ao mantenedor. Uma reescrita coordenada usa um backup externo verificável, preserva a árvore Git e considera o impacto para clones, pull requests e releases existentes.
 
 ---
 

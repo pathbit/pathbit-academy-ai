@@ -29,7 +29,7 @@ Serve chat models and embeddings over local HTTP. Measure response timing, gener
 
 ### Article Structure
 
-- [Full article (PT-BR)](article/ARTICLE.md)
+- [Full article](article/ARTICLE.en.md)
 - [`src/`](src/) - Lab source code.
 - [`data/`](data/) - Input data for the lab.
 - [`notebooks/`](notebooks/) - Interactive notebook.
@@ -105,11 +105,11 @@ The report and chart summarize the per-call results. The model inventory records
 
 ### Useful links
 
-- [Full article (PT-BR)](article/ARTICLE.md) · [Source](src/ollama_lab.py)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md) · [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
-- [Full article (PT-BR)](article/ARTICLE.md)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md)
-- [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
+- [Full article](article/ARTICLE.en.md) · [Source](src/ollama_lab.py)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md) · [LinkedIn post](article/POST_LINKEDIN.en.md)
+- [Full article](article/ARTICLE.en.md)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md)
+- [LinkedIn post](article/POST_LINKEDIN.en.md)
 - [Notebook (PT-BR)](notebooks/llms_locais_ollama.ipynb)
 - [Repository](https://github.com/pathbit/pathbit-academy-ai)
 

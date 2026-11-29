@@ -29,7 +29,7 @@ Compare complete model-and-prompt candidates, inspect regressions on critical ca
 
 ### Article Structure
 
-- [Full article (PT-BR)](article/ARTICLE.md)
+- [Full article](article/ARTICLE.en.md)
 - [`src/`](src/) - Lab source code.
 - [`data/`](data/) - Input data for the lab.
 - [`notebooks/`](notebooks/) - Interactive notebook.
@@ -93,11 +93,11 @@ Inspect individual answers and scores, ranking by candidate and category, critic
 
 ### Useful links
 
-- [Full article (PT-BR)](article/ARTICLE.md) · [Source](src/eval_runner.py)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md) · [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
-- [Full article (PT-BR)](article/ARTICLE.md)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md)
-- [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
+- [Full article](article/ARTICLE.en.md) · [Source](src/eval_runner.py)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md) · [LinkedIn post](article/POST_LINKEDIN.en.md)
+- [Full article](article/ARTICLE.en.md)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md)
+- [LinkedIn post](article/POST_LINKEDIN.en.md)
 - [Notebook (PT-BR)](notebooks/llm_evals_regressao.ipynb)
 - [Repository](https://github.com/pathbit/pathbit-academy-ai)
 

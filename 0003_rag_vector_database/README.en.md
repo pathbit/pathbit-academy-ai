@@ -29,7 +29,7 @@ Index documents in Chroma, retrieve relevant passages, and use the context to ge
 
 ### Article Structure
 
-- [Full article (PT-BR)](article/ARTICLE.md)
+- [Full article](article/ARTICLE.en.md)
 - [`src/`](src/) - Lab source code.
 - [`notebooks/`](notebooks/) - Interactive notebook.
 
@@ -65,11 +65,11 @@ LAB_PROVIDER=ollama .venv/bin/python src/main.py
 
 ### Useful links
 
-- [Article (PT-BR)](article/ARTICLE.md) · [Runnable notebook (Brazilian Portuguese)](notebooks/rag_vector_database.ipynb)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md) · [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
-- [Full article (PT-BR)](article/ARTICLE.md)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md)
-- [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
+- [Article](article/ARTICLE.en.md) · [Runnable notebook (Brazilian Portuguese)](notebooks/rag_vector_database.ipynb)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md) · [LinkedIn post](article/POST_LINKEDIN.en.md)
+- [Full article](article/ARTICLE.en.md)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md)
+- [LinkedIn post](article/POST_LINKEDIN.en.md)
 - [Repository](https://github.com/pathbit/pathbit-academy-ai)
 
 ---

@@ -29,7 +29,7 @@ Descubre un catálogo local de herramientas, valida el plan y sus argumentos y m
 
 ### Estructura del Artículo
 
-- [Artículo completo (PT-BR)](article/ARTICLE.md)
+- [Artículo completo](article/ARTICLE.es.md)
 - [`src/`](src/) - Código del laboratorio.
 - [`data/`](data/) - Datos de entrada del laboratorio.
 - [`notebooks/`](notebooks/) - Cuaderno interactivo.
@@ -102,11 +102,11 @@ Compara el catálogo, las mediciones del protocolo, las decisiones detalladas y 
 
 ### Enlaces útiles
 
-- [Artículo completo (PT-BR)](article/ARTICLE.md) · [Código fuente](src/mcp_lab.py)
-- [Artículo para LinkedIn (PT-BR)](article/ARTICLE_LINKEDIN.md) · [Publicación para LinkedIn (PT-BR)](article/POST_LINKEDIN.md)
-- [Artículo completo (PT-BR)](article/ARTICLE.md)
-- [Artículo para LinkedIn (PT-BR)](article/ARTICLE_LINKEDIN.md)
-- [Publicación para LinkedIn (PT-BR)](article/POST_LINKEDIN.md)
+- [Artículo completo](article/ARTICLE.es.md) · [Código fuente](src/mcp_lab.py)
+- [Artículo para LinkedIn](article/ARTICLE_LINKEDIN.es.md) · [Publicación para LinkedIn](article/POST_LINKEDIN.es.md)
+- [Artículo completo](article/ARTICLE.es.md)
+- [Artículo para LinkedIn](article/ARTICLE_LINKEDIN.es.md)
+- [Publicación para LinkedIn](article/POST_LINKEDIN.es.md)
 - [Cuaderno (PT-BR)](notebooks/mcp_local.ipynb)
 - [Repositorio](https://github.com/pathbit/pathbit-academy-ai)
 

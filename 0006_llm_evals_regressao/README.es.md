@@ -29,7 +29,7 @@ Compara candidatos completos de modelo y prompt, inspecciona regresiones en caso
 
 ### Estructura del Artículo
 
-- [Artículo completo (PT-BR)](article/ARTICLE.md)
+- [Artículo completo](article/ARTICLE.es.md)
 - [`src/`](src/) - Código del laboratorio.
 - [`data/`](data/) - Datos de entrada del laboratorio.
 - [`notebooks/`](notebooks/) - Cuaderno interactivo.
@@ -93,11 +93,11 @@ Revisa respuestas y puntuaciones individuales, el ranking por candidato y catego
 
 ### Enlaces útiles
 
-- [Artículo completo (PT-BR)](article/ARTICLE.md) · [Código fuente](src/eval_runner.py)
-- [Artículo para LinkedIn (PT-BR)](article/ARTICLE_LINKEDIN.md) · [Publicación para LinkedIn (PT-BR)](article/POST_LINKEDIN.md)
-- [Artículo completo (PT-BR)](article/ARTICLE.md)
-- [Artículo para LinkedIn (PT-BR)](article/ARTICLE_LINKEDIN.md)
-- [Publicación para LinkedIn (PT-BR)](article/POST_LINKEDIN.md)
+- [Artículo completo](article/ARTICLE.es.md) · [Código fuente](src/eval_runner.py)
+- [Artículo para LinkedIn](article/ARTICLE_LINKEDIN.es.md) · [Publicación para LinkedIn](article/POST_LINKEDIN.es.md)
+- [Artículo completo](article/ARTICLE.es.md)
+- [Artículo para LinkedIn](article/ARTICLE_LINKEDIN.es.md)
+- [Publicación para LinkedIn](article/POST_LINKEDIN.es.md)
 - [Cuaderno (PT-BR)](notebooks/llm_evals_regressao.ipynb)
 - [Repositorio](https://github.com/pathbit/pathbit-academy-ai)
 

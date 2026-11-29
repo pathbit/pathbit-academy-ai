@@ -1,5 +1,7 @@
 # Como embeddings e vetorização estruturam a representação matemática do texto em sistemas de IA
 
+[English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+
 Considere uma busca por “automóvel” em documentos que usam “carro”. Uma comparação literal pode deixar o documento de fora; um embedding permite comparar representações numéricas aprendidas dos dois textos. Computadores já processam texto como bytes e símbolos: embeddings acrescentam uma representação útil para medir relações semânticas.
 
 A tecnologia que torna possível a transição entre o vocabulário humano e o cálculo numérico é o embedding vetorial. Longe de ser apenas uma palavra da moda ou um detalhe secundário de bibliotecas de machine learning, a vetorização semântica constitui a espinha dorsal de qualquer arquitetura moderna de busca inteligente, classificação de documentos, desduplicação de registros e recuperação contextual em pipelines de RAG.
@@ -7,6 +9,12 @@ A tecnologia que torna possível a transição entre o vocabulário humano e o c
 Compreender a matemática, a geometria e os limites práticos dos embeddings permite que equipes de engenharia tomem decisões conscientes de modelagem. Este artigo desvenda o funcionamento interno dessa camada, analisa como frases são projetadas em espaços multidimensionais, avalia métricas de distância geométrica e demonstra como construir sistemas estáveis de busca semântica em português sem depender de serviços proprietários ou orçamentos proibitivos.
 
 ---
+
+## Pré-requisitos obrigatórios
+
+[Python 3.13 ou 3.14](https://www.python.org/downloads/)
+
+[Instalação e configuração do laboratório](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/README.md)
 
 ## Da correspondência léxica ao espaço vetorial contínuo
 
@@ -118,13 +126,13 @@ Em arquiteturas de RAG, o embedding atua como o filtro cirúrgico que vasculha m
 
 ## Critérios objetivos para escolha de modelos em produção
 
-A tabela abaixo compila as principais opções de mercado, seus custos computacionais e suas indicações de uso:
+A tabela reúne exemplos de modelos, com a dimensão original e os limites de entrada indicados por seus autores. Verifique os limites no runtime que você adotar. Modelos locais têm custo de operação.
 
 | Modelo | Dimensões | Contexto | Idiomas | Hospedagem | Custo | Indicação Principal |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `paraphrase-multilingual-MiniLM-L12-v2` | 384 | 128 tokens | Multilíngue | Local (CPU) | Gratuito | Microsserviços ultrarrápidos e tarefas de baixa latência |
-| `multilingual-e5-base` | 768 | 512 tokens | Multilíngue | Local (CPU/GPU) | Gratuito | Equilíbrio perfeito entre precisão e custo em servidores próprios |
-| `nomic-embed-text-v1.5` | 768 | Até 8.192 no modelo; confira o runtime | Inglês | Local (Ollama) | Gratuito | Documentos extensos e RAG corporativo 100% offline |
+| `multilingual-e5-base` | 768 | 512 tokens | Multilíngue | Local (CPU/GPU) | Gratuito | Busca multilíngue avaliada em consultas do domínio |
+| `nomic-embed-text-v1.5` | 768 | Até 8.192 no modelo; confira o runtime | Inglês | Local (Ollama) | Gratuito | Documentos extensos e RAG local com pesos já baixados |
 | `text-embedding-3-small` | 1.536 | 8.191 tokens | Multilíngue | Cloud API | Pago | Protótipos rápidos sem gestão de servidores locais |
 | `text-embedding-3-large` | 3.072 | 8.191 tokens | Multilíngue | Cloud API | Pago | Casos de altíssima exigência em nuvem gerenciada |
 
@@ -166,16 +174,36 @@ No [Artigo 0003 (RAG e Vector Database)](https://github.com/pathbit/pathbit-acad
 
 ---
 
+## Show-Me-The-Code
+
+### Opção 1. Execute pelo guia do laboratório
+
+[Guia do laboratório](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/README.md)
+
+### Opção 2. Reproduza o caso em uma cópia do laboratório
+
+Abra o notebook em uma cópia do repositório para manter os artefatos da sua cópia de trabalho.
+
+Observe a mudança de posição entre uma paráfrase e um termo exato. [notebook](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/notebooks/embeddings_vetorizacao.ipynb)
+
+### Como conferir o resultado
+
+Na célula “Confira a representação e a busca”, uma frase comparada consigo mesma deve ter similaridade próxima de 1. A consulta devolve três documentos em ordem decrescente de pontuação. Leia os trechos para conferir se respondem à pergunta.
+
+Confira o procedimento e o resultado esperado no [artigo completo](https://github.com/pathbit/pathbit-academy-ai/blob/master/0002_embeddings_vetorizacao/article/ARTICLE.md#como-conferir-o-resultado).
+
 ## Referências
 
 - [Reimers, Nils e Gurevych, Iryna: Sentence-BERT (Sentence Embeddings using Siamese BERT-Networks)](https://arxiv.org/abs/1908.10084)
 - [Wang, Liang et al.: Text Embeddings by Weakly-Supervised Pre-Training (E5)](https://arxiv.org/abs/2212.03533)
 - [Nussbaum, Zach et al.: Nomic Embed (Training a Reproducible Long Context Text Embedder)](https://arxiv.org/abs/2402.01613)
 - [Documentação oficial da biblioteca Sentence Transformers](https://sbert.net/)
-- [Manning, Christopher et al.: Introduction to Information Retrieval (Cambridge University Press)](https://nlp.stanford.edu/IR-book/)
+- [Manning, Christopher et al.: Introduction to Information Retrieval (Cambridge University Press)](https://doi.org/10.1017/CBO9780511809071)
 
 ---
 
 Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-academy-ai no módulo 0002_embeddings_vetorizacao.
 
 #InteligenciaArtificial #Embeddings #BuscaSemantica #Vetorizacao #Python #SentenceBERT #EngenhariaDeSoftware #PathbitAcademy
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

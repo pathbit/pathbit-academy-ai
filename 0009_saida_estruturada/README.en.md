@@ -29,7 +29,7 @@ Compare free text, JSON mode, and schema-constrained output. Measure parsing, sc
 
 ### Article Structure
 
-- [Full article (PT-BR)](article/ARTICLE.md)
+- [Full article](article/ARTICLE.en.md)
 - [`src/`](src/) - Lab source code.
 - [`data/`](data/) - Input data for the lab.
 - [`notebooks/`](notebooks/) - Interactive notebook.
@@ -105,11 +105,11 @@ The reports also capture latency and token counts by mode and model.
 
 ### Useful links
 
-- [Full article (PT-BR)](article/ARTICLE.md) · [Source](src/structured_lab.py)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md) · [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
-- [Full article (PT-BR)](article/ARTICLE.md)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md)
-- [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
+- [Full article](article/ARTICLE.en.md) · [Source](src/structured_lab.py)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md) · [LinkedIn post](article/POST_LINKEDIN.en.md)
+- [Full article](article/ARTICLE.en.md)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md)
+- [LinkedIn post](article/POST_LINKEDIN.en.md)
 - [Notebook (PT-BR)](notebooks/saida_estruturada.ipynb)
 - [Repository](https://github.com/pathbit/pathbit-academy-ai)
 

@@ -2,6 +2,7 @@
 import asyncio
 import importlib.util
 import io
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -27,6 +28,36 @@ def load(module, path):
 
 
 class ReviewRegressions(unittest.TestCase):
+    def test_prompt_structure_counts_fields_without_borrowing_the_next_line(self):
+        runner = load("prompt_review", "0005_prompt_engineering_avancado/src/prompt_benchmark.py")
+        complete = "resumo: Checkout com erro\nprioridade: alta\nproxima_acao: Abrir chamado"
+        missing = complete.replace("Checkout com erro", "")
+        self.assertEqual(runner.structure_score(complete), 1)
+        self.assertEqual(runner.extract_field(missing, "resumo"), "")
+        self.assertAlmostEqual(runner.structure_score(missing), 2 / 3)
+        self.assertEqual(runner.priority_score(missing, "alta"), 1)
+        self.assertEqual(runner.priority_score(missing, "baixa"), 0)
+
+    def test_ollama_stream_distinguishes_first_token_total_time_and_generation_rate(self):
+        runner = load("ollama_review", "0008_llms_locais_ollama/src/ollama_lab.py")
+        chunks = [
+            {"message": {"content": ""}},
+            {"message": {"content": "O"}},
+            {"message": {"content": "K"}, "done": True, "eval_count": 2,
+             "eval_duration": 200_000_000, "prompt_eval_count": 7},
+        ]
+        stream = io.BytesIO(b"".join(json.dumps(chunk).encode() + b"\n" for chunk in chunks))
+        with patch.object(runner.urllib.request, "urlopen", return_value=stream) as request:
+            with patch.object(runner.time, "perf_counter", side_effect=[1, 1.1, 1.4]):
+                result = runner.chat_with_metrics("http://127.0.0.1", "fixture", "Reply with OK")
+        self.assertTrue(json.loads(request.call_args.args[0].data)["stream"])
+        self.assertEqual(result["resposta"], "OK")
+        self.assertEqual(result["ttft_ms"], 100)
+        self.assertEqual(result["total_ms"], 400)
+        self.assertEqual(result["tokens_gerados"], 2)
+        self.assertEqual(result["tokens_por_segundo"], 10)
+        self.assertEqual(result["tokens_prompt"], 7)
+
     def test_gate_ignores_regression_of_rejected_candidate(self):
         runner = load("eval_review", "0006_llm_evals_regressao/src/eval_runner.py")
         summary = pd.DataFrame([{"candidate": "vencedor", "score_ponderado": 1.0},
@@ -46,6 +77,16 @@ class ReviewRegressions(unittest.TestCase):
             row = runner.run_task_case("http://localhost", "model", task, "schema")
         self.assertIs(row["recuperado"], False)
         self.assertEqual(row["tentativa"], 1)
+
+    def test_structured_output_can_match_the_schema_and_still_get_the_deadline_wrong(self):
+        runner = load("structured_review", "0009_saida_estruturada/src/structured_lab.py")
+        task = next(task for task in runner.TASKS if task["id"] == "extracao")
+        reply = {"resposta": '{"produto":"televisor","prazo_dias":30}', "total_ms": 1, "tokens": 7}
+        with patch.object(runner, "gerar", return_value=reply) as generate:
+            result = runner.run_task_case("http://127.0.0.1", "fixture", task, "schema")
+        self.assertTrue(result["schema_ok"])
+        self.assertFalse(result["semantico_ok"])
+        generate.assert_called_once()
 
     def test_notebook_import_does_not_force_agg(self):
         import matplotlib

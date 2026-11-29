@@ -29,7 +29,7 @@ Trace how input filtering, a business rule, a model planner, and an embedding-ba
 
 ### Article Structure
 
-- [Full article (PT-BR)](article/ARTICLE.md)
+- [Full article](article/ARTICLE.en.md)
 - [`src/`](src/) - Lab source code.
 - [`data/`](data/) - Input data for the lab.
 - [`notebooks/`](notebooks/) - Interactive notebook.
@@ -92,11 +92,11 @@ Inspect the decision source, model plan, tool calls, and retrieval matches. Inpu
 
 ### Useful links
 
-- [Full article (PT-BR)](article/ARTICLE.md) · [Source](src/agent_runner.py)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md) · [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
-- [Full article (PT-BR)](article/ARTICLE.md)
-- [LinkedIn article (PT-BR)](article/ARTICLE_LINKEDIN.md)
-- [LinkedIn post (PT-BR)](article/POST_LINKEDIN.md)
+- [Full article](article/ARTICLE.en.md) · [Source](src/agent_runner.py)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md) · [LinkedIn post](article/POST_LINKEDIN.en.md)
+- [Full article](article/ARTICLE.en.md)
+- [LinkedIn article](article/ARTICLE_LINKEDIN.en.md)
+- [LinkedIn post](article/POST_LINKEDIN.en.md)
 - [Notebook (PT-BR)](notebooks/agentes_tool_calling.ipynb)
 - [Repository](https://github.com/pathbit/pathbit-academy-ai)
 

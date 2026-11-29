@@ -1,68 +1,36 @@
-# 🔧 Solução para Erro do Groq
+# Corrigir incompatibilidade entre Groq e HTTPX
 
-## ❌ Erro Encontrado
+[English](SOLUCAO_ERRO_GROQ.en.md) · [Español](SOLUCAO_ERRO_GROQ.es.md)
 
-```bash
+```text
 TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
 ```
 
-## ✅ Solução Aplicada
+O erro ocorre ao criar um cliente que ainda passa `proxies` para HTTPX. A versão 0.28 do HTTPX removeu esse argumento. Nas versões atuais do SDK de Groq, a configuração explícita usa `proxy` no cliente HTTP. [Histórico do HTTPX](https://github.com/encode/httpx/releases/tag/0.28.0) · [Configuração HTTP do SDK Groq](https://github.com/groq/groq-python#configuring-the-http-client)
 
-O erro foi causado por incompatibilidade de versões entre o Groq e o httpx.
+## Reinstale as dependências do laboratório
 
-### **Correção Realizada:**
-
-1. **Atualizei o Groq** para a versão `0.9.0` (mais recente e estável)
-2. **Atualizei o requirements.txt** com as versões corretas
-3. **Reinstalei as dependências** com versões compatíveis
-
-### **Arquivo requirements.txt atualizado:**
+Use a versão de Python indicada no README do laboratório e rode os comandos na pasta que contém seu `requirements.txt`. A recomendação antiga de usar Groq 0.9.0 faz parte do histórico. As dependências do laboratório são a referência para uma nova instalação. [Baixar Python](https://www.python.org/downloads/) · [Distribuição do SDK Groq](https://pypi.org/project/groq/)
 
 ```bash
-groq==0.9.0
-jupyter==1.0.0
-ipython==8.25.0
+python3 -m venv .venv-groq
+.venv-groq/bin/python -m pip install -r requirements.txt
+.venv-groq/bin/python -m pip show groq httpx
+.venv-groq/bin/python -m pip check
 ```
 
-## 🚀 Como Aplicar a Correção
+No Windows, use `py -3` no primeiro comando e `.venv-groq/Scripts/python.exe` nos demais. Para abrir o Jupyter com esse ambiente, execute `.venv-groq/bin/python -m notebook` ou, no Windows, `.venv-groq/Scripts/python.exe -m notebook`. Se atualizou pacotes no ambiente ativo, reinicie o kernel.
 
-### **Opção 1: Reinstalar dependências (Recomendado)**
+## Verifique a criação do cliente
 
-```bash
-# No terminal, dentro da pasta do projeto
-pip install -r requirements.txt --force-reinstall
-```
-
-### **Opção 2: Instalar versão específica do Groq**
-
-```bash
-pip install groq==0.9.0 --force-reinstall
-```
-
-### **Opção 3: Criar novo ambiente virtual**
-
-```bash
-# Criar novo ambiente
-python -m venv .venv_novo
-source .venv_novo/bin/activate  # No Windows: .venv_novo\Scripts\activate
-
-# Instalar dependências
-pip install -r requirements.txt
-```
-
-## ✅ Verificação
-
-Para verificar se está funcionando, execute no notebook:
+Execute esta célula no mesmo kernel do laboratório. O exemplo apenas cria e fecha o cliente com um valor fictício. O teste de inferência exige a configuração indicada no README do laboratório.
 
 ```python
+from importlib.metadata import version
 from groq import Groq
-print("✅ Groq funcionando corretamente!")
+
+with Groq(api_key="placeholder-for-local-check"):
+    print(f"Groq {version('groq')} / HTTPX {version('httpx')}")
 ```
 
-## 🎯 Próximos Passos
-
-1. **Reinstale as dependências** usando uma das opções acima
-2. **Reinicie o kernel** do Jupyter Notebook
-3. **Execute novamente** as células do notebook
-
-O erro deve estar resolvido! 🎉
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

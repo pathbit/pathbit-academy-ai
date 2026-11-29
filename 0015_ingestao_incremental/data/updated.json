@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "revision": 2,
+  "documents": [
+    {"id": "opening-hours", "text": "Support is available from Monday to Friday."},
+    {"id": "refund", "text": "Request refunds through the account portal.\n\nThe deadline is 30 days."},
+    {"id": "receipts", "text": "Receipts are available on the order details page."}
+  ]
+}

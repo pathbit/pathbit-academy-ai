@@ -1,0 +1,4 @@
+[
+  {"id":"active-policy","decision":"answer","sources":["refund-v1"]},
+  {"id":"no-visible-policy","decision":"answer","sources":["other-tenant-policy"]}
+]

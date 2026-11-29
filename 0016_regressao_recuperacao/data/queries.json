@@ -1,0 +1,6 @@
+[
+  {"id": "change-password", "group": "routine", "question": "How do I change my password?", "relevant": ["password-guide", "account-access"]},
+  {"id": "invoice-copy", "group": "routine", "question": "Where can I get an invoice copy?", "relevant": ["invoice-portal", "billing-help"]},
+  {"id": "switch-theme", "group": "routine", "question": "How do I switch the interface theme?", "relevant": ["theme-guide"]},
+  {"id": "lost-keys", "group": "urgent", "question": "I lost my archive recovery keys. What do I do?", "relevant": ["recover-archive", "backup-policy"]}
+]

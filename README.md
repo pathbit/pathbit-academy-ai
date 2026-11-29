@@ -1,6 +1,21 @@
 # 🚀 Pathbit Academy AI
 
+[Português (Brasil)](README.md) · [English](README.en.md) · [Español](README.es.md)
+
 Conteúdos sobre inteligência artificial publicados pela **Pathbit**.
+
+## Início rápido
+
+Baixe e extraia o repositório ou clone-o com Git. Execute o comando na raiz do repositório. No Windows, use `py -3` no lugar de `python3`. [Baixar o repositório](https://github.com/pathbit/pathbit-academy-ai/archive/refs/heads/master.zip) · [Baixar Git](https://git-scm.com/downloads/)
+
+Instale [Python 3.10 ou posterior](https://www.python.org/downloads/) para este exercício.
+
+```bash
+python3 --version
+python3 0016_regressao_recuperacao/src/main.py --k 2
+```
+
+A decisão esperada no JSON é `"hold"`. O recall geral sobe de `0.5` para `0.75`, mas o grupo `urgent` cai de `1.0` para `0.0`. [Laboratório 0016](0016_regressao_recuperacao/README.md)
 
 ---
 
@@ -12,7 +27,7 @@ Conteúdos sobre inteligência artificial publicados pela **Pathbit**.
 
 Explora as diferenças entre **LLM (Large Language Models)** e **LRM (Large Reasoning Models)**, cobrindo conceitos, casos de uso, vantagens e limitações. Inclui exemplos práticos, código em Python e comparações de desempenho.
 
-[📖 Ler Artigo](./0001_llm_x_lrm/article/ARTICLE.md) | [🔧 Executar Localmente](./0001_llm_x_lrm/README.md)
+[📖 Ler Artigo](./0001_llm_x_lrm/article/ARTICLE.md) | [🔧 Executar Localmente](./0001_llm_x_lrm/README.md) | [English](./0001_llm_x_lrm/README.en.md) | [Español](./0001_llm_x_lrm/README.es.md)
 
 ---
 
@@ -22,7 +37,7 @@ Explora as diferenças entre **LLM (Large Language Models)** e **LRM (Large Reas
 
 Explora **Embeddings e Vetorização**, fundamentais para que a IA entenda e processe texto de forma eficiente. Cobrimos conceitos teóricos, implementações práticas, diferentes tipos de embeddings e casos de uso reais. Inclui exemplos práticos, código em Python e comparações de performance entre diferentes modelos.
 
-[📖 Ler Artigo](./0002_embeddings_vetorizacao/article/ARTICLE.md) | [🔧 Executar Localmente](./0002_embeddings_vetorizacao/README.md)
+[📖 Ler Artigo](./0002_embeddings_vetorizacao/article/ARTICLE.md) | [🔧 Executar Localmente](./0002_embeddings_vetorizacao/README.md) | [English](./0002_embeddings_vetorizacao/README.en.md) | [Español](./0002_embeddings_vetorizacao/README.es.md)
 
 ---
 
@@ -32,7 +47,7 @@ Explora **Embeddings e Vetorização**, fundamentais para que a IA entenda e pro
 
 Explora **RAG (Retrieval Augmented Generation)** e **Vector Databases**, tecnologias fundamentais para construir sistemas de IA que acessam informações específicas e atualizadas. Cobrimos conceitos teóricos, implementações práticas, diferentes tipos de vector databases e casos de uso reais. Inclui exemplos práticos, código em Python e comparações de performance entre diferentes abordagens.
 
-[📖 Ler Artigo](./0003_rag_vector_database/article/ARTICLE.md) | [🔧 Executar Localmente](./0003_rag_vector_database/README.md)
+[📖 Ler Artigo](./0003_rag_vector_database/article/ARTICLE.md) | [🔧 Executar Localmente](./0003_rag_vector_database/README.md) | [English](./0003_rag_vector_database/README.en.md) | [Español](./0003_rag_vector_database/README.es.md)
 
 ---
 
@@ -42,7 +57,7 @@ Explora **RAG (Retrieval Augmented Generation)** e **Vector Databases**, tecnolo
 
 Explora as diferenças entre **RAG** e **Fine-Tuning**, ajudando você a escolher a abordagem certa para seu projeto de IA. Cobrimos comparações técnicas, análise de custos, casos práticos de sucesso e fracasso, e quando usar cada estratégia. Inclui fine-tuning REAL com LoRA, matriz de decisão objetiva e exemplos executáveis em Python com caso de uso de assistente de investimentos.
 
-[📖 Ler Artigo](./0004_rag_vs_finetuning/article/ARTICLE.md) | [🔧 Executar Localmente](./0004_rag_vs_finetuning/README.md)
+[📖 Ler Artigo](./0004_rag_vs_finetuning/article/ARTICLE.md) | [🔧 Executar Localmente](./0004_rag_vs_finetuning/README.md) | [English](./0004_rag_vs_finetuning/README.en.md) | [Español](./0004_rag_vs_finetuning/README.es.md)
 
 ---
 
@@ -52,7 +67,7 @@ Explora as diferenças entre **RAG** e **Fine-Tuning**, ajudando você a escolhe
 
 Transforma prompt engineering em um laboratório comparativo entre `Qwen` e `FLAN`, medindo estrutura, keywords, prioridade e semântica para separar ganho de prompt de ganho de modelo.
 
-[📖 Ler Artigo](./0005_prompt_engineering_avancado/article/ARTICLE.md) | [🔧 Executar Localmente](./0005_prompt_engineering_avancado/README.md)
+[📖 Ler Artigo](./0005_prompt_engineering_avancado/article/ARTICLE.md) | [🔧 Executar Localmente](./0005_prompt_engineering_avancado/README.md) | [English](./0005_prompt_engineering_avancado/README.en.md) | [Español](./0005_prompt_engineering_avancado/README.es.md)
 
 ---
 
@@ -62,7 +77,7 @@ Transforma prompt engineering em um laboratório comparativo entre `Qwen` e `FLA
 
 Compare combinações de modelo e prompt, decomponha o escore e investigue um caso em que a média melhora enquanto a instrução de fatura piora.
 
-[📖 Ler Artigo](./0006_llm_evals_regressao/article/ARTICLE.md) | [🔧 Executar Localmente](./0006_llm_evals_regressao/README.md)
+[📖 Ler Artigo](./0006_llm_evals_regressao/article/ARTICLE.md) | [🔧 Executar Localmente](./0006_llm_evals_regressao/README.md) | [English](./0006_llm_evals_regressao/README.en.md) | [Español](./0006_llm_evals_regressao/README.es.md)
 
 ---
 
@@ -72,7 +87,7 @@ Compare combinações de modelo e prompt, decomponha o escore e investigue um ca
 
 Acompanhe a escolha de ferramentas de um agente local e use os registros para diferenciar decisões por regra, propostas do planner e recusas antes do roteamento.
 
-[📖 Ler Artigo](./0007_agentes_tool_calling/article/ARTICLE.md) | [🔧 Executar Localmente](./0007_agentes_tool_calling/README.md)
+[📖 Ler Artigo](./0007_agentes_tool_calling/article/ARTICLE.md) | [🔧 Executar Localmente](./0007_agentes_tool_calling/README.md) | [English](./0007_agentes_tool_calling/README.en.md) | [Español](./0007_agentes_tool_calling/README.es.md)
 
 ---
 
@@ -82,7 +97,7 @@ Acompanhe a escolha de ferramentas de um agente local e use os registros para di
 
 Sirva modelos com Ollama em Docker e compare tempo até o primeiro token, tempo total e taxa de geração. O laboratório também explora formato JSON e recuperação por embeddings.
 
-[📖 Ler Artigo](./0008_llms_locais_ollama/article/ARTICLE.md) | [🔧 Executar Localmente](./0008_llms_locais_ollama/README.md)
+[📖 Ler Artigo](./0008_llms_locais_ollama/article/ARTICLE.md) | [🔧 Executar Localmente](./0008_llms_locais_ollama/README.md) | [English](./0008_llms_locais_ollama/README.en.md) | [Español](./0008_llms_locais_ollama/README.es.md)
 
 ---
 
@@ -92,7 +107,7 @@ Sirva modelos com Ollama em Docker e compare tempo até o primeiro token, tempo 
 
 Compare geração livre, modo JSON e JSON Schema. O laboratório separa parse, validade de esquema e acerto da tarefa para mostrar quando uma saída bem formada ainda exige validação de domínio.
 
-[📖 Ler Artigo](./0009_saida_estruturada/article/ARTICLE.md) | [🔧 Executar Localmente](./0009_saida_estruturada/README.md)
+[📖 Ler Artigo](./0009_saida_estruturada/article/ARTICLE.md) | [🔧 Executar Localmente](./0009_saida_estruturada/README.md) | [English](./0009_saida_estruturada/README.en.md) | [Español](./0009_saida_estruturada/README.es.md)
 
 ---
 
@@ -102,7 +117,7 @@ Compare geração livre, modo JSON e JSON Schema. O laboratório separa parse, v
 
 Abra uma sessão MCP via `stdio`, descubra ferramentas com `list_tools()` e compare a chamada direta com a execução planejada por Ollama. Inspecione escolha, argumentos, resposta e latência por etapa.
 
-[📖 Ler Artigo](./0010_mcp_local/article/ARTICLE.md) | [🔧 Executar Localmente](./0010_mcp_local/README.md)
+[📖 Ler Artigo](./0010_mcp_local/article/ARTICLE.md) | [🔧 Executar Localmente](./0010_mcp_local/README.md) | [English](./0010_mcp_local/README.en.md) | [Español](./0010_mcp_local/README.es.md)
 
 ---
 
@@ -112,7 +127,7 @@ Abra uma sessão MCP via `stdio`, descubra ferramentas com `list_tools()` e comp
 
 Segue o laboratório de MCP com um fluxo local que separa proposta, decisão humana e execução. O exemplo usa SQLite para registrar a aprovação e garantir que novas tentativas devolvam o mesmo chamado.
 
-[📖 Ler Artigo](./0011_aprovacao_idempotencia/article/ARTICLE.md) | [🔧 Executar Localmente](./0011_aprovacao_idempotencia/README.md)
+[📖 Ler Artigo](./0011_aprovacao_idempotencia/article/ARTICLE.md) | [🔧 Executar Localmente](./0011_aprovacao_idempotencia/README.md) | [English](./0011_aprovacao_idempotencia/README.en.md) | [Español](./0011_aprovacao_idempotencia/README.es.md)
 
 ---
 
@@ -122,7 +137,7 @@ Segue o laboratório de MCP com um fluxo local que separa proposta, decisão hum
 
 Compare busca lexical, similaridade de cosseno e Reciprocal Rank Fusion. O laboratório mede recall e mostra um caso em que a fusão piora a cobertura apesar de manter a primeira posição correta.
 
-[📖 Ler artigo](./0012_busca_hibrida/article/ARTICLE.md) | [🔧 Executar localmente](./0012_busca_hibrida/README.md)
+[📖 Ler artigo](./0012_busca_hibrida/article/ARTICLE.md) | [🔧 Executar localmente](./0012_busca_hibrida/README.md) | [English](./0012_busca_hibrida/README.en.md) | [Español](./0012_busca_hibrida/README.es.md)
 
 ---
 
@@ -132,7 +147,7 @@ Compare busca lexical, similaridade de cosseno e Reciprocal Rank Fusion. O labor
 
 Organize trechos por relevância, aplique cotas por fonte e meça em bytes UTF-8 o JSON que será entregue. A saída identifica cada trecho excluído e o motivo.
 
-[📖 Ler artigo](./0013_orcamento_contexto/article/ARTICLE.md) | [🔧 Executar localmente](./0013_orcamento_contexto/README.md)
+[📖 Ler artigo](./0013_orcamento_contexto/article/ARTICLE.md) | [🔧 Executar localmente](./0013_orcamento_contexto/README.md) | [English](./0013_orcamento_contexto/README.en.md) | [Español](./0013_orcamento_contexto/README.es.md)
 
 ---
 
@@ -142,7 +157,67 @@ Organize trechos por relevância, aplique cotas por fonte e meça em bytes UTF-8
 
 Confira IDs de fonte e citações literais contra o contexto realmente entregue, trate a abstenção e reproduza um caso em que a origem é válida embora a afirmação ainda precise de evidências.
 
-[📖 Ler artigo](./0014_citacoes_verificaveis/article/ARTICLE.md) | [🔧 Executar localmente](./0014_citacoes_verificaveis/README.md)
+[📖 Ler artigo](./0014_citacoes_verificaveis/article/ARTICLE.md) | [🔧 Executar localmente](./0014_citacoes_verificaveis/README.md) | [English](./0014_citacoes_verificaveis/README.en.md) | [Español](./0014_citacoes_verificaveis/README.es.md)
+
+---
+
+### [0015 - Ingestão incremental em RAG](./0015_ingestao_incremental/)
+
+**Ano:** 2026 | **Categoria:** Inteligência Artificial / Ingestão de documentos
+
+Atualize um índice SQLite por revisão. Identifique documentos novos, alterados e removidos e confirme que repetir um snapshot não regrava trechos.
+
+[📖 Ler artigo](./0015_ingestao_incremental/article/ARTICLE.md) | [🔧 Executar localmente](./0015_ingestao_incremental/README.md) | [English](./0015_ingestao_incremental/README.en.md) | [Español](./0015_ingestao_incremental/README.es.md)
+
+---
+
+### [0016 - Regressões de recuperação em RAG](./0016_regressao_recuperacao/)
+
+**Ano:** 2026 | **Categoria:** Inteligência Artificial / Avaliação de recuperação
+
+Compare Recall@k e MRR@k por grupo de consultas. Reproduza um caso em que as médias melhoram e o grupo crítico perde os documentos relevantes.
+
+[📖 Ler artigo](./0016_regressao_recuperacao/article/ARTICLE.md) | [🔧 Executar localmente](./0016_regressao_recuperacao/README.md) | [English](./0016_regressao_recuperacao/README.en.md) | [Español](./0016_regressao_recuperacao/README.es.md)
+
+---
+
+### [0017 - Abstenção em RAG por falta de evidência](./0017_abstencao_por_evidencia/)
+
+**Ano:** 2026 | **Categoria:** Inteligência Artificial / Cobertura de evidências
+
+Verifique quais partes de uma pergunta estão cobertas antes de iniciar a geração. Compare quantas consultas passam e quantas passam sem evidência suficiente.
+
+[📖 Ler artigo](./0017_abstencao_por_evidencia/article/ARTICLE.md) | [🔧 Executar localmente](./0017_abstencao_por_evidencia/README.md) | [English](./0017_abstencao_por_evidencia/README.en.md) | [Español](./0017_abstencao_por_evidencia/README.es.md)
+
+---
+
+### [0018 - Vigência das evidências em RAG](./0018_vigencia_de_evidencias/)
+
+**Ano:** 2026 | **Categoria:** Inteligência Artificial / Vigência de evidências
+
+Consulte a mesma política em duas datas e veja qual revisão cobre cada atendimento.
+
+[📖 Ler artigo](./0018_vigencia_de_evidencias/article/ARTICLE.md) | [🔧 Executar localmente](./0018_vigencia_de_evidencias/README.md) | [English](./0018_vigencia_de_evidencias/README.en.md) | [Español](./0018_vigencia_de_evidencias/README.es.md)
+
+---
+
+### [0019 - Recuperação de evidências por escopo](./0019_recuperacao_por_escopo/)
+
+**Ano:** 2026 | **Categoria:** Inteligência Artificial / Recuperação com controle de acesso
+
+Filtre empresa e grupo antes de ranquear e confirme que um documento fora do escopo não ocupa o top-k.
+
+[📖 Ler artigo](./0019_recuperacao_por_escopo/article/ARTICLE.md) | [🔧 Executar localmente](./0019_recuperacao_por_escopo/README.md) | [English](./0019_recuperacao_por_escopo/README.en.md) | [Español](./0019_recuperacao_por_escopo/README.es.md)
+
+---
+
+### [0020 - Gate de release para respostas de RAG](./0020_gate_de_respostas_rag/)
+
+**Ano:** 2026 | **Categoria:** Inteligência Artificial / Validação para release
+
+Meça se um candidato preserva decisões e fontes válidas antes de liberar a mudança.
+
+[📖 Ler artigo](./0020_gate_de_respostas_rag/article/ARTICLE.md) | [🔧 Executar localmente](./0020_gate_de_respostas_rag/README.md) | [English](./0020_gate_de_respostas_rag/README.en.md) | [Español](./0020_gate_de_respostas_rag/README.es.md)
 
 ---
 
@@ -248,14 +323,20 @@ pathbit-academy-ai/
 │   └── src/
 ├── 0012_busca_hibrida/                # Artigo 0012
 ├── 0013_orcamento_contexto/           # Artigo 0013
-└── 0014_citacoes_verificaveis/        # Artigo 0014
+├── 0014_citacoes_verificaveis/        # Artigo 0014
+├── 0015_ingestao_incremental/
+├── 0016_regressao_recuperacao/
+├── 0017_abstencao_por_evidencia/
+├── 0018_vigencia_de_evidencias/
+├── 0019_recuperacao_por_escopo/
+└── 0020_gate_de_respostas_rag/
 ```
 
 ---
 
 ## 📋 Pré-requisitos obrigatórios
 
-Os laboratórios 0012 a 0014 precisam apenas de [Python 3.10+](https://www.python.org/downloads/) para rodar pela linha de comando, inclusive sem conexão. Para os demais artigos, confira as dependências no README de cada laboratório.
+Os laboratórios 0012 a 0020 precisam apenas de [Python 3.10+](https://www.python.org/downloads/) para rodar pela linha de comando, inclusive sem conexão. Para os demais artigos, confira as dependências no README de cada laboratório.
 
 Para executar os artigos e notebooks da **Pathbit Academy AI**, recomendamos a seguinte configuração de ambiente:
 
@@ -286,7 +367,7 @@ Para executar os artigos e notebooks da **Pathbit Academy AI**, recomendamos a s
      - Depois de baixar os modelos, a inferência roda localmente. Os notebooks aceitam
        `OLLAMA_BASE_URL` para apontar a outro endpoint.
    - **Laboratório 0011:** Python e SQLite, sem inferência nem credenciais.
-   - **Laboratórios 0012 a 0014:** biblioteca padrão do Python, sem inferência nem credenciais.
+   - **Laboratórios 0012 a 0020:** biblioteca padrão do Python, sem inferência nem credenciais.
 
 ---
 
