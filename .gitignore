@@ -582,6 +582,8 @@ downloads/
 eggs/
 .eggs/
 lib/
+# Keep the shared AgentDevKit source library versioned.
+!/.pbai4devs/scripts/lib/
 lib64/
 parts/
 sdist/
@@ -1189,6 +1191,9 @@ $RECYCLE.BIN/
 # Testes de regressão são fonte, não artefatos temporários.
 !/tests/
 !/tests/*.py
+
+# AgentDevKit ships this test suite as part of the versioned hub.
+!/.pbai4devs/scripts/sincronizar-agentes/tests/
 
 # Arquivos de agentes gerados localmente
 /.agents/

@@ -405,8 +405,11 @@ Os testes rodam sem baixar modelos nem acessar APIs de inferência.
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r tests/requirements.txt
-make test
+.venv/bin/python -m unittest discover -s tests
 ```
+
+A última linha deve ser `OK`. No PowerShell, use `py -3` no primeiro
+comando e `.venv/Scripts/python.exe` nos demais.
 
 ---
 
