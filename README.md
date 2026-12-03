@@ -366,13 +366,10 @@ Os laboratórios 0012 a 0020 precisam apenas de [Python 3.10+](https://www.pytho
 
 Para executar os artigos e notebooks da **Pathbit Academy AI**, recomendamos a seguinte configuração de ambiente:
 
-1. **Python 3.14 em ambiente virtual:**
-   - Os notebooks foram executados em Python 3.14 e 3.13. Para outras versões,
-     confira a disponibilidade dos pacotes do `requirements.txt` de cada módulo.
-   - Caso precise instalar o Python 3.14+:
-     - **macOS:** Instale via Homebrew com `brew install python` ou pyenv com `pyenv install 3.14.8`.
-     - **Linux (Ubuntu/Debian):** `sudo apt update && sudo apt install -y python3 python3-venv python3-pip`.
-     - **Windows:** Instale via terminal com `winget install Python.Python.3.14` ou baixe pelo instalador oficial em [python.org](https://www.python.org/downloads/).
+1. **Python 3.13 ou 3.14 em ambiente virtual**
+   - Baixe uma dessas versões na [página oficial do Python](https://www.python.org/downloads/).
+     Confira a instalação com `python3 --version` ou, no PowerShell, `py -3 --version`.
+   - Para usar outra versão, confira as dependências no `requirements.txt` do laboratório.
    - **Isolamento Obrigatório com Virtualenv (`.venv`):** Nunca instale pacotes no Python global. Sempre utilize um ambiente virtual isolado local em cada módulo:
      ```bash
      python3 -m venv .venv
